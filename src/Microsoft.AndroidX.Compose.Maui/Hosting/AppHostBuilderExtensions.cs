@@ -139,9 +139,24 @@ public static class AppHostBuilderExtensions
     ///     .UseAndroidXCompose();
     /// </code>
     /// </example>
-    public static MauiAppBuilder UseAndroidXCompose(this MauiAppBuilder builder)
+    /// <example>
+    /// Opt in to the Material 3 Expressive motion scheme with
+    /// <see cref="ComposeOptions"/>:
+    /// <code>
+    /// var builder = MauiApp.CreateBuilder()
+    ///     .UseMauiApp&lt;App&gt;()
+    ///     .UseAndroidXCompose(o =&gt; o.MotionScheme = MaterialMotionScheme.Expressive);
+    /// </code>
+    /// </example>
+    /// <param name="builder">The app builder.</param>
+    /// <param name="configure">Optional <see cref="ComposeOptions"/> callback.</param>
+    public static MauiAppBuilder UseAndroidXCompose(this MauiAppBuilder builder, Action<ComposeOptions>? configure = null)
     {
         ArgumentNullException.ThrowIfNull(builder);
+
+        var options = new ComposeOptions();
+        configure?.Invoke(options);
+        builder.Services.AddSingleton(options);
 
         // Native AOT cannot generate DispatchProxy implementations.
         // Leave MAUI's stock alert subscription in place when dynamic

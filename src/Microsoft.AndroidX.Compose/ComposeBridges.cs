@@ -2261,6 +2261,24 @@ internal static partial class ComposeBridges
         Defaults      = typeof(SegmentedButtonItemShapeDefault))]
     internal static partial IntPtr ItemShape(int index, int count, IComposer composer);
 
+    // androidx.compose.material3.MaterialThemeKt.MaterialExpressiveTheme.
+    // @ExperimentalMaterial3ExpressiveApi, so the binder strips it. The
+    // motionScheme slot (JNI slot 1) is never supplied by the facade: its
+    // $default bit stays set and Kotlin substitutes MotionScheme.expressive().
+    [ComposeBridge(
+        Class     = "androidx/compose/material3/MaterialThemeKt",
+        JvmName   = "MaterialExpressiveTheme",
+        Signature = "(Landroidx/compose/material3/ColorScheme;" +
+                    "Landroidx/compose/material3/MotionScheme;" +
+                    "Landroidx/compose/material3/Shapes;" +
+                    "Landroidx/compose/material3/Typography;" +
+                    "Lkotlin/jvm/functions/Function2;" +
+                    "Landroidx/compose/runtime/Composer;II)V",
+        Defaults  = typeof(MaterialExpressiveThemeDefault))]
+    internal static partial void MaterialExpressiveTheme(
+        ColorScheme? colorScheme, Shapes? shapes, Typography? typography,
+        IFunction2 content, IComposer composer, int _changed = 0);
+
     // androidx.compose.material3.WideNavigationRailKt.WideNavigationRail.
     // No mangled hash (no inline-class types), but the binder still strips
     // it — likely because it's @ExperimentalMaterial3ExpressiveApi-annotated.

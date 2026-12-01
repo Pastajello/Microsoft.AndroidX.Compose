@@ -1,5 +1,6 @@
 using AndroidX.Compose;
 using AndroidX.Compose.UI.Platform;
+using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
 using StockPageHandler = Microsoft.Maui.Handlers.PageHandler;
@@ -108,13 +109,19 @@ public partial class PageHandler : ViewHandler<IContentView, ComposeView>
         // flipping the MAUI theme triggers recomposition without the
         // consumer reaching into Compose.
         var theme = context.Services.GetRequiredService<ThemeManager>();
+        var motionScheme = context.Services.GetRequiredService<ComposeOptions>().MotionScheme;
 
         var content = page.PresentedContent;
         if (content is null)
         {
             compose.SetContent(_ =>
             {
-                var empty = new MaterialTheme { Dark = theme.IsDark.Value, UseDynamicColor = false };
+                var empty = new MaterialTheme
+                {
+                    Dark            = theme.IsDark.Value,
+                    UseDynamicColor = false,
+                    MotionScheme    = motionScheme,
+                };
                 empty.Add(new Surface { Modifier = Modifier.FillMaxSize() });
                 return empty;
             });
@@ -144,6 +151,7 @@ public partial class PageHandler : ViewHandler<IContentView, ComposeView>
             {
                 Dark            = theme.IsDark.Value,
                 UseDynamicColor = false,
+                MotionScheme    = motionScheme,
             };
             themed.Add(root);
             return themed;

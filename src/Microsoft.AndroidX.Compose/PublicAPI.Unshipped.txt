@@ -969,12 +969,17 @@ AndroidX.Compose.LocalFocusManager
 AndroidX.Compose.LocalLifecycleOwner
 AndroidX.Compose.LocalResources
 AndroidX.Compose.LocalView
+AndroidX.Compose.MaterialMotionScheme
+AndroidX.Compose.MaterialMotionScheme.Expressive = 1 -> AndroidX.Compose.MaterialMotionScheme
+AndroidX.Compose.MaterialMotionScheme.Standard = 0 -> AndroidX.Compose.MaterialMotionScheme
 AndroidX.Compose.MaterialTheme
 AndroidX.Compose.MaterialTheme.ColorScheme.get -> AndroidX.Compose.Material3.ColorScheme?
 AndroidX.Compose.MaterialTheme.ColorScheme.set -> void
 AndroidX.Compose.MaterialTheme.Dark.get -> bool?
 AndroidX.Compose.MaterialTheme.Dark.set -> void
 AndroidX.Compose.MaterialTheme.MaterialTheme() -> void
+AndroidX.Compose.MaterialTheme.MotionScheme.get -> AndroidX.Compose.MaterialMotionScheme
+AndroidX.Compose.MaterialTheme.MotionScheme.set -> void
 AndroidX.Compose.MaterialTheme.Shapes.get -> AndroidX.Compose.Material3.Shapes?
 AndroidX.Compose.MaterialTheme.Shapes.set -> void
 AndroidX.Compose.MaterialTheme.Typography.get -> AndroidX.Compose.Material3.Typography?

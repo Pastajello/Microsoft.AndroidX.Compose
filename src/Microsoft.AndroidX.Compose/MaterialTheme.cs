@@ -72,11 +72,37 @@ public sealed class MaterialTheme : ComposableContainer
     /// </summary>
     public bool UseDynamicColor { get; set; } = true;
 
+    /// <summary>
+    /// Motion scheme installed by this theme. <see cref="MaterialMotionScheme.Standard"/>
+    /// (the default) renders through Compose's <c>MaterialTheme</c>.
+    /// <see cref="MaterialMotionScheme.Expressive"/> renders through
+    /// <c>MaterialExpressiveTheme</c>, so Material 3 components animate
+    /// with the Expressive spring specs. Setting it changes motion only;
+    /// component shapes and sizes follow the components' own defaults.
+    /// </summary>
+    public MaterialMotionScheme MotionScheme { get; set; } = MaterialMotionScheme.Standard;
+
     public override void Render(IComposer composer)
     {
         bool dark = Dark ?? DarkThemeKt.IsSystemInDarkTheme(composer, 0);
 
         ColorScheme scheme = ColorScheme ?? ResolveDefaultScheme(composer, dark);
+
+        var content = ComposableLambdas.Wrap2(composer, c => RenderChildren(c));
+
+        if (MotionScheme == MaterialMotionScheme.Expressive)
+        {
+            // MaterialExpressiveTheme leaves motionScheme at its Kotlin
+            // default (MotionScheme.expressive()); the generated bridge
+            // clears the $default bit only for the non-null slots.
+            ComposeBridges.MaterialExpressiveTheme(
+                colorScheme: scheme,
+                shapes:      Shapes,
+                typography:  Typography,
+                content:     content,
+                composer:    composer);
+            return;
+        }
 
         // MaterialThemeDefault is generated from `[ComposeDefaults<MaterialThemeKt>]`
         // and contains a bit per optional Kotlin parameter (ColorScheme,
@@ -87,7 +113,6 @@ public sealed class MaterialTheme : ComposableContainer
         if (Shapes is not null)     defaults &= ~MaterialThemeDefault.Shapes;
         if (Typography is not null) defaults &= ~MaterialThemeDefault.Typography;
 
-        var content = ComposableLambdas.Wrap2(composer, c => RenderChildren(c));
         MaterialThemeKt.MaterialTheme(
             colorScheme: scheme,
             shapes:      Shapes,

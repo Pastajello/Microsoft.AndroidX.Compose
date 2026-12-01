@@ -83,6 +83,14 @@ using AndroidX.Compose;
 [assembly: ComposeDefaults<IconKt>("Icon", "IconDefault")]
 [assembly: ComposeDefaults<MaterialThemeKt>("MaterialTheme", "MaterialThemeDefault")]
 
+// androidx.compose.material3.MaterialThemeKt.MaterialExpressiveTheme —
+// @ExperimentalMaterial3ExpressiveApi, so the binder strips it. 4 optional
+// params + the trailing content lambda. motionScheme is a bit-position
+// placeholder: the facade never supplies it, so the $default bit stays set
+// and Kotlin substitutes MotionScheme.expressive().
+[assembly: ComposeDefaults("MaterialExpressiveThemeDefault",
+    "colorScheme", "motionScheme", "shapes", "typography", "!content")]
+
 // androidx.compose.animation.AnimatedVisibilityKt.AnimatedVisibility(bool, ...) —
 // declarative form (not generic) because AnimatedVisibilityKt has multiple
 // overloads (Boolean, MutableTransitionState, Transition<T> extension,
