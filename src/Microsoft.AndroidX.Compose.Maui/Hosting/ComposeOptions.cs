@@ -16,4 +16,14 @@ public sealed class ComposeOptions
     /// (motion only — shapes and sizes follow each component's defaults).
     /// </summary>
     public MaterialMotionScheme MotionScheme { get; set; } = MaterialMotionScheme.Standard;
+
+    /// <summary>
+    /// Render controls with Material 3 Expressive components where one
+    /// exists. Currently: <see cref="Microsoft.Maui.Controls.ActivityIndicator"/>
+    /// renders as the morphing <see cref="LoadingIndicator"/> instead of
+    /// <see cref="CircularProgressIndicator"/>. Defaults to
+    /// <see langword="false"/>. The Expressive composables are
+    /// <c>@ExperimentalMaterial3ExpressiveApi</c> in Material 3.
+    /// </summary>
+    public bool UseExpressiveComponents { get; set; }
 }

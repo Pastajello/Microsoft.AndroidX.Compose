@@ -1220,13 +1220,17 @@ internal static partial class ComposeBridges
         int         defaults,
         IComposer   composer, int _changed = 0);
 
-    // androidx.compose.material3.ModalBottomSheet_androidKt.ModalBottomSheet-dYc4hso
+    // androidx.compose.material3.ModalBottomSheetKt.ModalBottomSheet-YbuCTN8.
+    // Present unchanged in Material3 1.4 and 1.5; the older
+    // ModalBottomSheet_androidKt -dYc4hso entry point was removed in 1.5.
+    // Adds sheetGesturesEnabled, and contentWindowInsets is a lambda here;
+    // both stay at their Kotlin defaults.
     [ComposeBridge(
-        Class     = "androidx/compose/material3/ModalBottomSheet_androidKt",
-        JvmName   = "ModalBottomSheet-dYc4hso",
+        Class     = "androidx/compose/material3/ModalBottomSheetKt",
+        JvmName   = "ModalBottomSheet-YbuCTN8",
         Signature = "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;" +
-                    "Landroidx/compose/material3/SheetState;FLandroidx/compose/ui/graphics/Shape;JJFJ" +
-                    "Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/WindowInsets;" +
+                    "Landroidx/compose/material3/SheetState;FZLandroidx/compose/ui/graphics/Shape;JJFJ" +
+                    "Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;" +
                     "Landroidx/compose/material3/ModalBottomSheetProperties;" +
                     "Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V",
         Defaults  = typeof(ModalBottomSheetDefault))]
@@ -1406,14 +1410,17 @@ internal static partial class ComposeBridges
         int         defaults,
         IComposer   composer, int _changed = 0);
 
-    // androidx.compose.material3.TooltipKt.TooltipBox (7-user-param overload)
+    // androidx.compose.material3.TooltipKt.TooltipBox (9-user-param overload:
+    // adds onDismissRequest and hasAction). The only TooltipBox overload left
+    // in Material3 1.5; also present in 1.4. onDismissRequest and hasAction
+    // stay at their Kotlin defaults.
     [ComposeBridge(
         Class     = "androidx/compose/material3/TooltipKt",
         JvmName   = "TooltipBox",
         Signature = "(Landroidx/compose/ui/window/PopupPositionProvider;" +
                     "Lkotlin/jvm/functions/Function3;" +
                     "Landroidx/compose/material3/TooltipState;" +
-                    "Landroidx/compose/ui/Modifier;ZZ" +
+                    "Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZZZ" +
                     "Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V",
         Defaults  = typeof(TooltipBoxDefault))]
     public static partial void TooltipBox(
@@ -1649,16 +1656,30 @@ internal static partial class ComposeBridges
 
     // The bound modal helper hard-codes Hidden. Use its underlying remember
     // with an initial value so a forgotten owner can transfer settled state.
+    // Material3 1.5 (-nSlTg7c) replaced skipPartiallyExpanded/skipHiddenState
+    // with an enabledValues set; RememberSheetState builds that set the way
+    // rememberModalBottomSheetState does ({Hidden, Expanded} when partial
+    // expansion is skipped).
     [ComposeBridge(
         Class = "androidx/compose/material3/SheetDefaultsKt",
-        JvmName = "rememberSheetState-AGcomas",
-        Signature = "(ZLkotlin/jvm/functions/Function1;Landroidx/compose/material3/SheetValue;ZFF" +
+        JvmName = "rememberSheetState-nSlTg7c",
+        Signature = "(Ljava/util/Set;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/SheetValue;FFZ" +
                     "Landroidx/compose/runtime/Composer;II)Landroidx/compose/material3/SheetState;",
         Defaults = typeof(RememberSharedSheetStateDefault))]
     internal static partial IntPtr RememberSharedSheetStateJvm(
-        bool skipPartiallyExpanded, IFunction1 confirmValueChange,
-        SheetValue initialValue, bool skipHiddenState,
+        Java.Util.ISet enabledValues, IFunction1 confirmValueChange,
+        SheetValue initialValue,
         float? positionalThreshold, float? velocityThreshold, IComposer composer);
+
+    static Java.Util.ISet SheetEnabledValues(bool skipPartiallyExpanded)
+    {
+        var values = new Java.Util.LinkedHashSet();
+        values.Add(SheetValue.Hidden);
+        if (!skipPartiallyExpanded)
+            values.Add(SheetValue.PartiallyExpanded);
+        values.Add(SheetValue.Expanded);
+        return values;
+    }
 
     // Why manual: normalize the generated bridge's owned JNI local to the borrowed
     // cached-peer handle expected by state preambles, releasing the local in finally.
@@ -1672,8 +1693,11 @@ internal static partial class ComposeBridges
         IFunction1 confirmValueChange,
         IComposer composer)
     {
-        var local = RememberSharedSheetStateJvm(skipPartiallyExpanded, confirmValueChange,
-            rememberValue, false, null, null, composer);
+        // A content-equal set on every recomposition keeps Kotlin's remember
+        // keys stable (Set equality is by content).
+        using var enabledValues = (Java.Lang.Object)SheetEnabledValues(skipPartiallyExpanded);
+        var local = RememberSharedSheetStateJvm((Java.Util.ISet)enabledValues, confirmValueChange,
+            rememberValue, null, null, composer);
         try
         {
             var state = Java.Lang.Object.GetObject<SheetState>(local, JniHandleOwnership.DoNotTransfer)
@@ -2260,6 +2284,18 @@ internal static partial class ComposeBridges
         InstanceField = "INSTANCE",
         Defaults      = typeof(SegmentedButtonItemShapeDefault))]
     internal static partial IntPtr ItemShape(int index, int count, IComposer composer);
+
+    // androidx.compose.material3.LoadingIndicatorKt.LoadingIndicator-3IgeMak
+    // (indeterminate, Material3 1.5, @ExperimentalMaterial3ExpressiveApi).
+    // 3 user params, all optional; polygons keeps the default morph sequence.
+    [ComposeBridge(
+        Class     = "androidx/compose/material3/LoadingIndicatorKt",
+        JvmName   = "LoadingIndicator-3IgeMak",
+        Signature = "(Landroidx/compose/ui/Modifier;JLjava/util/List;" +
+                    "Landroidx/compose/runtime/Composer;II)V",
+        Defaults  = typeof(LoadingIndicatorDefault))]
+    internal static partial void LoadingIndicator(
+        IModifier? modifier, Color? color, IComposer composer, int _changed = 0);
 
     // androidx.compose.material3.MaterialThemeKt.MaterialExpressiveTheme.
     // @ExperimentalMaterial3ExpressiveApi, so the binder strips it. The
@@ -3924,6 +3960,8 @@ internal static partial class ComposeBridges
     // shape, colors, interactionSource). Bits 0-2 always provided
     // (textFieldState, searchBarState, onSearch); we expose modifier +
     // placeholder + leadingIcon + trailingIcon and let the rest default.
+    // Material3 1.5 appended keyboardOptions + lineLimits (left at their
+    // defaults), adding a third $changed slot.
     [ComposeBridge(
         Class         = "androidx/compose/material3/SearchBarDefaults",
         JvmName       = "InputField",
@@ -3940,7 +3978,9 @@ internal static partial class ComposeBridges
                         "Landroidx/compose/ui/graphics/Shape;" +
                         "Landroidx/compose/material3/TextFieldColors;" +
                         "Landroidx/compose/foundation/interaction/MutableInteractionSource;" +
-                        "Landroidx/compose/runtime/Composer;III)V",
+                        "Landroidx/compose/foundation/text/KeyboardOptions;" +
+                        "Landroidx/compose/foundation/text/input/TextFieldLineLimits;" +
+                        "Landroidx/compose/runtime/Composer;IIII)V",
         InstanceField = "INSTANCE",
         Defaults      = typeof(SearchBarDefaultsInputFieldDefault))]
     public static partial void SearchBarDefaultsInputField(
@@ -4015,20 +4055,23 @@ internal static partial class ComposeBridges
             0,
             0);
 
-    // androidx.compose.material3.AppBarKt.TopAppBar-cJHQLPU (subtitle
-    // overload). 10 user params: title, subtitle, modifier, navigationIcon,
-    // actions, titleHorizontalAlignment, expandedHeight, windowInsets,
-    // colors, scrollBehavior.
+    // androidx.compose.material3.AppBarKt.TopAppBar-121YqSk (subtitle
+    // overload, Material3 1.5). 11 user params: title, subtitle, modifier,
+    // navigationIcon, actions, titleHorizontalAlignment, expandedHeight,
+    // windowInsets, colors, scrollBehavior, contentPadding. 1.5 added
+    // contentPadding (always left at its default), which renamed the
+    // 1.4 -cJHQLPU entry point and added a second $changed slot.
     [ComposeBridge(
         Class     = "androidx/compose/material3/AppBarKt",
-        JvmName   = "TopAppBar-cJHQLPU",
+        JvmName   = "TopAppBar-121YqSk",
         Signature = "(Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;" +
                     "Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;" +
                     "Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Alignment$Horizontal;F" +
                     "Landroidx/compose/foundation/layout/WindowInsets;" +
                     "Landroidx/compose/material3/TopAppBarColors;" +
                     "Landroidx/compose/material3/TopAppBarScrollBehavior;" +
-                    "Landroidx/compose/runtime/Composer;II)V",
+                    "Landroidx/compose/foundation/layout/PaddingValues;" +
+                    "Landroidx/compose/runtime/Composer;III)V",
         Defaults  = typeof(TopAppBarSubtitleDefault))]
     public static partial void TopAppBarWithSubtitle(
         IFunction2  title,
@@ -4372,39 +4415,86 @@ internal static partial class ComposeBridges
         int                         defaults = 0,
         IComposer                   composer = null!, int _changed = 0);
 
-    // Wrapper-passthrough that calls the rich (Float, ..., thumb, track,
-    // valueRange) overload of SliderKt.Slider directly. The 11-user-param
-    // shape lets the facade expose a `Thumb` slot. We never supply
-    // `track:` — Kotlin's default is a stock track lambda — so bit 9
-    // (`track`) is force-OR'd into the $default mask before forwarding.
-    //
-    // Slot rename pattern (matches RangeSlider above):
-    //   C# `p7` = real Kotlin `steps` Int
-    //   C# `steps:` (after `_composer`) = JVM `$changed` int
-    //   C# `_changed` = JVM `$changed1`
-    //   C# `_changed1` = JVM `$default` ← the bitmask we forward
+    // Material3 1.5 removed the rich value-based Slider overload (value, ...,
+    // thumb, track, valueRange) that this facade used. Without a custom
+    // thumb we call the value-based overload (unchanged in 1.4 and 1.5).
+    // With a thumb we call the SliderState overload: the state comes from
+    // rememberSliderState (initial value, steps and range only) and is
+    // synced to the facade's value after every composition, while drags
+    // report through onValueChange. Changing steps or valueRange after the
+    // first composition is not reflected in the thumb path.
     public static partial void Slider(float value, IFunction1 onValueChange, IModifier? modifier, IFunction3? thumb, FloatRange? valueRange, SliderColors? colors, bool enabled, int steps, int defaults, IComposer composer, int _changed)
     {
         using var kotlinValueRange = valueRange is { } range
             ? range.ToKotlin()
             : null;
-        SliderKt.Slider(
-            value:                  value,
-            onValueChange:          onValueChange,
-            modifier:               modifier,
-            enabled:                enabled,
-            onValueChangeFinished:  null,
-            colors:                 colors,
-            interactionSource:      null,
-            p7:                     steps,
-            thumb:                  thumb,
-            track:                  null,
-            valueRange:             kotlinValueRange,
-            _composer:              composer,
-            steps:                  _changed,
-            _changed:               0,
-            _changed1:              defaults | (int)SliderDefault.Track);
+
+        if (thumb is null)
+        {
+            SliderValueJvm(value, onValueChange, modifier, enabled, kotlinValueRange, steps, colors, composer);
+            return;
+        }
+
+        var local = RememberSliderStateJvm(value, steps, kotlinValueRange, composer);
+        try
+        {
+            var state = Java.Lang.Object.GetObject<SliderState>(local, JniHandleOwnership.DoNotTransfer)
+                ?? throw new InvalidOperationException("rememberSliderState returned no peer.");
+            composer.SideEffect(() =>
+            {
+                if (state.Value != value)
+                    state.Value = value;
+            });
+            SliderStateJvm(state.Handle, modifier, enabled, onValueChange, colors, thumb, composer);
+        }
+        finally
+        {
+            JNIEnv.DeleteLocalRef(local);
+        }
     }
+
+    // androidx.compose.material3.SliderKt.Slider (value-based overload,
+    // present unchanged in Material3 1.4 and 1.5).
+    [ComposeBridge(
+        Class     = "androidx/compose/material3/SliderKt",
+        JvmName   = "Slider",
+        Signature = "(FLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Z" +
+                    "Lkotlin/ranges/ClosedFloatingPointRange;I" +
+                    "Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/SliderColors;" +
+                    "Landroidx/compose/foundation/interaction/MutableInteractionSource;" +
+                    "Landroidx/compose/runtime/Composer;II)V",
+        Defaults  = typeof(SliderValueDefault))]
+    internal static partial void SliderValueJvm(
+        float value, IFunction1 onValueChange, IModifier? modifier, bool enabled,
+        Kotlin.Ranges.IClosedFloatingPointRange? valueRange, int steps,
+        SliderColors? colors, IComposer composer, int _changed = 0);
+
+    // androidx.compose.material3.SliderKt.Slider (SliderState overload with
+    // thumb/track slots, Material3 1.5 shape).
+    [ComposeBridge(
+        Class     = "androidx/compose/material3/SliderKt",
+        JvmName   = "Slider",
+        Signature = "(Landroidx/compose/material3/SliderState;Landroidx/compose/ui/Modifier;Z" +
+                    "Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;" +
+                    "Landroidx/compose/material3/SliderColors;" +
+                    "Landroidx/compose/foundation/interaction/MutableInteractionSource;" +
+                    "Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;" +
+                    "Landroidx/compose/runtime/Composer;II)V",
+        Defaults  = typeof(SliderStateDefault))]
+    internal static partial void SliderStateJvm(
+        IntPtr state, IModifier? modifier, bool enabled, IFunction1 onValueChange,
+        SliderColors? colors, IFunction3 thumb, IComposer composer, int _changed = 0);
+
+    // androidx.compose.material3.SliderKt.rememberSliderState (Material3 1.5:
+    // value, steps, trackRange). Returns an owned JNI local reference.
+    [ComposeBridge(
+        Class     = "androidx/compose/material3/SliderKt",
+        JvmName   = "rememberSliderState",
+        Signature = "(FILkotlin/ranges/ClosedFloatingPointRange;" +
+                    "Landroidx/compose/runtime/Composer;II)Landroidx/compose/material3/SliderState;",
+        Defaults  = typeof(RememberSliderStateDefault))]
+    internal static partial IntPtr RememberSliderStateJvm(
+        float value, int steps, Kotlin.Ranges.IClosedFloatingPointRange? trackRange, IComposer composer);
 
     // The bound p4/maxItems/maxLines/_changed names mean maxItems/maxLines/$changed/$default.
 #pragma warning disable CS0618 // Pinned Foundation 1.11.3 overflow compatibility.

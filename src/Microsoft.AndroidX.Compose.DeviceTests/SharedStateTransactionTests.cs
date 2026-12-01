@@ -136,7 +136,7 @@ public class SharedStateTransactionTests
         try
         {
             var type = JNIEnv.FindClass("androidx/compose/material3/DrawerState");
-            var method = JNIEnv.GetMethodID(type, "getConfirmStateChange$material3", "()Lkotlin/jvm/functions/Function1;");
+            var method = JNIEnv.GetMethodID(type, "getConfirmStateChange$androidx_compose_material3_material3", "()Lkotlin/jvm/functions/Function1;");
             local = JNIEnv.CallObjectMethod(peer.Handle, method);
             var callback = Java.Lang.Object.GetObject<IFunction1>(local, JniHandleOwnership.DoNotTransfer)
                 ?? throw new InvalidOperationException("Drawer native confirm callback is unavailable.");

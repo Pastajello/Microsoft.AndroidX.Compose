@@ -33,16 +33,25 @@
     <PackageReference Update="Xamarin.AndroidX.Media3.UI" Version="1.11.0" />
 
     <!-- AndroidX Compose -->
-    <PackageReference Update="Xamarin.AndroidX.Compose.Animation" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Core" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Core.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Layout" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Layout.Android" Version="1.11.3.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Animation" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Core" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Animation.Core.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Layout" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Foundation.Layout.Android" Version="1.12.1" />
+    <!--
+      Material3: the C# binding stays on 1.4.0.x (no 1.5 binding is published),
+      but the app's Java payload is swapped to Material3 1.5.0 from Google Maven
+      (see buildTransitive/Microsoft.AndroidX.Compose.targets). 1.5.0 needs
+      Compose 1.12, material-ripple 1.12, ui-util 1.12 and graphics-shapes.
+    -->
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3" Version="1.4.0.3" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3Android" Version="1.4.0.5" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Material.Ripple.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Util.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Graphics.Shapes.Android" Version="1.1.0.3" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3.Adaptive" Version="1.2.0.1" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3.AdaptiveAndroid" Version="1.2.0.1" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3.Adaptive.Layout" Version="1.2.0.1" />
@@ -53,18 +62,18 @@
     <PackageReference Update="Xamarin.AndroidX.Compose.Material3.Adaptive.NavigationSuiteAndroid" Version="1.4.0.1" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material.Icons.Core" Version="1.7.8.6" />
     <PackageReference Update="Xamarin.AndroidX.Compose.Material.Icons.Core.Android" Version="1.7.8.6" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Saveable" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Saveable.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Graphics" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Graphics.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Text" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Text.Android" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Unit" Version="1.11.3.1" />
-    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Unit.Android" Version="1.11.3.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Saveable" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Saveable.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Graphics" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Graphics.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Text" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Text.Android" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Unit" Version="1.12.1" />
+    <PackageReference Update="Xamarin.AndroidX.Compose.UI.Unit.Android" Version="1.12.1" />
 
     <!-- AndroidX Navigation -->
     <PackageReference Update="Xamarin.AndroidX.Navigation.Common" Version="2.9.8.1" />

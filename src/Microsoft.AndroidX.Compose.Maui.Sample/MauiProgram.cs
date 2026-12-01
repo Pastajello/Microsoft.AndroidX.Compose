@@ -13,7 +13,11 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .UseAndroidXCompose(o => o.MotionScheme = MaterialMotionScheme.Expressive)
+            .UseAndroidXCompose(o =>
+            {
+                o.MotionScheme = MaterialMotionScheme.Expressive;
+                o.UseExpressiveComponents = true;
+            })
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf",  "OpenSansRegular");

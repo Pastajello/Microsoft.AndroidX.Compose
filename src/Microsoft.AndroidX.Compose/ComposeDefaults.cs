@@ -91,6 +91,12 @@ using AndroidX.Compose;
 [assembly: ComposeDefaults("MaterialExpressiveThemeDefault",
     "colorScheme", "motionScheme", "shapes", "typography", "!content")]
 
+// androidx.compose.material3.LoadingIndicatorKt.LoadingIndicator-3IgeMak
+// (Material3 1.5, @ExperimentalMaterial3ExpressiveApi): 3 user params, all
+// optional; the facade supplies modifier and color only.
+[assembly: ComposeDefaults("LoadingIndicatorDefault",
+    "modifier", "color", "polygons")]
+
 // androidx.compose.animation.AnimatedVisibilityKt.AnimatedVisibility(bool, ...) —
 // declarative form (not generic) because AnimatedVisibilityKt has multiple
 // overloads (Boolean, MutableTransitionState, Transition<T> extension,
@@ -217,8 +223,9 @@ using AndroidX.Compose;
     "contentScale", "alpha", "colorFilter")]
 
 [assembly: ComposeDefaults("RememberSharedSheetStateDefault",
-    "!skipPartiallyExpanded", "!confirmValueChange", "!initialValue",
-    "!skipHiddenState", "positionalThreshold", "velocityThreshold")]
+    "!enabledValues", "!confirmValueChange", "!initialValue",
+    "positionalThreshold", "velocityThreshold",
+    "isBottomSheetPartiallyExpandedDeterministicEnabled")]
 
 // androidx.compose.material3.IconKt.Icon-ww6aTOc (Painter overload):
 // the Painter and ImageBitmap overloads collide with the bound
@@ -340,12 +347,12 @@ using AndroidX.Compose;
     "icon", "title", "text", "shape", "containerColor", "iconContentColor",
     "titleContentColor", "textContentColor", "tonalElevation", "properties")]
 
-// androidx.compose.material3.ModalBottomSheet_androidKt.ModalBottomSheet-dYc4hso:
-// 13 user params; bits 0 (onDismissRequest), 2 (sheetState), 12 (content) always provided.
+// androidx.compose.material3.ModalBottomSheetKt.ModalBottomSheet-YbuCTN8:
+// 14 user params; bits 0 (onDismissRequest), 2 (sheetState), 13 (content) always provided.
 [assembly: ComposeDefaults("ModalBottomSheetDefault",
-    "!onDismissRequest", "modifier", "!sheetState", "sheetMaxWidth", "shape",
-    "containerColor", "contentColor", "tonalElevation", "scrimColor", "dragHandle",
-    "windowInsets", "properties", "!content")]
+    "!onDismissRequest", "modifier", "!sheetState", "sheetMaxWidth", "sheetGesturesEnabled",
+    "shape", "containerColor", "contentColor", "tonalElevation", "scrimColor", "dragHandle",
+    "contentWindowInsets", "properties", "!content")]
 
 // androidx.compose.material3.ScaffoldKt.Scaffold-TvnljyQ:
 // Keep declarative names: the bound overload misnames the FabPosition and
@@ -398,12 +405,12 @@ using AndroidX.Compose;
     "!onDismissRequest", "!confirmButton", "!dismissButton", "modifier", "properties",
     "title", "modeToggleButton", "shape", "containerColor", "!content")]
 
-// androidx.compose.material3.TooltipKt.TooltipBox (7-param overload):
-// 7 user params; bits 0 (positionProvider), 1 (tooltip), 2 (state),
-// 6 (content) always provided.
+// androidx.compose.material3.TooltipKt.TooltipBox (9-param overload, the
+// only one left in Material3 1.5): bits 0 (positionProvider), 1 (tooltip),
+// 2 (state), 8 (content) always provided.
 [assembly: ComposeDefaults("TooltipBoxDefault",
-    "!positionProvider", "!tooltip", "!state", "modifier", "focusable",
-    "enableUserInput", "!content")]
+    "!positionProvider", "!tooltip", "!state", "modifier", "onDismissRequest",
+    "focusable", "enableUserInput", "hasAction", "!content")]
 
 // androidx.compose.foundation.text.BasicTextFieldKt.BasicTextField (TextFieldValue overload).
 [assembly: ComposeDefaults("BasicTextFieldDefault",
@@ -968,6 +975,23 @@ using AndroidX.Compose;
     "!value", "!onValueChange", "modifier", "enabled", "onValueChangeFinished",
     "colors", "interactionSource", "steps", "thumb", "track", "valueRange")]
 
+// androidx.compose.material3.SliderKt.Slider value-based overload (same in
+// Material3 1.4 and 1.5): value, onValueChange, enabled and steps are always
+// supplied by the Slider facade wrapper.
+[assembly: ComposeDefaults("SliderValueDefault",
+    "!value", "!onValueChange", "modifier", "!enabled", "valueRange", "!steps",
+    "onValueChangeFinished", "colors", "interactionSource")]
+
+// androidx.compose.material3.SliderKt.Slider SliderState overload
+// (Material3 1.5): state, enabled, onValueChange and thumb always supplied.
+[assembly: ComposeDefaults("SliderStateDefault",
+    "!state", "modifier", "!enabled", "!onValueChange", "onValueChangeFinished",
+    "colors", "interactionSource", "!thumb", "track")]
+
+// androidx.compose.material3.SliderKt.rememberSliderState (Material3 1.5).
+[assembly: ComposeDefaults("RememberSliderStateDefault",
+    "!value", "!steps", "trackRange")]
+
 // androidx.compose.material3.SliderKt.RangeSlider (simple
 // ClosedFloatingPointRange overload): 8 user params; bits 0 (value)
 // and 1 (onValueChange) always provided.
@@ -1091,10 +1115,10 @@ using AndroidX.Compose;
 // a null callback on IME Search.
 [assembly: ComposeDefaults("SearchBarDefaultsInputFieldDefault",
     "!textFieldState", "!searchBarState", "!onSearch",
-    "modifier", "enabled", "autoFocus", "textStyle",
+    "modifier", "enabled", "readOnly", "textStyle",
     "placeholder", "leadingIcon", "trailingIcon", "prefix", "suffix",
     "inputTransformation", "outputTransformation", "scrollState",
-    "shape", "colors", "interactionSource")]
+    "shape", "colors", "interactionSource", "keyboardOptions", "lineLimits")]
 
 // androidx.compose.material3.AndroidMenu_androidKt.DropdownMenuItem: 9 user
 // params; bits 0 (text), 1 (onClick) always provided. Declarative form used
@@ -1125,7 +1149,7 @@ using AndroidX.Compose;
 [assembly: ComposeDefaults("TopAppBarSubtitleDefault",
     "!title", "!subtitle", "modifier", "navigationIcon", "actions",
     "titleHorizontalAlignment", "expandedHeight", "windowInsets",
-    "colors", "scrollBehavior")]
+    "colors", "scrollBehavior", "contentPadding")]
 
 // androidx.compose.material3.AppBarKt.{Medium,Large}FlexibleTopAppBar-eXZ4JBQ:
 // 11 user params; bit 0 (title) always provided. Optional slot bits

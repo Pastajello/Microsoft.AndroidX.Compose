@@ -177,7 +177,7 @@ static bool BackendSelectorIsPreserved(FieldMap classes) =>
 
 static bool ConfirmGetterIsPreserved(MethodMap methods) =>
     methods.TryGetValue("Landroidx/compose/material3/DrawerState;", out var declared) &&
-    declared.Any(method => method.Name == "getConfirmStateChange$material3" &&
+    declared.Any(method => method.Name == "getConfirmStateChange$androidx_compose_material3_material3" &&
         method.Signature == "()Lkotlin/jvm/functions/Function1;" && (method.Access & 8) == 0);
 
 static (string Owner, string Name, string Signature, uint Access, bool Direct)[] JniHelperContract() =>
@@ -335,7 +335,7 @@ static void RunSelfTests()
              ("()Ljava/lang/Object;", 1, false)];
         foreach (var (signature, access, expected) in cases)
         {
-            MethodMap methods = new() { [drawer] = [("getConfirmStateChange$material3", signature, access, false, 1)] };
+            MethodMap methods = new() { [drawer] = [("getConfirmStateChange$androidx_compose_material3_material3", signature, access, false, 1)] };
             Check(ConfirmGetterIsPreserved(methods) == expected);
         }
     });
@@ -584,7 +584,7 @@ static byte[] HelperDexFixture(string owner, bool declareMethods = true, string?
 static byte[] DexFixture(string owner, bool declareField, bool declareMethod = false)
 {
     string[] strings = [owner, "Ljava/lang/Object;", "changeListWriter",
-        "getConfirmStateChange$material3", "Lkotlin/jvm/functions/Function1;", "L"];
+        "getConfirmStateChange$androidx_compose_material3_material3", "Lkotlin/jvm/functions/Function1;", "L"];
     const int stringIds = 112;
     int typeIds = stringIds + 4 * strings.Length;
     int protoIds = typeIds + 12;

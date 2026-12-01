@@ -21,6 +21,43 @@
     <AndroidStoreUncompressedFileExtensions>$(AndroidStoreUncompressedFileExtensions);.prof;.profm</AndroidStoreUncompressedFileExtensions>
   </PropertyGroup>
 
+  <!--
+    Material3 Java payload swap. No .NET binding of Material3 1.5 is published,
+    so the managed side keeps the Xamarin.AndroidX.Compose.Material3Android
+    1.4.0.x binding (used for type metadata and the JNI calls that are
+    unchanged between 1.4 and 1.5), while the APK ships Material3 1.5.0 from
+    Google Maven. Material3 1.5.0 split part of its ripple code into the new
+    material3-ripple artifact, which has no binding either. Both are added
+    without bindings; dependency verification is off because their other
+    Maven dependencies are satisfied by the Compose 1.12 / graphics-shapes
+    NuGet packages referenced by Microsoft.AndroidX.Compose.
+  -->
+  <PropertyGroup>
+    <MicrosoftAndroidXComposeMaterial3Version
+        Condition="'$(MicrosoftAndroidXComposeMaterial3Version)' == ''">1.5.0</MicrosoftAndroidXComposeMaterial3Version>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AndroidApplication)' == 'true'">
+    <AndroidMavenLibrary Include="androidx.compose.material3:material3-android"
+                         Version="$(MicrosoftAndroidXComposeMaterial3Version)"
+                         Repository="Google" Bind="false" VerifyDependencies="false" />
+    <AndroidMavenLibrary Include="androidx.compose.material3:material3-ripple-android"
+                         Version="$(MicrosoftAndroidXComposeMaterial3Version)"
+                         Repository="Google" Bind="false" VerifyDependencies="false" />
+  </ItemGroup>
+
+  <Target Name="_MicrosoftAndroidXComposeRemoveMaterial3BindingAar"
+          BeforeTargets="_CategorizeAndroidLibraries"
+          Condition="'$(AndroidApplication)' == 'true'">
+    <ItemGroup>
+      <_MicrosoftAndroidXComposeMaterial3BindingAar Include="@(AndroidAarLibrary)"
+          Condition="$([System.String]::Copy('%(FullPath)').ToLowerInvariant().Contains('xamarin.androidx.compose.material3android'))" />
+      <AndroidAarLibrary Remove="@(_MicrosoftAndroidXComposeMaterial3BindingAar)" />
+    </ItemGroup>
+    <Message Importance="normal"
+             Text="Microsoft.AndroidX.Compose: replaced Material3 binding AAR @(_MicrosoftAndroidXComposeMaterial3BindingAar->'%(Filename)') with Material3 $(MicrosoftAndroidXComposeMaterial3Version) from Google Maven." />
+  </Target>
+
   <ItemGroup Condition="'$(AndroidApplication)' == 'true'
                         And '$(MicrosoftAndroidXComposeEnableBaselineProfile)' == 'true'">
     <AndroidArtProfile Include="$(_MicrosoftAndroidXComposeBaselineProfile)" />

@@ -5,5 +5,5 @@
 }
 # The transaction tests inspect the current native veto through raw JNI.
 -keepclassmembers class androidx.compose.material3.DrawerState {
-    public kotlin.jvm.functions.Function1 getConfirmStateChange$material3();
+    public kotlin.jvm.functions.Function1 getConfirmStateChange$androidx_compose_material3_material3();
 }

@@ -79,10 +79,13 @@ public class CarouselDefaultsTests
                 ?? throw new InvalidOperationException("CarouselState JVM peer was unavailable.");
             Assert.AreEqual(1, state.CurrentItem);
 
-            await RunOnUiThread(activity, () => state.ScrollToItemAsync(8));
+            // Target an item well before the end of the 12-item list: once the
+            // carousel is scrolled to its end, Material3 1.5 reports the last
+            // item (11) as current where 1.4 reported the requested index.
+            await RunOnUiThread(activity, () => state.ScrollToItemAsync(4));
             await WaitFor(
                 () => state.CurrentItem,
-                static value => value == 8,
+                static value => value == 4,
                 TimeSpan.FromSeconds(10),
                 "CarouselState did not expose the live snapped item.");
 
@@ -270,7 +273,7 @@ public class CarouselDefaultsTests
         }
         while (DateTime.UtcNow < deadline);
 
-        Assert.Fail(message);
+        Assert.Fail($"{message} Last observed value: {value}.");
         return value;
     }
 }

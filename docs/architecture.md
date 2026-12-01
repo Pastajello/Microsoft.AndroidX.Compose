@@ -2027,9 +2027,11 @@ class.
 
 ## Still missing (tracked)
 
-- M3 Expressive newcomers (SplitButton, ButtonGroup,
-  LoadingIndicator) — see
+- M3 Expressive newcomers (SplitButton, ButtonGroup) — see
   [#54](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/54).
+  `LoadingIndicator` (indeterminate) is available: apps ship the Material3
+  1.5.0 Java payload from Google Maven (no 1.5 .NET binding exists yet; the
+  managed side keeps the 1.4.0.x binding), on Compose 1.12.1.
 - M3 Expressive FAB variants (MediumFAB, FAB menu, ToggleFAB) — see
   [#103](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/103).
 - Custom `Layout {}` primitive — Measurable / Placeable / MeasureScope —

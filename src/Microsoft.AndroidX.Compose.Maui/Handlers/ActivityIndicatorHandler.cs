@@ -1,5 +1,6 @@
 using AndroidX.Compose;
 using AndroidX.Compose.Runtime;
+using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
 using ComposeCircularProgressIndicator = AndroidX.Compose.CircularProgressIndicator;
@@ -68,9 +69,20 @@ public partial class ActivityIndicatorHandler : ComposeElementHandler<IActivityI
             return new Box { Modifier = gestureModifier };
 
         var packed = _color.Value;
+        var color = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : (ComposeColor?)null;
+
+        if (MauiContext?.Services.GetService<ComposeOptions>()?.UseExpressiveComponents == true)
+        {
+            return new LoadingIndicator
+            {
+                Color = color,
+                Modifier = gestureModifier,
+            };
+        }
+
         return new ComposeCircularProgressIndicator
         {
-            Color = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : null,
+            Color = color,
             Modifier = gestureModifier,
         };
     }

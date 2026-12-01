@@ -969,6 +969,10 @@ AndroidX.Compose.LocalFocusManager
 AndroidX.Compose.LocalLifecycleOwner
 AndroidX.Compose.LocalResources
 AndroidX.Compose.LocalView
+AndroidX.Compose.LoadingIndicator
+AndroidX.Compose.LoadingIndicator.Color.get -> AndroidX.Compose.Color?
+AndroidX.Compose.LoadingIndicator.Color.set -> void
+AndroidX.Compose.LoadingIndicator.LoadingIndicator() -> void
 AndroidX.Compose.MaterialMotionScheme
 AndroidX.Compose.MaterialMotionScheme.Expressive = 1 -> AndroidX.Compose.MaterialMotionScheme
 AndroidX.Compose.MaterialMotionScheme.Standard = 0 -> AndroidX.Compose.MaterialMotionScheme
@@ -1978,6 +1982,7 @@ override AndroidX.Compose.FocusState.GetHashCode() -> int
 override AndroidX.Compose.FocusState.ToString() -> string!
 override AndroidX.Compose.HorizontalCenteredHeroCarousel<T>.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void
 override AndroidX.Compose.HorizontalDivider.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void
+override AndroidX.Compose.LoadingIndicator.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void
 override AndroidX.Compose.HorizontalMultiBrowseCarousel<T>.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void
 override AndroidX.Compose.HorizontalPager<T>.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void
 override AndroidX.Compose.HorizontalUncontainedCarousel<T>.Render(AndroidX.Compose.Runtime.IComposer! composer) -> void

@@ -81,6 +81,10 @@
     <PackageReference Include="Xamarin.AndroidX.Compose.Foundation.Layout.Android" />
     <PackageReference Include="Xamarin.AndroidX.Compose.Material3" />
     <PackageReference Include="Xamarin.AndroidX.Compose.Material3Android" />
+    <!-- Runtime dependencies of the swapped-in Material3 1.5.0 payload. -->
+    <PackageReference Include="Xamarin.AndroidX.Compose.Material.Ripple.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Compose.UI.Util.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Graphics.Shapes.Android" />
     <PackageReference Include="Xamarin.AndroidX.Compose.Material3.Adaptive" />
     <PackageReference Include="Xamarin.AndroidX.Compose.Material3.AdaptiveAndroid" />
     <PackageReference Include="Xamarin.AndroidX.Compose.Material3.Adaptive.Layout" />
