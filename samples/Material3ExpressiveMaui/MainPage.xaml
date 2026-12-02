@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m3="clr-namespace:Microsoft.AndroidX.Compose.Maui.Expressive;assembly=Microsoft.AndroidX.Compose.Maui.Expressive"
+             x:Class="Material3ExpressiveMaui.MainPage"
+             Title="Material 3 Expressive">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,16,24,32" Spacing="14">
+
+            <Label Text="Material 3 Expressive"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+            <Label x:Name="PlatformLabel"
+                   Text="Same XAML on Android and iOS." />
+            <Label x:Name="LastActionLabel"
+                   Text="Last action: none"
+                   FontAttributes="Italic" />
+
+            <!-- Live color scheme switch (Android; no effect elsewhere). -->
+            <Label Text="Colors" FontAttributes="Bold" FontSize="18" />
+            <m3:ButtonGroup x:Name="PaletteGroup"
+                            Items="Brand, Expressive, Vibrant, Dynamic"
+                            SelectedIndex="0"
+                            SelectionChanged="OnPaletteChanged" />
+
+            <!-- Standard MAUI controls: Expressive rendering on Android. -->
+            <Label Text="Loading indicator" FontAttributes="Bold" FontSize="18" />
+            <HorizontalStackLayout Spacing="16">
+                <Button x:Name="ToggleButton"
+                        Text="Stop"
+                        Clicked="OnToggleClicked" />
+                <ActivityIndicator x:Name="Indicator"
+                                   IsRunning="True"
+                                   WidthRequest="48"
+                                   HeightRequest="48" />
+            </HorizontalStackLayout>
+
+            <Label Text="Wavy progress" FontAttributes="Bold" FontSize="18" />
+            <ProgressBar x:Name="Progress" Progress="0.6" />
+            <Slider x:Name="ValueSlider"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="60"
+                    ValueChanged="OnSliderChanged" />
+            <Label x:Name="SliderLabel" Text="progress = 60%" />
+
+            <Label Text="Indicator variants" FontAttributes="Bold" FontSize="18" />
+            <Label Text="Contained, determinate (slider), circular wavy, circular wavy determinate" FontSize="13" />
+            <HorizontalStackLayout Spacing="20">
+                <m3:LoadingIndicator IsContained="True" />
+                <m3:LoadingIndicator x:Name="DeterminateLoading" Progress="0.6" />
+                <m3:WavyProgressIndicator IsCircular="True" WidthRequest="48" HeightRequest="48" />
+                <m3:WavyProgressIndicator x:Name="CircularProgress" IsCircular="True" Progress="0.6"
+                                          WidthRequest="48" HeightRequest="48" />
+            </HorizontalStackLayout>
+            <Label Text="Linear wavy, indeterminate" FontSize="13" />
+            <m3:WavyProgressIndicator />
+
+            <Label Text="Button sizes" FontAttributes="Bold" FontSize="18" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="XS" m3:ExpressiveButton.Size="ExtraSmall" Clicked="OnActionClicked" />
+                <Button Text="Small" m3:ExpressiveButton.Size="Small" Clicked="OnActionClicked" />
+                <Button Text="Medium" m3:ExpressiveButton.Size="Medium" Clicked="OnActionClicked" />
+            </HorizontalStackLayout>
+            <Button Text="Large" m3:ExpressiveButton.Size="Large" Clicked="OnActionClicked" />
+            <Button Text="XL" m3:ExpressiveButton.Size="ExtraLarge" Clicked="OnActionClicked" />
+
+            <Label Text="Shape-morphing buttons (press and hold)" FontAttributes="Bold" FontSize="18" />
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Save" Clicked="OnActionClicked" />
+                <Button Text="Share" Clicked="OnActionClicked" />
+            </HorizontalStackLayout>
+
+            <!-- Expressive controls: Compose on Android, fallbacks elsewhere. -->
+            <Label Text="Connected button group" FontAttributes="Bold" FontSize="18" />
+            <m3:ButtonGroup x:Name="RangeGroup"
+                            Items="Day, Week, Month"
+                            SelectedIndex="1"
+                            SelectionChanged="OnRangeChanged" />
+
+            <Label Text="Split button" FontAttributes="Bold" FontSize="18" />
+            <m3:SplitButton Text="Send"
+                            MenuItems="Schedule send, Save draft, Discard"
+                            Clicked="OnSendClicked"
+                            MenuItemSelected="OnSendMenuItem" />
+
+            <Label Text="Floating toolbar" FontAttributes="Bold" FontSize="18" />
+            <m3:FloatingToolbar Items="Edit, Share, Favorite, Delete"
+                                ItemClicked="OnToolbarItem" />
+
+            <Label Text="FAB menu" FontAttributes="Bold" FontSize="18" />
+            <m3:FabMenu Items="Email, Person, Settings"
+                        ItemSelected="OnFabItem" />
+
+            <Label Text="Material shapes (tap the last one)" FontAttributes="Bold" FontSize="18" />
+            <HorizontalStackLayout Spacing="10">
+                <Image Source="dotnet_bot.png" WidthRequest="56" HeightRequest="56" Aspect="AspectFill"
+                       BackgroundColor="#E8DEF8" m3:ExpressiveShape.Shape="Cookie9Sided" />
+                <Image Source="dotnet_bot.png" WidthRequest="56" HeightRequest="56" Aspect="AspectFill"
+                       BackgroundColor="#E8DEF8" m3:ExpressiveShape.Shape="Clover4Leaf" />
+                <Image Source="dotnet_bot.png" WidthRequest="56" HeightRequest="56" Aspect="AspectFill"
+                       BackgroundColor="#E8DEF8" m3:ExpressiveShape.Shape="Sunny" />
+                <Image Source="dotnet_bot.png" WidthRequest="56" HeightRequest="56" Aspect="AspectFill"
+                       BackgroundColor="#E8DEF8" m3:ExpressiveShape.Shape="Heart" />
+                <Image x:Name="CyclingShape" Source="dotnet_bot.png" WidthRequest="56" HeightRequest="56"
+                       Aspect="AspectFill" BackgroundColor="#E8DEF8" m3:ExpressiveShape.Shape="Pentagon">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnShapeTapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </HorizontalStackLayout>
+
+            <Label Text="Inputs" FontAttributes="Bold" FontSize="18" />
+            <Entry Placeholder="Your name" />
+            <HorizontalStackLayout Spacing="12">
+                <Switch IsToggled="True" />
+                <CheckBox IsChecked="True" />
+                <Label Text="Switch and CheckBox" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

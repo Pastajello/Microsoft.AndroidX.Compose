@@ -1,6 +1,7 @@
 using AndroidX.Compose;
 using AndroidX.Compose.Runtime;
 using AndroidX.Compose.UI.Platform;
+using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Loaders;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
@@ -105,6 +106,18 @@ public partial class ImageHandler : ComposeElementHandler<MauiIImage>
     static readonly Modifier s_fillMaxSize = Modifier.FillMaxSize();
 
     /// <inheritdoc/>
+    /// <summary>Explicit size from WidthRequest / HeightRequest, else fill the slot.</summary>
+    static Modifier SizeFor(MauiIImage view) =>
+        view is Microsoft.Maui.Controls.VisualElement element
+            ? (element.WidthRequest, element.HeightRequest) switch
+            {
+                ( >= 0d, >= 0d ) => Modifier.Size(new Dp((float)element.WidthRequest), new Dp((float)element.HeightRequest)),
+                ( >= 0d, _ )     => Modifier.Width(new Dp((float)element.WidthRequest)),
+                ( _, >= 0d )     => Modifier.Height(new Dp((float)element.HeightRequest)),
+                _                => s_fillMaxSize,
+            }
+            : s_fillMaxSize;
+
     public override ComposableNode BuildNode(IComposer composer)
     {
         var virtualView = VirtualView
@@ -118,7 +131,18 @@ public partial class ImageHandler : ComposeElementHandler<MauiIImage>
         // box MAUI sized for it. The placeholder Box gets the modifier
         // too so an Image with Opacity=0 stays invisible even before
         // the source loads.
-        var modifier = s_fillMaxSize.ApplyViewProperties(virtualView).ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView);
+        // Optional Material 3 Expressive shape clip (ExpressiveShape.Shape from
+        // Microsoft.AndroidX.Compose.Maui.Expressive), applied after the fill so
+        // the background and image are both clipped to the polygon.
+        // Compose-aware handlers size themselves: honor WidthRequest /
+        // HeightRequest (otherwise fill the slot), then clip, then paint a
+        // solid Background inside the clip.
+        var start = SizeFor(virtualView);
+        if (MaterialShapeLibrary.ToShape(ExpressiveShapeHooks.ShapeName?.Invoke(virtualView), composer) is { } shape)
+            start = start.Clip(shape);
+        if (virtualView.Background is SolidPaint { Color: { } background })
+            start = start.Background(ColorMapping.ToCompose(background));
+        var modifier = start.ApplyViewProperties(virtualView).ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView);
         var cs = _contentScale.Value;
 
         // Painter wins over the resource id so a freshly-loaded

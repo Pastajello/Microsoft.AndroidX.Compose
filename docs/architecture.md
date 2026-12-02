@@ -2027,11 +2027,20 @@ class.
 
 ## Still missing (tracked)
 
-- M3 Expressive newcomers (SplitButton, ButtonGroup) — see
+- Public Compose facades for the M3 Expressive newcomers (SplitButton,
+  ButtonGroup) — see
   [#54](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/54).
-  `LoadingIndicator` (indeterminate) is available: apps ship the Material3
-  1.5.0 Java payload from Google Maven (no 1.5 .NET binding exists yet; the
-  managed side keeps the 1.4.0.x binding), on Compose 1.12.1.
+  Apps ship the Material3 1.5.0 Java payload from Google Maven (no 1.5 .NET
+  binding exists yet; the managed side keeps the 1.4.0.x binding), on Compose
+  1.12.1. `LoadingIndicator` is public; the loading indicator variants
+  (determinate, contained), wavy progress indicators (linear/circular,
+  determinate/indeterminate), shape-morphing and sized buttons, connected
+  toggle buttons, split button, floating toolbar, FAB menu and the
+  MaterialShapes library (`MaterialShapes.cs`) exist as internal nodes used by
+  the MAUI backend and by the `Microsoft.AndroidX.Compose.Maui.Expressive`
+  controls. Seeded and dynamic color schemes are built by
+  `ComposeThemeFactory` (Compose.Maui) from Material Components' color
+  utilities, which Google marks as internal API.
 - M3 Expressive FAB variants (MediumFAB, FAB menu, ToggleFAB) — see
   [#103](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/103).
 - Custom `Layout {}` primitive — Measurable / Placeable / MeasureScope —

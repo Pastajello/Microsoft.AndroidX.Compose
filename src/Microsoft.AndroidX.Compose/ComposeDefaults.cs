@@ -97,6 +97,53 @@ using AndroidX.Compose;
 [assembly: ComposeDefaults("LoadingIndicatorDefault",
     "modifier", "color", "polygons")]
 
+// Material 3 Expressive bridges in ExpressiveBridges.cs (Material3 1.5.0).
+[assembly: ComposeDefaults("LinearWavyProgressIndicatorDefault",
+    "!progress", "modifier", "color", "trackColor", "stroke", "trackStroke",
+    "gapSize", "stopSize", "amplitude", "wavelength", "waveSpeed")]
+[assembly: ComposeDefaults("ButtonShapesDefault", "shape", "pressedShape")]
+[assembly: ComposeDefaults("MaterialShapeToShapeDefault", "startAngle")]
+[assembly: ComposeDefaults("WavyIndeterminateDefault",
+    "modifier", "color", "trackColor", "stroke", "trackStroke", "gapSize",
+    "amplitude", "wavelength", "waveSpeed")]
+[assembly: ComposeDefaults("CircularWavyDeterminateDefault",
+    "!progress", "modifier", "color", "trackColor", "stroke", "trackStroke",
+    "gapSize", "amplitude", "wavelength", "waveSpeed")]
+[assembly: ComposeDefaults("LoadingIndicatorDeterminateDefault",
+    "!progress", "modifier", "color", "polygons")]
+[assembly: ComposeDefaults("ContainedLoadingIndicatorDefault",
+    "modifier", "containerColor", "indicatorColor", "containerShape", "polygons")]
+[assembly: ComposeDefaults("ContainedLoadingIndicatorDeterminateDefault",
+    "!progress", "modifier", "containerColor", "indicatorColor", "containerShape", "polygons")]
+[assembly: ComposeDefaults("ButtonWithShapesDefault",
+    "!onClick", "!shapes", "modifier", "!enabled", "colors", "elevation", "border",
+    "contentPadding", "interactionSource", "!content")]
+[assembly: ComposeDefaults("ConnectedButtonShapesDefault",
+    "shape", "pressedShape", "checkedShape")]
+[assembly: ComposeDefaults("ToggleButtonDefault",
+    "!checked", "!onCheckedChange", "modifier", "buttonSize", "!enabled", "icon",
+    "!shapes", "colors", "elevation", "border", "contentPadding", "interactionSource",
+    "!content")]
+[assembly: ComposeDefaults("SplitButtonLayoutDefault",
+    "!leadingButton", "!trailingButton", "modifier", "spacing")]
+[assembly: ComposeDefaults("SplitLeadingButtonDefault",
+    "!onClick", "modifier", "!enabled", "shapes", "colors", "elevation", "border",
+    "contentPadding", "interactionSource", "!content")]
+[assembly: ComposeDefaults("SplitTrailingButtonDefault",
+    "!checked", "!onCheckedChange", "modifier", "!enabled", "shapes", "colors",
+    "elevation", "border", "contentPadding", "interactionSource", "!content")]
+[assembly: ComposeDefaults("HorizontalFloatingToolbarDefault",
+    "!expanded", "modifier", "colors", "contentPadding", "scrollBehavior", "shape",
+    "leadingContent", "trailingContent", "expandedShadowElevation",
+    "collapsedShadowElevation", "!content")]
+[assembly: ComposeDefaults("FloatingActionButtonMenuDefault",
+    "!expanded", "!button", "modifier", "horizontalAlignment", "!content")]
+[assembly: ComposeDefaults("ToggleFloatingActionButtonDefault",
+    "!checked", "!onCheckedChange", "modifier", "containerColor", "contentAlignment",
+    "containerSize", "containerCornerRadius", "!content")]
+[assembly: ComposeDefaults("FloatingActionButtonMenuItemDefault",
+    "!onClick", "!text", "!icon", "modifier", "containerColor", "contentColor")]
+
 // androidx.compose.animation.AnimatedVisibilityKt.AnimatedVisibility(bool, ...) —
 // declarative form (not generic) because AnimatedVisibilityKt has multiple
 // overloads (Boolean, MutableTransitionState, Transition<T> extension,
@@ -238,6 +285,15 @@ using AndroidX.Compose;
 // bridge generator doesn't read).
 [assembly: ComposeDefaults("IconPainterDefault",
     "!painter", "contentDescription", "modifier", "tint")]
+
+// androidx.compose.material3.IconKt.Icon-ww6aTOc (ImageVector overload):
+// imageVector, contentDescription, modifier, tint. The generic IconDefault
+// is derived from the (Painter, ColorProducer, contentDescription, modifier)
+// overload, whose bit order differs: using it for ImageVector icons cleared
+// the modifier bit (null modifier -> NPE in Icon) and the tint bit
+// (transparent icon when a modifier was set).
+[assembly: ComposeDefaults("IconImageVectorDefault",
+    "imageVector", "contentDescription", "modifier", "tint")]
 
 // androidx.compose.material3.ButtonKt.Button: 10 user params,
 // bit 0 = onClick, bit 9 = content (both always provided).

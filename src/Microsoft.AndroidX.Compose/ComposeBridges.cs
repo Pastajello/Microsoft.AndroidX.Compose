@@ -935,7 +935,7 @@ internal static partial class ComposeBridges
     [ComposeFacade(
         ClassName         = "Icon",
         SecondaryCtor     = nameof(IconImageVector),
-        SecondaryDefaults = typeof(IconDefault))]
+        SecondaryDefaults = typeof(IconImageVectorDefault))]
     public static partial void IconPainter(
         [PainterResource] Painter painter,
         string?    contentDescription,

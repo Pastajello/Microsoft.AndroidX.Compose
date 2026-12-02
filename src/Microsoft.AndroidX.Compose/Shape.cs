@@ -28,6 +28,9 @@ public class Shape : Java.Lang.Object
         GC.KeepAlive(peer);
     }
 
+    /// <summary>Wrap a JNI reference to an <c>androidx.compose.ui.graphics.Shape</c>.</summary>
+    internal static Shape FromHandle(IntPtr handle, JniHandleOwnership transfer) => new(handle, transfer);
+
     /// <summary>
     /// <c>androidx.compose.foundation.shape.RoundedCornerShape(corner: Dp)</c>
     /// — equal radius on all four corners.

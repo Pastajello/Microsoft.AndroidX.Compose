@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Unit tests for the cross-platform (net10.0) side of
+    Microsoft.AndroidX.Compose.Maui.Expressive: control properties, events,
+    fallback content and options. The Android rendering is covered by
+    ExpressiveComponentsTests in Microsoft.AndroidX.Compose.DeviceTests.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Microsoft.AndroidX.Compose.Maui.Expressive.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui.Expressive\Microsoft.AndroidX.Compose.Maui.Expressive.csproj" />
+  </ItemGroup>
+</Project>

@@ -7,6 +7,7 @@
   <Folder Name="/Samples/">
     <Project Path="samples/Jetchat/Jetchat.csproj" />
     <Project Path="samples/JetNews/JetNews.csproj" />
+    <Project Path="samples/Material3ExpressiveMaui/Material3ExpressiveMaui.csproj" />
     <Project Path="samples/Reply/Reply.csproj" />
     <Project Path="src/Microsoft.AndroidX.Compose.Gallery/Microsoft.AndroidX.Compose.Gallery.csproj" />
     <Project Path="src/Microsoft.AndroidX.Compose.Maui.Sample/Microsoft.AndroidX.Compose.Maui.Sample.csproj" />
@@ -15,6 +16,8 @@
   <Project Path="src/Microsoft.AndroidX.Compose.DeviceTests/Microsoft.AndroidX.Compose.DeviceTests.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.Maui.DeviceTests/Microsoft.AndroidX.Compose.Maui.DeviceTests.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.Maui/Microsoft.AndroidX.Compose.Maui.csproj" />
+  <Project Path="src/Microsoft.AndroidX.Compose.Maui.Expressive/Microsoft.AndroidX.Compose.Maui.Expressive.csproj" />
+  <Project Path="src/Microsoft.AndroidX.Compose.Maui.Expressive.Tests/Microsoft.AndroidX.Compose.Maui.Expressive.Tests.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.SourceGenerators.Tests/Microsoft.AndroidX.Compose.SourceGenerators.Tests.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.SourceGenerators/Microsoft.AndroidX.Compose.SourceGenerators.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.Templates/Microsoft.AndroidX.Compose.Templates.csproj" />

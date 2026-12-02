@@ -207,11 +207,7 @@ public partial class NavigationPageHandler : ViewHandler<IStackNavigationView, C
 
         // C# disallows mixing property assignments with collection-init
         // items in one initializer block (CS0747), so build then Add.
-        var themed = new MaterialTheme
-        {
-            Dark            = _theme.IsDark.Value,
-            UseDynamicColor = false,
-        };
+        var themed = ComposeThemeFactory.Create(MauiContext, _theme.IsDark.Value);
         themed.Add(scaffold);
         return themed;
     }

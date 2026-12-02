@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Cross-platform entry point for Material 3 Expressive in .NET MAUI apps.
+    net10.0-android forwards to the Compose backend (Microsoft.AndroidX.Compose.Maui);
+    the plain net10.0 asset is what iOS, Mac Catalyst and Windows apps resolve, and
+    there UseMaterial3Expressive() leaves the stock MAUI handlers untouched.
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0</TargetFrameworks>
+    <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">24</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Microsoft.AndroidX.Compose.Maui</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui\Microsoft.AndroidX.Compose.Maui.csproj" />
+  </ItemGroup>
+</Project>

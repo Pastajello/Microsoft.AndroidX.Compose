@@ -152,11 +152,7 @@ public partial class FlyoutViewHandler : ViewHandler<IFlyoutView, DrawerLayout>,
         if (_theme is null)
             return content;
 
-        var themed = new MaterialTheme
-        {
-            Dark = _theme.IsDark.Value,
-            UseDynamicColor = false,
-        };
+        var themed = ComposeThemeFactory.Create(MauiContext, _theme.IsDark.Value);
         themed.Add(content);
         return themed;
     }

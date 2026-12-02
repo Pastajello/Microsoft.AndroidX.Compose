@@ -1,6 +1,5 @@
 using AndroidX.Compose;
 using AndroidX.Compose.UI.Platform;
-using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
 using StockPageHandler = Microsoft.Maui.Handlers.PageHandler;
@@ -109,19 +108,13 @@ public partial class PageHandler : ViewHandler<IContentView, ComposeView>
         // flipping the MAUI theme triggers recomposition without the
         // consumer reaching into Compose.
         var theme = context.Services.GetRequiredService<ThemeManager>();
-        var motionScheme = context.Services.GetRequiredService<ComposeOptions>().MotionScheme;
 
         var content = page.PresentedContent;
         if (content is null)
         {
             compose.SetContent(_ =>
             {
-                var empty = new MaterialTheme
-                {
-                    Dark            = theme.IsDark.Value,
-                    UseDynamicColor = false,
-                    MotionScheme    = motionScheme,
-                };
+                var empty = ComposeThemeFactory.Create(context, theme.IsDark.Value);
                 empty.Add(new Surface { Modifier = Modifier.FillMaxSize() });
                 return empty;
             });
@@ -141,18 +134,12 @@ public partial class PageHandler : ViewHandler<IContentView, ComposeView>
             // review screenshot.
             var root = new Surface { Modifier = Modifier.FillMaxSize() };
             root.Add(node);
-            // Reading IsDark.Value here ties this composition to the
-            // singleton state. UseDynamicColor=false because Material
-            // You would otherwise pull a wallpaper-derived palette and
-            // ignore MAUI's signal entirely. C# disallows mixing
-            // property assignments with collection-init items in one
-            // initializer block (CS0747), so build then Add.
-            var themed = new MaterialTheme
-            {
-                Dark            = theme.IsDark.Value,
-                UseDynamicColor = false,
-                MotionScheme    = motionScheme,
-            };
+            // Reading IsDark.Value (and ComposeOptions.Version inside the
+            // factory) ties this composition to the theme state, so MAUI
+            // theme flips and runtime option changes recompose the page.
+            // Dynamic color stays off unless ComposeOptions.DynamicColor
+            // opts in, so MAUI's light/dark signal is honored by default.
+            var themed = ComposeThemeFactory.Create(context, theme.IsDark.Value);
             themed.Add(root);
             return themed;
         });

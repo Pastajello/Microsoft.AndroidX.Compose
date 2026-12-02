@@ -1,5 +1,6 @@
 using AndroidX.Compose;
 using AndroidX.Compose.Runtime;
+using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
 using ComposeColor = AndroidX.Compose.Color;
@@ -64,12 +65,26 @@ public partial class ProgressBarHandler : ComposeElementHandler<IProgress>
             ?? throw new InvalidOperationException("VirtualView not set on ProgressBarHandler.");
 
         var packed = _color.Value;
+        var color  = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : (ComposeColor?)null;
+        var outer  = Modifier.FillMaxWidth().ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView);
+
+        if (ComposeOptions.ExpressiveComponentsEnabled(MauiContext))
+        {
+            var wavy = new WavyLinearProgressIndicator
+            {
+                Progress = _progress.Value,
+                Color    = color,
+            };
+            wavy.PrependModifier(outer);
+            return wavy;
+        }
+
         var bar = new ComposeLinearProgressIndicator
         {
             Progress = _progress.Value,
-            Color    = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : null,
+            Color    = color,
         };
-        bar.PrependModifier(Modifier.FillMaxWidth().ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView));
+        bar.PrependModifier(outer);
         return bar;
     }
 

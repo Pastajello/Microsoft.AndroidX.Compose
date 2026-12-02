@@ -9,6 +9,10 @@ using System.Runtime.CompilerServices;
 // the trusted Maui backend depend on them.
 [assembly: InternalsVisibleTo("Microsoft.AndroidX.Compose.Maui")]
 
+// Microsoft.AndroidX.Compose.Maui.Expressive renders the Material 3
+// Expressive MAUI controls through the internal Expressive nodes.
+[assembly: InternalsVisibleTo("Microsoft.AndroidX.Compose.Maui.Expressive")]
+
 // Microsoft.AndroidX.Compose.DeviceTests exercises runtime behaviour
 // of internal-only types — Modifier.StructuralKey / ModifierOpKey /
 // ChangedBits / DiffSlotShift / MutableComposableLambda0 — that we

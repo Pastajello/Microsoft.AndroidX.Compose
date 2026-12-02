@@ -2,6 +2,7 @@ using AndroidX.Compose;
 using AndroidX.Compose.Material3;
 using AndroidX.Compose.Runtime;
 using AndroidX.Compose.UI.Platform;
+using Microsoft.AndroidX.Compose.Maui.Hosting;
 using Microsoft.AndroidX.Compose.Maui.Loaders;
 using Microsoft.AndroidX.Compose.Maui.Platform;
 using Microsoft.Maui.Handlers;
@@ -118,39 +119,65 @@ public partial class ButtonHandler : ComposeElementHandler<IButton>
         var padding         = (virtualView as IPadding)?.Padding ?? Thickness.Zero;
         var hasCustomText   = letterSpacing.HasValue || fontSize.HasValue || bold;
 
-        var button = new ComposeButton(onClick: OnClicked);
-        // Optional leading image — only added when ImageSource resolved.
-        if (_loader is { } loader)
-        {
-            if (loader.Painter.Value is { } painter)
-                button.Add(new ComposeImage(painter));
-            else if (loader.DrawableResourceId.Value is int id)
-                button.Add(new ComposeImage(id));
-        }
-        var textNode = new ComposeText(_text.Value)
-        {
-            LetterSpacing = letterSpacing.HasValue ? new Sp(1) * letterSpacing.Value : null,
-            FontSize      = fontSize.HasValue ? new Sp(fontSize.Value) : null,
-            FontWeight    = bold ? ComposeFontWeight.Bold : null,
-        };
-        button.Add(textNode);
-
-        if (container is not null || content is not null)
-            button.Colors = composer.ButtonColors(
+        var hasStroke = strokeColor is not null && strokeThickness > 0f;
+        ButtonColors? colors = container is not null || content is not null
+            ? composer.ButtonColors(
                 containerColor: container is { } containerValue
                     ? ComposeColor.FromPacked(containerValue)
                     : null,
                 contentColor: content is { } contentValue
                     ? ComposeColor.FromPacked(contentValue)
-                    : null);
-        if (cornerRadius >= 0)
-            button.Shape = new RoundedCornerShape(new Dp(cornerRadius));
-        if (padding != Thickness.Zero)
-            button.ContentPadding = new PaddingValues(
+                    : null)
+            : null;
+        Shape? shape = cornerRadius >= 0 ? new RoundedCornerShape(new Dp(cornerRadius)) : null;
+        PaddingValues? contentPadding = padding != Thickness.Zero
+            ? new PaddingValues(
                 start:  new Dp((float)padding.Left),
                 top:    new Dp((float)padding.Top),
                 end:    new Dp((float)padding.Right),
-                bottom: new Dp((float)padding.Bottom));
+                bottom: new Dp((float)padding.Bottom))
+            : null;
+
+        // Material 3 Expressive: the shape morphs while pressed. A stroke is
+        // drawn as an outer Modifier.Border in the resting shape, which would
+        // not follow the morph, so stroked buttons keep the standard button.
+        if (!hasStroke && ComposeOptions.ExpressiveComponentsEnabled(MauiContext))
+        {
+            // Optional Expressive size (ExpressiveButton.Size): spec height,
+            // padding and label size, with shapes scaled for that height.
+            var height = ExpressiveButtonHooks.ContainerHeight?.Invoke(virtualView);
+            if (height is { } h)
+            {
+                var horizontal = new Dp(ExpressiveButtonHooks.HorizontalPadding(h));
+                contentPadding = new PaddingValues(start: horizontal, top: new Dp(0), end: horizontal, bottom: new Dp(0));
+                fontSize = ExpressiveButtonHooks.LabelSize(h);
+            }
+            var morph = new ShapeMorphButton(OnClicked)
+            {
+                Shape           = shape,
+                Colors          = colors,
+                ContentPadding  = contentPadding,
+                ContainerHeight = height,
+            };
+            AddButtonContent(morph, letterSpacing, fontSize, bold);
+            var start = _fillWidth.Value ? Modifier.FillMaxWidth() : Modifier.Companion;
+            if (height is { } containerHeight)
+                start = start.Height(new Dp(containerHeight));
+            morph.PrependModifier(start
+                .ApplyViewProperties(virtualView)
+                .ApplyGestures(virtualView, MauiContext)
+                .ApplySemantics(virtualView));
+            return morph;
+        }
+
+        var button = new ComposeButton(onClick: OnClicked);
+        AddButtonContent(button, letterSpacing, fontSize, bold);
+        if (colors is not null)
+            button.Colors = colors;
+        if (shape is not null)
+            button.Shape = shape;
+        if (contentPadding is not null)
+            button.ContentPadding = contentPadding;
         // Optional stroke chain — Compose Button has no built-in border slot.
         // Wrap the outer Modifier with Modifier.Border when a stroke is set.
         var outer = (_fillWidth.Value ? Modifier.FillMaxWidth() : Modifier.Companion);
@@ -172,6 +199,25 @@ public partial class ButtonHandler : ComposeElementHandler<IButton>
     {
         _loader?.Reset();
         base.DisconnectHandler(platformView);
+    }
+
+    /// <summary>Adds the optional leading image and the text node to a button container.</summary>
+    void AddButtonContent(ComposableContainer button, float? letterSpacing, int? fontSize, bool bold)
+    {
+        // Optional leading image — only added when ImageSource resolved.
+        if (_loader is { } loader)
+        {
+            if (loader.Painter.Value is { } painter)
+                button.Add(new ComposeImage(painter));
+            else if (loader.DrawableResourceId.Value is int id)
+                button.Add(new ComposeImage(id));
+        }
+        button.Add(new ComposeText(_text.Value)
+        {
+            LetterSpacing = letterSpacing.HasValue ? new Sp(1) * letterSpacing.Value : null,
+            FontSize      = fontSize.HasValue ? new Sp(fontSize.Value) : null,
+            FontWeight    = bold ? ComposeFontWeight.Bold : null,
+        });
     }
 
     void OnClicked()

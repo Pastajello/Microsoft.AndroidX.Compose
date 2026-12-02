@@ -71,7 +71,7 @@ public partial class ActivityIndicatorHandler : ComposeElementHandler<IActivityI
         var packed = _color.Value;
         var color = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : (ComposeColor?)null;
 
-        if (MauiContext?.Services.GetService<ComposeOptions>()?.UseExpressiveComponents == true)
+        if (ComposeOptions.ExpressiveComponentsEnabled(MauiContext))
         {
             return new LoadingIndicator
             {
