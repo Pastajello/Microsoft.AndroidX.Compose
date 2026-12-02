@@ -9,8 +9,7 @@ namespace Microsoft.AndroidX.Compose.Maui.Handlers;
 
 /// <summary>
 /// MAUI <see cref="Microsoft.Maui.Controls.ContentView"/> handler that
-/// renders as a passthrough <see cref="Box"/> with
-/// <c>Modifier.FillMaxSize().Padding(...)</c>, walking
+/// renders as a Compose <c>Layout</c> running the view's MAUI layout, walking
 /// <see cref="IContentView.PresentedContent"/> through the same
 /// <see cref="ComposeWalker"/> pipeline used by
 /// <see cref="PageHandler"/>.
@@ -32,7 +31,7 @@ namespace Microsoft.AndroidX.Compose.Maui.Handlers;
 /// so the stock background mapper would write a colour to a detached
 /// view (the parent renders the wrapping <c>Box</c> directly).</para>
 /// </remarks>
-public partial class ContentViewHandler : ComposeElementHandler<IContentView>
+public partial class ContentViewHandler : ComposeElementHandler<IContentView>, IMauiLayoutHost
 {
     /// <summary>
     /// Property mapper that forwards MAUI <see cref="IContentView"/>
@@ -48,11 +47,15 @@ public partial class ContentViewHandler : ComposeElementHandler<IContentView>
 
     /// <summary>Command mapper (inherits view-level commands; no extras).</summary>
     public static CommandMapper<IContentView, ContentViewHandler> CommandMapper =
-        new(ViewCommandMapper);
+        new(ViewCommandMapper)
+        {
+            [nameof(IView.InvalidateMeasure)] = MauiLayoutNode.MapInvalidateMeasure,
+        };
 
-    // Padding/Content can't live in MutableState<T> directly — bump
-    // version slots and re-read live (same trick as LayoutHandler).
-    readonly MutableState<int>   _paddingVersion  = new(0);
+    // Content can't live in MutableState<T> directly — bump a version slot
+    // and re-read live. Padding is read by the MAUI layout: bump the layout
+    // version read by the measure policy.
+    readonly MutableState<int>   _layoutVersion   = new(0);
     readonly MutableState<int>   _contentVersion  = new(0);
     readonly MutableState<long?> _backgroundColor = new((long?)null);
 
@@ -64,43 +67,40 @@ public partial class ContentViewHandler : ComposeElementHandler<IContentView>
         : base(mapper ?? Mapper, commandMapper ?? CommandMapper) { }
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// The ContentView's own MAUI layout (<see cref="ICrossPlatformLayout"/>)
+    /// applies padding, size requests and the content's
+    /// <c>HorizontalOptions</c> / <c>VerticalOptions</c>
+    /// (see <see cref="MauiLayoutNode"/>).
+    /// </remarks>
     public override ComposableNode BuildNode(IComposer composer)
     {
-        _ = _paddingVersion.Value;
         _ = _contentVersion.Value;
+        SubscribeToViewProperties();
 
         var view    = VirtualView
             ?? throw new InvalidOperationException("VirtualView not set on ContentViewHandler.");
         var context = MauiContext
             ?? throw new InvalidOperationException("MauiContext not set on ContentViewHandler.");
-        var padding = (view as IPadding)?.Padding ?? Thickness.Zero;
 
-        Modifier modifier = Modifier.Companion.FillMaxSize();
+        Modifier modifier = Modifier.Companion.ApplyViewProperties(view);
         if (_backgroundColor.Value is long bg)
             modifier = modifier.Background(ComposeColor.FromPacked(bg));
-        if (padding != Thickness.Zero)
-        {
-            modifier = modifier.Padding(
-                start:  new Dp((float)padding.Left),
-                top:    new Dp((float)padding.Top),
-                end:    new Dp((float)padding.Right),
-                bottom: new Dp((float)padding.Bottom));
-        }
         modifier = modifier.ApplyGestures(view, context).ApplySemantics(view);
 
-        var box = new Box { Modifier = modifier };
-        if (view.PresentedContent is { } content)
-            box.Add(c => ComposeWalker.Render(content, c, context));
-        return box;
+        IView[] children = view.PresentedContent is { } content ? [content] : [];
+        return MauiLayoutNode.Create(view, view, children, _layoutVersion, context, modifier);
     }
+
+    void IMauiLayoutHost.InvalidateMauiLayout() => _layoutVersion.Value++;
 
     /// <summary>Bump the content version slot.</summary>
     public static void MapContent(ContentViewHandler handler, IContentView _) =>
         handler._contentVersion.Value++;
 
-    /// <summary>Bump the padding version slot.</summary>
+    /// <summary>Padding is part of the ContentView's MAUI layout; request a re-measure.</summary>
     public static void MapPadding(ContentViewHandler handler, IContentView _) =>
-        handler._paddingVersion.Value++;
+        handler._layoutVersion.Value++;
 
     /// <summary>
     /// Map <see cref="MauiVisualElement.BackgroundColor"/> onto the

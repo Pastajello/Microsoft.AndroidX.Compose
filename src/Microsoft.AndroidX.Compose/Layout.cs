@@ -23,14 +23,12 @@ namespace AndroidX.Compose;
 /// hand-computed positions.
 /// </para>
 /// <para>
-/// <strong>Intrinsic measurements.</strong> The factory-built
-/// <c>MeasurePolicy</c> stubs <c>minIntrinsicWidth</c> /
-/// <c>maxIntrinsicWidth</c> / <c>minIntrinsicHeight</c> /
-/// <c>maxIntrinsicHeight</c> to <c>0</c>. Avoid using this primitive
-/// inside a parent that asks its children for intrinsic sizes (e.g.
-/// the <c>Modifier.height(IntrinsicSize.Max)</c> or
-/// <c>Row(verticalAlignment = Alignment.CenterVertically)</c> with
-/// <c>Modifier.fillMaxHeight()</c> children) — that path will read 0.
+/// <strong>Intrinsic measurements.</strong> The proxy keeps Compose's
+/// default <c>MeasurePolicy</c> intrinsics, which re-run the measure
+/// callback against an intrinsics scope (whose children answer
+/// <c>measure</c> from their own intrinsics). Parents that ask for
+/// <c>IntrinsicSize.Min</c>/<c>Max</c> therefore get real values, as long
+/// as the callback is a pure function of its inputs.
 /// </para>
 /// <para>
 /// <strong>Identity stability.</strong> The JNI proxy implementing

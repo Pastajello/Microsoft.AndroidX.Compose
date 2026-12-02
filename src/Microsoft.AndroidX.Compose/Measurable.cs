@@ -38,4 +38,33 @@ public sealed class Measurable
         return Java.Lang.Object.GetObject<Placeable>(
             placeable, JniHandleOwnership.TransferLocalRef)!;
     }
+
+    /// <summary>
+    /// Smallest width (px) the child can take without clipping its content,
+    /// given <paramref name="height"/> (px; <see cref="int.MaxValue"/> for
+    /// unbounded). Unlike <see cref="Measure"/>, intrinsic queries can be made
+    /// any number of times during one measure pass.
+    /// </summary>
+    public int MinIntrinsicWidth(int height) => ComposeBridges.IntrinsicMinWidth(Handle, height);
+
+    /// <summary>Width (px) beyond which more width no longer shrinks the child's height.</summary>
+    public int MaxIntrinsicWidth(int height) => ComposeBridges.IntrinsicMaxWidth(Handle, height);
+
+    /// <summary>Smallest height (px) the child can take at <paramref name="width"/> (px).</summary>
+    public int MinIntrinsicHeight(int width) => ComposeBridges.IntrinsicMinHeight(Handle, width);
+
+    /// <summary>Height (px) the child wants at <paramref name="width"/> (px).</summary>
+    public int MaxIntrinsicHeight(int width) => ComposeBridges.IntrinsicMaxHeight(Handle, width);
+
+    /// <summary>
+    /// <see cref="MaxIntrinsicWidth"/> at <paramref name="heightForWidth"/>
+    /// (or <paramref name="fixedWidth"/> when non-negative) clamped to
+    /// [<paramref name="minWidth"/>, <paramref name="maxWidth"/>], then
+    /// <see cref="MaxIntrinsicHeight"/> at that width, in one JNI call (px).
+    /// </summary>
+    internal (int Width, int Height) MaxIntrinsicSize(int heightForWidth, int fixedWidth, int minWidth, int maxWidth)
+    {
+        long packed = ComposeBridges.MaxIntrinsicSize(Handle, heightForWidth, fixedWidth, minWidth, maxWidth);
+        return ((int)(packed >> 32), (int)packed);
+    }
 }

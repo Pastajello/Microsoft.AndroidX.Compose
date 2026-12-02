@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Performance comparison app: the same MAUI pages on the Compose backend
+    (default) and on the stock MAUI Android handlers (-p:ComposeBackend=false).
+    The two variants get different ApplicationIds so both can be installed.
+    Driven by scripts/maui-bench.sh; see docs/maui-performance.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <RootNamespace>MauiBench</RootNamespace>
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ComposeBackend Condition="'$(ComposeBackend)' == ''">true</ComposeBackend>
+    <BenchVariant Condition="'$(ComposeBackend)' == 'true'">compose</BenchVariant>
+    <BenchVariant Condition="'$(ComposeBackend)' != 'true'">stock</BenchVariant>
+    <!-- Separate outputs so both variants' APKs coexist. -->
+    <OutputPath>bin\$(Configuration)\$(BenchVariant)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\$(BenchVariant)\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ComposeBackend)' == 'true'">
+    <ApplicationId>net.compose.bench.compose</ApplicationId>
+    <ApplicationTitle>Bench Compose</ApplicationTitle>
+    <DefineConstants>$(DefineConstants);COMPOSE_BACKEND</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ComposeBackend)' != 'true'">
+    <ApplicationId>net.compose.bench.stock</ApplicationId>
+    <ApplicationTitle>Bench Stock</ApplicationTitle>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(ComposeBackend)' == 'true'">
+    <ProjectReference Include="..\..\src\Microsoft.AndroidX.Compose.Maui\Microsoft.AndroidX.Compose.Maui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+</Project>

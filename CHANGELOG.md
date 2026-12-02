@@ -41,6 +41,9 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
   every push / PR, full suite nightly), `scripts/run-device-tests.sh`,
   `KnownFailure` / `Flaky` test categories, test-start and leaked-activity
   diagnostics for process crashes.
+- [MAUI performance and layout conformance](docs/maui-performance.md):
+  `perf/MauiBench` (Compose vs stock MAUI, Release), `scripts/maui-bench.sh`
+  and `scripts/maui-layout-diff.sh`; first baseline on a Galaxy S20 FE.
 - [MAUI compatibility](docs/maui-compatibility.md): tested MAUI 10.0.20–10.0.130
   and 11.0.10 (packages), CommunityToolkit.Maui and MediaElement; CI builds the
   sample with them (`ComposeMauiControlsVersion`, `ComposeCompatLibraries`).
@@ -50,9 +53,23 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
 - Compose 1.11.3 → **1.12.1**.
 - MAUI `Button`, `ProgressBar` and `ActivityIndicator` render as Expressive
   components when Expressive components are enabled.
-- MAUI stacks: per-child cross-axis alignment; `Fill` stacks fill the width;
-  `WidthRequest` / `HeightRequest` and solid `Background` are honored; `Label`
-  fills the width only for `Fill`.
+- **MAUI layouts run MAUI's own layout code.** Every `Layout` (vertical /
+  horizontal stacks, `StackLayout`, `Grid`, `AbsoluteLayout`, `FlexLayout`,
+  custom `ILayoutManager` layouts), `ContentView` and `Border` now renders as one
+  Compose `Layout` whose measure policy calls the view's MAUI
+  `CrossPlatformMeasure` / `CrossPlatformArrange`; Compose children answer MAUI
+  measure calls from Compose intrinsics and are placed at their MAUI frames.
+  Grid, Flex and Absolute layouts no longer fall back to stock islands, and
+  margins, `IsVisible`, minimum / maximum / explicit sizes, alignment
+  (including "fixed size + `Fill` = centered"), Border padding + stroke and
+  ContentView padding follow stock MAUI (layout conformance 12/30 → 29/30, the
+  remaining difference being an accessibility-bounds artifact). Grid feed
+  scrolling: 61.7 % → 8.7 % janky frames; stack-heavy pages cost more than the
+  previous hand-written `Column` / `Row` (see
+  [docs/maui-performance.md](docs/maui-performance.md)).
+- `Measurable` exposes Compose intrinsic measurements
+  (`MinIntrinsicWidth` / `MaxIntrinsicWidth` / `MinIntrinsicHeight` /
+  `MaxIntrinsicHeight`); C# measure policies answer intrinsic queries.
 
 ### Fixed
 
@@ -60,13 +77,20 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
   inset-less title above the Compose `TopAppBar`; status-bar icons follow
   light/dark.
 - MAUI `Shell`: the status-bar strip matches the toolbar color.
-- MAUI `Border`: honors `WidthRequest` / `HeightRequest`, the cross-cutting view
-  properties (`IsVisible`, `Opacity`, transforms) and the content's
-  `HorizontalOptions` / `VerticalOptions`.
+- MAUI `Border`: honors the cross-cutting view properties (`IsVisible`,
+  `Opacity`, transforms).
 - A Material Components version with changed color utilities falls back to the
   baseline scheme instead of failing while loading the color resources.
 - Sample: `SupportedOSPlatformVersion` conditions never applied
   (`TargetPlatformIdentifier` isn't set yet in the project body).
+- MAUI `Button` / `ImageButton` with the default padding crashed the Compose
+  backend (NaN padding → "Padding must be non-negative"); padding is now
+  normalized for every handler (NaN → Material default, negative → 0).
+- `FocusRequester.RequestFocus` from a background thread (e.g. after an
+  `await` in a `LaunchedEffect`) is posted to the main thread;
+  `CaptureFocus` / `FreeFocus` throw off the main thread.
+- `scripts/run-device-tests.sh` installs on `ANDROID_SERIAL` when several
+  devices are connected.
 - `SuspendBridge` (all `*Async` scroll / animation / drawer / sheet APIs) started
   the Kotlin suspend call on the calling thread. From a background thread,
   `LazyGridState.ScrollToItemAsync` remeasured the grid concurrently with the

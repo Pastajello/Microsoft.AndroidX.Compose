@@ -15,6 +15,7 @@
 # JNI selects this factory; Java reachability retains its SAM implementation.
 -keep class composenet.compose.MeasurePolicyFactory {
     static androidx.compose.ui.layout.MeasurePolicy create(kotlin.jvm.functions.Function3);
+    static long maxIntrinsicSize(androidx.compose.ui.layout.IntrinsicMeasurable, int, int, int, int);
 }
 
 # The generated JNI bridge and read-only Runtime 1.11.3 compatibility query.

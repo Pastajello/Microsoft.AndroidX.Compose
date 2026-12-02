@@ -50,7 +50,7 @@ namespace Microsoft.AndroidX.Compose.Maui.Handlers;
 /// continues to use <c>Modifier.Border</c> for trivial solid borders so
 /// the simple case still benefits from Compose's stroke renderer.</para>
 /// </remarks>
-public partial class BorderHandler : ComposeElementHandler<MauiBorder>
+public partial class BorderHandler : ComposeElementHandler<MauiBorder>, IMauiLayoutHost
 {
     /// <summary>
     /// Property mapper that forwards MAUI <see cref="MauiBorder"/>
@@ -83,7 +83,10 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
 
     /// <summary>Command mapper (inherits view-level commands; no extras).</summary>
     public static CommandMapper<MauiBorder, BorderHandler> CommandMapper =
-        new(ViewCommandMapper);
+        new(ViewCommandMapper)
+        {
+            [nameof(IView.InvalidateMeasure)] = MauiLayoutNode.MapInvalidateMeasure,
+        };
 
     readonly MutableState<long?> _strokeColor    = new((long?)null);
     readonly MutableState<float> _strokeWidth    = new(0f);
@@ -91,7 +94,9 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
     // Shape (IShape) and Padding (Thickness) are reference / struct types
     // not allowed in MutableState<T>. Bump version slots and re-read live.
     readonly MutableState<int>   _shapeVersion   = new(0);
-    readonly MutableState<int>   _paddingVersion = new(0);
+    // Bumped when padding, stroke thickness or InvalidateMeasure change the
+    // MAUI layout; read by the measure policy.
+    readonly MutableState<int>   _layoutVersion  = new(0);
     readonly MutableState<int>   _contentVersion = new(0);
     // Dashed-stroke geometry version slot — bumped from any of the five
     // MapStroke* mappers below. The actual values live as fields on
@@ -113,13 +118,19 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
         : base(mapper ?? Mapper, commandMapper ?? CommandMapper) { }
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// The Border's own MAUI layout (<see cref="ICrossPlatformLayout"/>)
+    /// sizes it — content + padding + stroke thickness, explicit / minimum /
+    /// maximum requests — and positions the content by its
+    /// <c>HorizontalOptions</c> / <c>VerticalOptions</c>; Compose clips,
+    /// fills and strokes the result (see <see cref="MauiLayoutNode"/>).
+    /// </remarks>
     public override ComposableNode BuildNode(IComposer composer)
     {
-        // Subscribe to live-read slots so a Padding/StrokeShape/Content
-        // change recomposes the Box.
+        // Subscribe to live-read slots so a StrokeShape / Content change
+        // recomposes the node.
         _ = _shapeVersion.Value;
         SubscribeToViewProperties();
-        _ = _paddingVersion.Value;
         _ = _contentVersion.Value;
         _ = _strokeGeometryVersion.Value;
 
@@ -128,26 +139,18 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
 
         var border = (Microsoft.Maui.Controls.Border?)VirtualView
             ?? throw new InvalidOperationException("VirtualView not set on BorderHandler.");
-        var padding = (border as IPadding)?.Padding ?? Thickness.Zero;
         var width   = _strokeWidth.Value;
         var stroke  = _strokeColor.Value;
         var bg      = _backgroundColor.Value;
         var shape   = ResolveShape(border.StrokeShape);
 
-        // WidthRequest / HeightRequest bound the border (and its content)
-        // before the clip, background and stroke paint it. Without them a
-        // Fill-aligned child (a Label) would stretch the border across the
-        // whole row (e.g. CommunityToolkit's AvatarView, a Border subclass).
         // Cross-cutting view properties (IsVisible, Opacity, transforms,
         // Shadow) go outermost, like every other Compose-backed handler.
-        Modifier? modifier = Modifier.Companion.ApplyViewProperties(border);
-        if (HasSizeRequest(border))
-            modifier = modifier.ApplySizeRequest(border);
+        Modifier modifier = Modifier.Companion.ApplyViewProperties(border);
         if (shape is not null)
-            modifier = (modifier ?? Modifier.Companion).Clip(shape);
+            modifier = modifier.Clip(shape);
         if (bg.HasValue)
-            modifier = (modifier ?? Modifier.Companion)
-                .Background(ComposeColor.FromPacked(bg.Value), shape);
+            modifier = modifier.Background(ComposeColor.FromPacked(bg.Value), shape);
         if (stroke.HasValue && width > 0f)
         {
             // Custom geometry (dashes / non-default cap / join / miter)
@@ -158,93 +161,20 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
             if (HasCustomStrokeGeometry(border))
             {
                 ConfigureStrokeDrawCallback(border, width);
-                modifier = (modifier ?? Modifier.Companion).DrawBehind(_strokeDrawCallback);
+                modifier = modifier.DrawBehind(_strokeDrawCallback);
             }
             else
             {
-                modifier = (modifier ?? Modifier.Companion)
-                    .Border(new Dp(width), ComposeColor.FromPacked(stroke.Value), shape);
+                modifier = modifier.Border(new Dp(width), ComposeColor.FromPacked(stroke.Value), shape);
             }
         }
-        if (padding != Thickness.Zero)
-        {
-            modifier = (modifier ?? Modifier.Companion).Padding(
-                start:  new Dp((float)padding.Left),
-                top:    new Dp((float)padding.Top),
-                end:    new Dp((float)padding.Right),
-                bottom: new Dp((float)padding.Bottom));
-        }
+        modifier = modifier.ApplyGestures(border, context).ApplySemantics(border);
 
-        var box = new Box();
-        modifier = (modifier ?? Modifier.Companion).ApplyGestures(border, context).ApplySemantics(border);
-        box.Modifier = modifier;
-
-        // Walk the Border's content (IContentView.PresentedContent)
-        // through the same ComposeWalker pipeline used by Page /
-        // ContentView.
-        if ((border as IContentView)?.PresentedContent is { } content)
-            box.Add(c => AlignInBorder(ComposeWalker.Render(content, c, context), content, border));
-
-        return box;
+        IView[] children = (border as IContentView)?.PresentedContent is { } content ? [content] : [];
+        return MauiLayoutNode.Create(border, border, children, _layoutVersion, context, modifier);
     }
 
-    // MAUI positions a Border's content by the content's HorizontalOptions /
-    // VerticalOptions. Center/End wrap the content in a Box carrying
-    // BoxScope.align (evaluated in this Box's scope). Fill on an axis the
-    // Border has a size request for stretches the content to that size, so
-    // e.g. a Label's VerticalTextAlignment can center it (CommunityToolkit's
-    // AvatarView); without a size request Fill keeps the content's own size,
-    // as the Border itself wraps its content then.
-    static ComposableNode AlignInBorder(ComposableNode node, IView content, Microsoft.Maui.Controls.VisualElement border)
-    {
-        var h = content.HorizontalLayoutAlignment;
-        var v = content.VerticalLayoutAlignment;
-        int x = h switch
-        {
-            Microsoft.Maui.Primitives.LayoutAlignment.Center => 1,
-            Microsoft.Maui.Primitives.LayoutAlignment.End    => 2,
-            _ => 0,
-        };
-        int y = v switch
-        {
-            Microsoft.Maui.Primitives.LayoutAlignment.Center => 1,
-            Microsoft.Maui.Primitives.LayoutAlignment.End    => 2,
-            _ => 0,
-        };
-        bool fillWidth  = h == Microsoft.Maui.Primitives.LayoutAlignment.Fill && border.WidthRequest >= 0d;
-        bool fillHeight = v == Microsoft.Maui.Primitives.LayoutAlignment.Fill && border.HeightRequest >= 0d;
-        if (x == 0 && y == 0 && !fillWidth && !fillHeight)
-            return node;
-
-        var modifier = Modifier.Companion;
-        if (x != 0 || y != 0)
-        {
-            modifier = modifier.Align((y, x) switch
-            {
-                (0, 0) => Alignment.TopStart,
-                (0, 1) => Alignment.TopCenter,
-                (0, 2) => Alignment.TopEnd,
-                (1, 0) => Alignment.CenterStart,
-                (1, 1) => Alignment.Center,
-                (1, 2) => Alignment.CenterEnd,
-                (2, 0) => Alignment.BottomStart,
-                (2, 1) => Alignment.BottomCenter,
-                _      => Alignment.BottomEnd,
-            });
-        }
-        if (fillWidth)
-            modifier = modifier.FillMaxWidth();
-        if (fillHeight)
-            modifier = modifier.FillMaxHeight();
-        // propagateMinConstraints hands the filled size down as the content's
-        // minimum, which is what Fill means for MAUI content.
-        var wrapper = new Box(propagateMinConstraints: fillWidth || fillHeight) { Modifier = modifier };
-        wrapper.Add(node);
-        return wrapper;
-    }
-
-    static bool HasSizeRequest(Microsoft.Maui.Controls.VisualElement view) =>
-        view.WidthRequest >= 0d || view.HeightRequest >= 0d;
+    void IMauiLayoutHost.InvalidateMauiLayout() => _layoutVersion.Value++;
 
     /// <summary>
     /// Resolve <c>Border.StrokeShape</c> (IShape) to a Compose
@@ -317,8 +247,13 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
             : null;
 
     /// <summary>Map <see cref="MauiBorder.StrokeThickness"/>.</summary>
-    public static void MapStrokeThickness(BorderHandler handler, MauiBorder border) =>
+    public static void MapStrokeThickness(BorderHandler handler, MauiBorder border)
+    {
+        ArgumentNullException.ThrowIfNull(handler);
+        ArgumentNullException.ThrowIfNull(border);
         handler._strokeWidth.Value = (float)border.StrokeThickness;
+        handler._layoutVersion.Value++;
+    }
 
     /// <summary>Bump the shape version slot.</summary>
     public static void MapShape(BorderHandler handler, MauiBorder _) =>
@@ -328,9 +263,9 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
     public static void MapContent(BorderHandler handler, MauiBorder _) =>
         handler._contentVersion.Value++;
 
-    /// <summary>Bump the padding version slot.</summary>
+    /// <summary>Padding is part of the Border's MAUI layout; request a re-measure.</summary>
     public static void MapPadding(BorderHandler handler, MauiBorder _) =>
-        handler._paddingVersion.Value++;
+        handler._layoutVersion.Value++;
 
     /// <summary>Map <see cref="IView.Background"/> by extracting
     /// <see cref="SolidPaint"/>.</summary>

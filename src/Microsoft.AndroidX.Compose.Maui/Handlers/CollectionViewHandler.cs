@@ -174,6 +174,10 @@ public partial class CollectionViewHandler : ComposeElementHandler<MauiCollectio
     }
 
     /// <inheritdoc/>
+    /// <remarks>Lazy lists (SubcomposeLayout) cannot answer intrinsic size queries.</remarks>
+    protected override bool SupportsIntrinsicMeasurement => false;
+
+    /// <inheritdoc/>
     public override ComposableNode BuildNode(IComposer composer)
     {
         // Re-run when anything list-shaped or template-shaped changes.

@@ -132,13 +132,13 @@ public partial class ImageButtonHandler : ComposeElementHandler<MauiIImageButton
                 ? (modifier ?? Modifier.Companion).Border(new Dp(width), color, new Dp(corner))
                 : (modifier ?? Modifier.Companion).Border(new Dp(width), color);
         }
-        if (padding != Thickness.Zero)
+        if (!padding.IsDefault())
         {
             modifier = (modifier ?? Modifier.Companion).Padding(
-                start:  new Dp((float)padding.Left),
-                top:    new Dp((float)padding.Top),
-                end:    new Dp((float)padding.Right),
-                bottom: new Dp((float)padding.Bottom));
+                start:  ThicknessMapping.ToDp(padding.Left),
+                top:    ThicknessMapping.ToDp(padding.Top),
+                end:    ThicknessMapping.ToDp(padding.Right),
+                bottom: ThicknessMapping.ToDp(padding.Bottom));
         }
 
         var button = new ComposeIconButton(OnClicked) { imageNode };

@@ -52,4 +52,25 @@ public sealed class MeasureScope
         IntPtr handle = ComposeBridges.MeasureScopeLayout(Handle, width, height, lambda);
         return new MeasureResult(handle, JniHandleOwnership.TransferLocalRef);
     }
+
+    static IntPtr s_intrinsicsScopeClass;
+
+    /// <summary>
+    /// <see langword="true"/> when Compose runs this measure block only to
+    /// answer an intrinsic-size query (the default MeasurePolicy intrinsics
+    /// re-run the measure block on an <c>IntrinsicsMeasureScope</c>); the
+    /// placement block is never executed then.
+    /// </summary>
+    internal bool IsIntrinsicMeasurement
+    {
+        get
+        {
+            if (s_intrinsicsScopeClass == IntPtr.Zero)
+            {
+                IntPtr local = JNIEnv.FindClass("androidx/compose/ui/layout/IntrinsicsMeasureScope");
+                s_intrinsicsScopeClass = local;
+            }
+            return JNIEnv.IsInstanceOf(Handle, s_intrinsicsScopeClass);
+        }
+    }
 }

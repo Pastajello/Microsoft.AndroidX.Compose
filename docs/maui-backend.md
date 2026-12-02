@@ -173,7 +173,7 @@ being drawn.
 | Strategy | Pros | Cons |
 | --- | --- | --- |
 | Option 1 — per-handler `ComposeView` (shipped Phase 1) | Trivially maps to existing handler shape; works with MAUI layout system unchanged; matches WPF/AppKit/GTK precedent; ships fast | Each leaf has its own composer + recomposer + snapshot subscription; no cross-sibling animations; M3 theming has to be re-installed per island |
-| **Option 2 — single root composition per page** ✅ adopted Phase 2 | One composer / recomposer / snapshot graph per page; cross-sibling animations work; one M3 `MaterialTheme` per page; on-tree `LazyColumn` / `LazyRow` would Just Work | Needs an `IComposeHandler` + `ComposableNode` graph mirroring MAUI's VisualTree; layouts not in our converted set (Grid, AbsoluteLayout, FlexLayout) host via `AndroidView` interop; full `Layout {}`-with-`CrossPlatformMeasure` adapter still TODO |
+| **Option 2 — single root composition per page** ✅ adopted Phase 2 | One composer / recomposer / snapshot graph per page; cross-sibling animations work; one M3 `MaterialTheme` per page; on-tree `LazyColumn` / `LazyRow` would Just Work | Needs an `IComposeHandler` + `ComposableNode` graph mirroring MAUI's VisualTree; layouts not in our converted set (Grid, AbsoluteLayout, FlexLayout) host via `AndroidView` interop; `Layout {}`-with-`CrossPlatformMeasure` adapter now covers every MAUI `Layout`, `ContentView` and `Border` |
 
 **Status**: shipped. `PageHandler` is the only handler that creates a
 `ComposeView`. Every other handler (`LayoutHandler`,
@@ -554,12 +554,17 @@ page so cross-sibling animation, semantics, and a single
 - **Rewrote leaves** — `LabelHandler`, `ButtonHandler`, `EntryHandler`,
   `ImageHandler` now derive from `ComposeElementHandler<T>` and
   contribute a `ComposableNode` via `BuildNode`.
-- **`LayoutHandler` (overridden)** — registered for
-  `Microsoft.Maui.Controls.VerticalStackLayout` →
-  Compose `Column`, `Microsoft.Maui.Controls.HorizontalStackLayout`
-  → Compose `Row`. `Grid`, `AbsoluteLayout`, `FlexLayout`,
-  `StackLayout` stay on MAUI's stock `LayoutHandler` and host via
-  `AndroidView` interop. MAUI's `Add`, `Insert`, `Remove`, `Update`,
+- **`LayoutHandler` (overridden)** — registered for the base
+  `Microsoft.Maui.Controls.Layout`, so every layout (stacks,
+  `StackLayout`, `Grid`, `AbsoluteLayout`, `FlexLayout`, custom
+  `ILayoutManager` layouts) folds into the page composition as one
+  Compose `Layout` whose measure policy runs the layout's own
+  `CrossPlatformMeasure` / `CrossPlatformArrange`
+  (`Platform/MauiLayoutNode.cs`; `ContentView` and `Border` use the
+  same node). Compose children answer MAUI measure calls through
+  intrinsics (`Platform/MauiMeasureContext.cs`) and are measured once
+  at their MAUI frame. (Earlier slices mapped only the two stacks to
+  `Column` / `Row`.) MAUI's `Add`, `Insert`, `Remove`, `Update`,
   and `Clear` layout commands invalidate the composed child snapshot.
   Each live child receives a deterministic handler-local movable-group
   identity, so inserting, removing, or replacing siblings preserves
@@ -2355,7 +2360,8 @@ translate to `Modifier.Size` / `Modifier.Width` /
   `DrawScope` shim** — same trade-off as shapes, plus an extra
   adapter to translate `Microsoft.Maui.Graphics.ICanvas` calls into
   `DrawScope`. Out of scope until #64 ships.
-- **Custom `Layout {}` adapter (#144)** — would let us register
+- **Custom `Layout {}` adapter (#144)** — *done: see the
+  `LayoutHandler` entry above.* Originally: would let us register
   `Grid`, `AbsoluteLayout`, `FlexLayout` as `IComposeHandler`s and
   fold their measure-policy into the page composition (closing
   the "per-leaf `ComposeView` island inside a fallback-hosted
@@ -2419,7 +2425,8 @@ translate to `Modifier.Size` / `Modifier.Width` /
   `DrawScope` (depends on #64).
 - Compose-native shape handlers (Rectangle / Ellipse / Path / …)
   via `DrawScope` (depends on #64).
-- Custom `Layout {}` adapter (#144) → `GridHandler`,
+- ~~Custom `Layout {}` adapter (#144)~~ (done, one generic
+  `LayoutHandler` for every layout) → `GridHandler`,
   `AbsoluteLayoutHandler`, `FlexLayoutHandler` that lift those
   layouts into the page composition for cross-sibling animations
   and per-layout theming. Most of the cost is the

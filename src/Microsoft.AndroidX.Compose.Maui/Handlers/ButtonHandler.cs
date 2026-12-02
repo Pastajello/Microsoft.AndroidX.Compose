@@ -130,12 +130,14 @@ public partial class ButtonHandler : ComposeElementHandler<IButton>
                     : null)
             : null;
         Shape? shape = cornerRadius >= 0 ? new RoundedCornerShape(new Dp(cornerRadius)) : null;
-        PaddingValues? contentPadding = padding != Thickness.Zero
+        // MAUI's default Button padding is NaN ("platform default"): keep
+        // Material's ButtonDefaults.ContentPadding then.
+        PaddingValues? contentPadding = !padding.IsDefault()
             ? new PaddingValues(
-                start:  new Dp((float)padding.Left),
-                top:    new Dp((float)padding.Top),
-                end:    new Dp((float)padding.Right),
-                bottom: new Dp((float)padding.Bottom))
+                start:  ThicknessMapping.ToDp(padding.Left),
+                top:    ThicknessMapping.ToDp(padding.Top),
+                end:    ThicknessMapping.ToDp(padding.Right),
+                bottom: ThicknessMapping.ToDp(padding.Bottom))
             : null;
 
         // Material 3 Expressive: the shape morphs while pressed. A stroke is

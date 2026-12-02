@@ -1,3 +1,5 @@
+using Size = Microsoft.Maui.Graphics.Size;
+using Rect = Microsoft.Maui.Graphics.Rect;
 using AndroidX.Compose;
 using AndroidX.Compose.Runtime;
 using AndroidX.Compose.UI.Platform;
@@ -138,5 +140,51 @@ public abstract class ComposeElementHandler<TVirtualView> : ViewHandler<TVirtual
 
     /// <inheritdoc/>
     void IComposeHandler.BumpViewPropertiesVersion() => _viewPropertiesVersion.Value++;
+
+    // Set once a child's content turned out not to support intrinsic
+    // measurement (e.g. a LazyColumn); see MauiMeasureContext.DesiredSize.
+    bool _intrinsicsUnsupported;
+
+    /// <summary>
+    /// <see langword="false"/> for handlers whose content cannot answer
+    /// Compose intrinsic queries (SubcomposeLayout-based: lazy lists,
+    /// pagers). Their desired size inside a MAUI layout is the available space.
+    /// </summary>
+    protected virtual bool SupportsIntrinsicMeasurement => true;
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// Inside a Compose-folded MAUI layout (<see cref="Handlers.LayoutHandler"/>),
+    /// MAUI's layout manager measures this child through Compose intrinsics
+    /// (see <see cref="MauiMeasureContext"/>). Elsewhere — the fallback
+    /// <c>ComposeView</c> inside a stock parent — the platform view is measured
+    /// as usual.
+    /// </remarks>
+    public override Size GetDesiredSize(double widthConstraint, double heightConstraint)
+    {
+        if (VirtualView is { } view && MauiMeasureContext.TryGet(view, out var measurable, out var density))
+        {
+            if (!SupportsIntrinsicMeasurement)
+                _intrinsicsUnsupported = true;
+            return this is IMauiLayoutHost
+                ? MauiMeasureContext.DirectDesiredSize(view, measurable, density,
+                    widthConstraint, heightConstraint, ref _intrinsicsUnsupported)
+                : MauiMeasureContext.DesiredSize(view, measurable, density,
+                    widthConstraint, heightConstraint, ref _intrinsicsUnsupported);
+        }
+        return base.GetDesiredSize(widthConstraint, heightConstraint);
+    }
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// A folded handler's <c>ComposeView</c> is never attached; its frame is
+    /// applied by the enclosing Compose layout, so laying out the detached
+    /// view would only cost time.
+    /// </remarks>
+    public override void PlatformArrange(Rect frame)
+    {
+        if (PlatformView is { IsAttachedToWindow: true })
+            base.PlatformArrange(frame);
+    }
 }
 

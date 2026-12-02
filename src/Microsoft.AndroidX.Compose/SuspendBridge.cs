@@ -94,7 +94,7 @@ internal static class SuspendBridge
         // races the frame's measure pass and Compose aborts the process with
         // "performMeasureAndLayout called during measure layout", so start
         // the Kotlin call on the main thread.
-        if (Android.OS.Looper.MyLooper() != Android.OS.Looper.MainLooper)
+        if (!UiThread.IsCurrent)
             return InvokeOnMainThread(call, unbox, cancellationToken);
 
         var cont = new SuspendContinuation(cancellationToken);
@@ -171,17 +171,13 @@ internal static class SuspendBridge
         return AwaitAndUnbox(cont, unbox);
     }
 
-    static Android.OS.Handler? s_mainHandler;
-
     static async Task<T> InvokeOnMainThread<T>(
         Func<SuspendContinuation, IntPtr> call,
         Func<Java.Lang.Object?, T> unbox,
         CancellationToken cancellationToken)
     {
-        var handler = s_mainHandler ??= new Android.OS.Handler(
-            Android.OS.Looper.MainLooper ?? throw new InvalidOperationException("The main looper is not available."));
         var started = new TaskCompletionSource<Task<T>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        bool posted = handler.Post(() =>
+        bool posted = UiThread.Post(() =>
         {
             try
             {

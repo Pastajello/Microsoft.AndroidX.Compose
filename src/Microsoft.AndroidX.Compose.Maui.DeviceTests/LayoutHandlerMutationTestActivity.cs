@@ -135,8 +135,9 @@ public sealed class LayoutHandlerMutationTestActivity : ComponentActivity
         Observed.Clear();
         Order.Clear();
         var node = handler.BuildNode(composer);
-        bool expectedType = s_vertical ? node is Column : node is Row;
-        if (!expectedType)
+        // Every MAUI layout renders as one Compose Layout running the
+        // layout's own ILayoutManager.
+        if (node is not global::AndroidX.Compose.Layout)
         {
             throw new InvalidOperationException(
                 $"LayoutHandler returned '{node.GetType().Name}' for a {(s_vertical ? "vertical" : "horizontal")} stack.");

@@ -60,10 +60,13 @@ public static class AppHostBuilderExtensions
     ///     <see cref="PageHandler"/> owns the <em>single</em>
     ///     <c>ComposeView</c> per page and drives the composition
     ///     for everything below.</description></item>
-    ///   <item><description><see cref="MauiVerticalStackLayout"/> /
-    ///     <see cref="MauiHorizontalStackLayout"/> →
-    ///     <see cref="LayoutHandler"/> emits a Compose
-    ///     <c>Column</c> / <c>Row</c>.</description></item>
+    ///   <item><description>Every <see cref="Microsoft.Maui.Controls.Layout"/>
+    ///     (<see cref="MauiVerticalStackLayout"/> /
+    ///     <see cref="MauiHorizontalStackLayout"/>, Grid, StackLayout,
+    ///     AbsoluteLayout, FlexLayout, custom layouts) →
+    ///     <see cref="LayoutHandler"/> emits one Compose <c>Layout</c>
+    ///     whose measure policy runs the layout's own MAUI
+    ///     <c>ILayoutManager</c>.</description></item>
     ///   <item><description><see cref="MauiScrollView"/> →
     ///     <see cref="ScrollViewHandler"/> wraps its content in
     ///     <c>Modifier.verticalScroll</c> / <c>horizontalScroll</c>.</description></item>
@@ -120,16 +123,9 @@ public static class AppHostBuilderExtensions
     ///     drawers while preserving the child page handlers.</description></item>
     /// </list>
     ///
-    /// <para>Layout types not in the list above (Grid, AbsoluteLayout,
-    /// FlexLayout, StackLayout) keep the stock MAUI
-    /// <see cref="Microsoft.Maui.Handlers.LayoutHandler"/>. When they
-    /// appear above one of our Compose-backed handlers in the tree the
-    /// Compose-backed handler degrades to a per-leaf <c>ComposeView</c>
-    /// (the leaf creates its own composition because there's no parent
-    /// composer to fold into). When they appear <i>below</i> a
-    /// converted parent — or anywhere a non-converted control surfaces
-    /// (CollectionView, BoxView, customer renderers) — they're
-    /// hosted via <c>AndroidView { factory = child.ToPlatform(MauiContext) }</c>
+    /// <para>Controls without a Compose handler (BoxView, custom
+    /// renderers, third-party controls) are hosted via
+    /// <c>AndroidView { factory = child.ToPlatform(MauiContext) }</c>
     /// inside the page composition, so MAUI's normal handler resolution
     /// keeps working.</para>
     /// </remarks>
@@ -193,8 +189,9 @@ public static class AppHostBuilderExtensions
             handlers.AddHandler<MauiPage,                   PageHandler>();
 
             // Containers — folded into the page composition.
-            handlers.AddHandler<MauiVerticalStackLayout,    LayoutHandler>();
-            handlers.AddHandler<MauiHorizontalStackLayout,  LayoutHandler>();
+            // Every Layout (stacks, Grid, AbsoluteLayout, FlexLayout,
+            // StackLayout, custom ILayoutManager layouts).
+            handlers.AddHandler<Microsoft.Maui.Controls.Layout, LayoutHandler>();
             handlers.AddHandler<MauiScrollView,             ScrollViewHandler>();
 
             // Leaves.
@@ -343,13 +340,26 @@ public static class AppHostBuilderExtensions
         // Size requests and solid backgrounds are read in BuildNode by
         // Compose-aware handlers (stacks, Image).
         mapper.AppendToMapping(nameof(IView.Background),    BumpViewProperties);
-        mapper.AppendToMapping(nameof(IView.Width),         BumpViewProperties);
-        mapper.AppendToMapping(nameof(IView.Height),        BumpViewProperties);
+        // Controls raises the "Width" / "Height" keys both for size
+        // requests and for the rendered size set by every arrange; react to
+        // request changes only, or each arrange recomposes the view and
+        // re-runs its parent's layout.
+        mapper.AppendToMapping(nameof(IView.Width),  OnSizeRequestKey);
+        mapper.AppendToMapping(nameof(IView.Height), OnSizeRequestKey);
 
-        // Stack children align themselves through their parent's
-        // ColumnScope/RowScope, so option changes recompose the parent.
-        mapper.AppendToMapping(nameof(IView.HorizontalLayoutAlignment), (_, view) => LayoutHandler.InvalidateChildAlignment(view));
-        mapper.AppendToMapping(nameof(IView.VerticalLayoutAlignment),   (_, view) => LayoutHandler.InvalidateChildAlignment(view));
+        // Layout-affecting child properties re-run the parent's MAUI layout
+        // (MAUI usually raises InvalidateMeasure on the parent as well).
+        foreach (var key in new[]
+        {
+            nameof(IView.HorizontalLayoutAlignment), nameof(IView.VerticalLayoutAlignment),
+            nameof(IView.Margin),
+            nameof(IView.MinimumWidth), nameof(IView.MinimumHeight),
+            nameof(IView.MaximumWidth), nameof(IView.MaximumHeight), nameof(IView.Visibility),
+        })
+        {
+            mapper.AppendToMapping(key, (_, view) => MauiLayoutNode.InvalidateParentLayout(view));
+        }
+
 
         // A root NavigationPage (or one inside a TabbedPage / FlyoutPage)
         // publishes a window toolbar that the stock ToolbarHandler puts in
@@ -408,6 +418,14 @@ public static class AppHostBuilderExtensions
     internal static bool ComposeOwnsToolbar(IElementHandler handler, IToolbar toolbar) =>
         toolbar.GetType().Name == "NavigationPageToolbar" &&
         handler.MauiContext?.Handlers.GetHandlerType(typeof(MauiNavigationPage)) == typeof(NavigationPageHandler);
+
+    static void OnSizeRequestKey(IViewHandler handler, IView view)
+    {
+        if (!SizeRequestTracker.Changed(view))
+            return;
+        BumpViewProperties(handler, view);
+        MauiLayoutNode.InvalidateParentLayout(view);
+    }
 
     static void BumpViewProperties(IViewHandler handler, IView view)
     {

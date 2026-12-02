@@ -1,5 +1,6 @@
 package composenet.compose;
 
+import androidx.compose.ui.layout.IntrinsicMeasurable;
 import androidx.compose.ui.layout.MeasurePolicy;
 
 import kotlin.jvm.functions.Function3;
@@ -44,5 +45,22 @@ final class MeasurePolicyFactory {
         return (scope, measurables, constraints) ->
                 (androidx.compose.ui.layout.MeasureResult)
                         block.invoke(scope, measurables, Long.valueOf(constraints));
+    }
+
+    /**
+     * The width and height a child wants, in one JNI call: its max intrinsic
+     * width at {@code heightForWidth} (or {@code fixedWidth} when that is
+     * non-negative), clamped to [{@code minWidth}, {@code maxWidth}], then its
+     * max intrinsic height at that width. Returns {@code (width << 32) |
+     * height}. Used by the MAUI layout adapter to answer MAUI's measure probes.
+     */
+    static long maxIntrinsicSize(final IntrinsicMeasurable measurable,
+            final int heightForWidth, final int fixedWidth,
+            final int minWidth, final int maxWidth) {
+        int width = fixedWidth >= 0
+                ? fixedWidth
+                : Math.max(Math.min(measurable.maxIntrinsicWidth(heightForWidth), maxWidth), minWidth);
+        int height = measurable.maxIntrinsicHeight(width);
+        return ((long) width << 32) | (height & 0xFFFFFFFFL);
     }
 }

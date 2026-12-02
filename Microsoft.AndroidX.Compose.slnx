@@ -12,6 +12,9 @@
     <Project Path="src/Microsoft.AndroidX.Compose.Gallery/Microsoft.AndroidX.Compose.Gallery.csproj" />
     <Project Path="src/Microsoft.AndroidX.Compose.Maui.Sample/Microsoft.AndroidX.Compose.Maui.Sample.csproj" />
   </Folder>
+  <Folder Name="/Perf/">
+    <Project Path="perf/MauiBench/MauiBench.csproj" />
+  </Folder>
   <Project Path="src/Microsoft.AndroidX.Compose/Microsoft.AndroidX.Compose.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.DeviceTests/Microsoft.AndroidX.Compose.DeviceTests.csproj" />
   <Project Path="src/Microsoft.AndroidX.Compose.Maui.DeviceTests/Microsoft.AndroidX.Compose.Maui.DeviceTests.csproj" />

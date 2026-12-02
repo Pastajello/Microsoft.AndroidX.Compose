@@ -191,10 +191,10 @@ public partial class LabelHandler : ComposeElementHandler<ILabel>
             .ApplySemantics(virtualView)
             .ApplyVerticalTextAlignment(vAlign)
             .Padding(
-                new Dp((float)padding.Left),
-                new Dp((float)padding.Top),
-                new Dp((float)padding.Right),
-                new Dp((float)padding.Bottom));
+                ThicknessMapping.ToDp(padding.Left),
+                ThicknessMapping.ToDp(padding.Top),
+                ThicknessMapping.ToDp(padding.Right),
+                ThicknessMapping.ToDp(padding.Bottom));
         text.PrependModifier(outer);
         return text;
     }

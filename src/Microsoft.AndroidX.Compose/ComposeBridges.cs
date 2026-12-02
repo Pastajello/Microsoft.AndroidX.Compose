@@ -4966,6 +4966,37 @@ internal static partial class ComposeBridges
         JvmName = "getHasBoundedHeight-impl", Signature = "(J)Z")]
     internal static partial bool ConstraintsHasBoundedHeight(long value);
 
+    // androidx.compose.ui.layout.IntrinsicMeasurable.{min,max}Intrinsic{Width,Height}(I)I —
+    // plain interface methods (no value classes), callable any number of
+    // times during a measure pass (unlike Measurable.measure). Used by the
+    // MAUI layout adapter to answer MAUI's child.Measure(w, h) probes.
+    [ComposeBridge(
+        Class = "androidx/compose/ui/layout/IntrinsicMeasurable",
+        JvmName = "minIntrinsicWidth", Signature = "(I)I", Instance = true)]
+    internal static partial int IntrinsicMinWidth(IntPtr measurable, int height);
+
+    [ComposeBridge(
+        Class = "androidx/compose/ui/layout/IntrinsicMeasurable",
+        JvmName = "maxIntrinsicWidth", Signature = "(I)I", Instance = true)]
+    internal static partial int IntrinsicMaxWidth(IntPtr measurable, int height);
+
+    [ComposeBridge(
+        Class = "androidx/compose/ui/layout/IntrinsicMeasurable",
+        JvmName = "minIntrinsicHeight", Signature = "(I)I", Instance = true)]
+    internal static partial int IntrinsicMinHeight(IntPtr measurable, int width);
+
+    [ComposeBridge(
+        Class = "androidx/compose/ui/layout/IntrinsicMeasurable",
+        JvmName = "maxIntrinsicHeight", Signature = "(I)I", Instance = true)]
+    internal static partial int IntrinsicMaxHeight(IntPtr measurable, int width);
+
+    // Both max intrinsics in one JNI call (Java/MeasurePolicyFactory.java).
+    [ComposeBridge(
+        Class     = "composenet/compose/MeasurePolicyFactory",
+        JvmName   = "maxIntrinsicSize",
+        Signature = "(Landroidx/compose/ui/layout/IntrinsicMeasurable;IIII)J")]
+    internal static partial long MaxIntrinsicSize(IntPtr measurable, int heightForWidth, int fixedWidth, int minWidth, int maxWidth);
+
     // composenet.compose.MeasurePolicyFactory.create — static factory in
     // our Java helper that wraps a Function3<MeasureScope, List, Long,
     // MeasureResult> as an androidx.compose.ui.layout.MeasurePolicy via

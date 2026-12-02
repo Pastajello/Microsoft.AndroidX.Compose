@@ -3225,3 +3225,7 @@ static AndroidX.Compose.Transitions.SlideOutVertically(System.Func<int, int>? ta
 virtual AndroidX.Compose.MutableState<T>.Value.get -> T
 virtual AndroidX.Compose.MutableState<T>.Value.set -> void
 virtual AndroidX.Compose.ViewModel.OnClearedCore() -> void
+AndroidX.Compose.Measurable.MaxIntrinsicHeight(int width) -> int
+AndroidX.Compose.Measurable.MaxIntrinsicWidth(int height) -> int
+AndroidX.Compose.Measurable.MinIntrinsicHeight(int width) -> int
+AndroidX.Compose.Measurable.MinIntrinsicWidth(int height) -> int

@@ -484,6 +484,7 @@ The facade and sample reference the official `Xamarin.AndroidX.Compose.*` 1.12.1
 - [docs/manual-jni.md](docs/manual-jni.md) — surface area of every C# member still calling `JNIEnv.*` directly (i.e. what's left for the source generators to absorb). Regenerated via `scripts/manual-jni-report.cs`.
 - [docs/constraints-jni-lifetime.md](docs/constraints-jni-lifetime.md) — investigation of a JNI class-reference lifetime abort in `Constraints` ([#357](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/357)).
 - [docs/device-tests.md](docs/device-tests.md) — running the on-device test suites locally and in CI (emulator workflow), test categories, crash diagnostics.
+- [docs/maui-performance.md](docs/maui-performance.md) — Compose backend vs stock MAUI on a real phone (startup, scroll jank, memory, leaks) and layout conformance results, with the tools to rerun them.
 - [docs/maui-compatibility.md](docs/maui-compatibility.md) — .NET MAUI versions and libraries the MAUI packages were tested with, and known limits (Material3 1.5.0 swap, Material color utilities, MAUI 11).
 - [docs/releasing.md](docs/releasing.md) — versions, release tags and the release checklist for the `Pastajello.*` packages; changes are listed in [CHANGELOG.md](CHANGELOG.md).
 - [docs/NOTES.md](docs/NOTES.md) — historical notes from the original Tier 1 experiment, including the in-repo binding projects that have since been deleted.

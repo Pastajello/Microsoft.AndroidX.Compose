@@ -11,6 +11,7 @@
 #   [filter]   MSTest filter, e.g. "TestCategory!=KnownFailure&TestCategory!=Flaky"
 #
 # Environment:
+#   ANDROID_SERIAL        device to use when several are connected
 #   DEVICE_TESTS_OUT      output directory (default: artifacts/device-tests)
 #   DEVICE_TESTS_TIMEOUT  instrumentation timeout in seconds (default: 3000)
 #
@@ -45,7 +46,11 @@ if $build; then
   adb uninstall "$package" </dev/null >/dev/null 2>&1 || true
   # Embedded assemblies: fast deployment's on-device assembly store can go
   # stale between runs and fail to start the runtime.
-  if ! dotnet build "$csproj" -c Debug -t:Install -p:EmbedAssembliesIntoApk=true -v minimal </dev/null; then
+  # With several devices connected, ANDROID_SERIAL picks one for adb; the
+  # Install target needs it passed explicitly.
+  target=()
+  [[ -n "${ANDROID_SERIAL:-}" ]] && target=("-p:AdbTarget=-s ${ANDROID_SERIAL}")
+  if ! dotnet build "$csproj" -c Debug -t:Install -p:EmbedAssembliesIntoApk=true "${target[@]}" -v minimal </dev/null; then
     echo "::endgroup::"
     echo "error: build/install of $project failed" >&2
     exit 1

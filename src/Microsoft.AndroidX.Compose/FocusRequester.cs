@@ -39,7 +39,14 @@ public sealed class FocusRequester
     /// LaunchedEffect can request once after attachment without stealing
     /// focus again on unrelated recompositions.
     /// </summary>
-    public void RequestFocus()
+    /// <remarks>
+    /// Compose focus state is main-thread only: a call from another thread
+    /// (e.g. after an <c>await</c> in a <c>LaunchedEffect</c> body) is posted
+    /// to the main thread.
+    /// </remarks>
+    public void RequestFocus() => UiThread.RunOrPost(RequestFocusOnUiThread);
+
+    void RequestFocusOnUiThread()
     {
         var peer = Java;
         try
@@ -58,11 +65,21 @@ public sealed class FocusRequester
     /// <see cref="FreeFocus"/> is called. Returns <c>true</c> if the
     /// capture succeeded.
     /// </summary>
-    public bool CaptureFocus() => Java.CaptureFocus();
+    /// <exception cref="InvalidOperationException">Called off the main thread.</exception>
+    public bool CaptureFocus()
+    {
+        UiThread.Verify(nameof(CaptureFocus));
+        return Java.CaptureFocus();
+    }
 
     /// <summary>
     /// Releases a previously-<see cref="CaptureFocus">captured</see>
     /// focus. Returns <c>true</c> if focus was released.
     /// </summary>
-    public bool FreeFocus() => Java.FreeFocus();
+    /// <exception cref="InvalidOperationException">Called off the main thread.</exception>
+    public bool FreeFocus()
+    {
+        UiThread.Verify(nameof(FreeFocus));
+        return Java.FreeFocus();
+    }
 }

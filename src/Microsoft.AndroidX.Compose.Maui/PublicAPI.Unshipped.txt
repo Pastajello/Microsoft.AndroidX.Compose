@@ -507,3 +507,7 @@ static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.Mapper -> Microso
 static Microsoft.AndroidX.Compose.Maui.Hosting.AppHostBuilderExtensions.UseAndroidXCompose(this Microsoft.Maui.Hosting.MauiAppBuilder! builder, System.Action<Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions!>? configure = null) -> Microsoft.Maui.Hosting.MauiAppBuilder!
 static Microsoft.AndroidX.Compose.Maui.Platform.ComposeAlertManagerSubscription.Register(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
 virtual Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.ImageSourcePartProvider.Invoke() -> Microsoft.Maui.IImageSourcePart?
+virtual Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.SupportsIntrinsicMeasurement.get -> bool
+override Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.GetDesiredSize(double widthConstraint, double heightConstraint) -> Microsoft.Maui.Graphics.Size
+override Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.PlatformArrange(Microsoft.Maui.Graphics.Rect frame) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.SupportsIntrinsicMeasurement.get -> bool
