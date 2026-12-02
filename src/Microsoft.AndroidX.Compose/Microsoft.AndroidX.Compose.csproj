@@ -30,13 +30,17 @@
           Pack="true"
           PackagePath="analyzers\dotnet\cs"
           Visible="false" />
+    <!-- NuGet only imports buildTransitive/<package id>.props/.targets, so the
+         files are packed under the package ID (which differs from the file
+         names in this fork). The .pro and baseline profile keep their names:
+         the targets reference them relative to themselves. -->
     <None Include="buildTransitive\Microsoft.AndroidX.Compose.props"
           Pack="true"
-          PackagePath="buildTransitive"
+          PackagePath="buildTransitive\$(PackageId).props"
           Visible="false" />
     <None Include="buildTransitive\Microsoft.AndroidX.Compose.targets"
           Pack="true"
-          PackagePath="buildTransitive"
+          PackagePath="buildTransitive\$(PackageId).targets"
           Visible="false" />
     <None Update="Microsoft.AndroidX.Compose.pro"
           Pack="true"

@@ -4,6 +4,8 @@
     <Description>Project templates for building Jetpack Compose Android apps in C#</Description>
     <PackageType>Template</PackageType>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <!-- Ships the LICENSE file instead of the shared MIT expression. -->
+    <PackageLicenseExpression></PackageLicenseExpression>
     <IncludeContentInPack>true</IncludeContentInPack>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <ContentTargetFolders>content</ContentTargetFolders>

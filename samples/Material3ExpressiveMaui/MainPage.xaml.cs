@@ -13,7 +13,29 @@ public partial class MainPage : ContentPage
         PlatformLabel.Text = DeviceInfo.Platform == DevicePlatform.Android
             ? "Android: rendered by Jetpack Compose with Material 3 Expressive."
             : $"{DeviceInfo.Platform}: stock MAUI handlers and fallback controls.";
+#if COMPAT_LIBRARIES
+        AddCompatibilitySection();
+#endif
     }
+
+#if COMPAT_LIBRARIES
+    // Compatibility run only: CommunityToolkit.Maui controls on the Compose
+    // page (AvatarView renders as a stock view hosted in the composition,
+    // MediaElement embeds ExoPlayer's PlayerView).
+    void AddCompatibilitySection()
+    {
+        PageContent.Insert(3, new Label { Text = "CommunityToolkit.Maui", FontAttributes = FontAttributes.Bold, FontSize = 18 });
+        PageContent.Insert(4, new HorizontalStackLayout
+        {
+            Spacing = 16,
+            Children =
+            {
+                new CommunityToolkit.Maui.Views.AvatarView { Text = "M3", WidthRequest = 56, HeightRequest = 56, CornerRadius = 28 },
+                new CommunityToolkit.Maui.Views.MediaElement { WidthRequest = 200, HeightRequest = 112, ShouldShowPlaybackControls = true },
+            },
+        });
+    }
+#endif
 
     void Report(string action) => LastActionLabel.Text = $"Last action: {action}";
 

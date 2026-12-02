@@ -55,7 +55,7 @@ internal static class ComposeThemeFactory
         {
             return SeededScheme(seed, dark, style);
         }
-        catch (Exception e) when (e is Java.Lang.Throwable or MissingMethodException or TypeLoadException)
+        catch (Exception e) when (e is Java.Lang.Throwable or MissingMemberException or TypeLoadException or TypeInitializationException)
         {
             s_seededSchemeFailed = true;
             global::Android.Util.Log.Warn("Compose.Maui",
@@ -65,6 +65,8 @@ internal static class ComposeThemeFactory
     }
 
     /// <summary>Full Material 3 color scheme (48 roles) generated from <paramref name="seed"/>.</summary>
+    /// <remarks>Not inlined, so a Material color-utilities load failure is raised at this call (see <see cref="TrySeededScheme"/>).</remarks>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     internal static ColorScheme SeededScheme(MauiColor seed, bool dark, ComposeColorStyle style)
     {
         int argb = ToArgb(seed);

@@ -30,6 +30,12 @@ namespace AndroidX.Compose;
 /// <c>await</c> captured.
 /// </para>
 /// <para>
+/// Threading: the Kotlin function always starts on the main thread. Calls
+/// from other threads are posted to the main looper (Compose state such as
+/// <c>LazyGridState.scrollToItem</c> remeasures synchronously and must not
+/// run concurrently with a frame); calls on the main thread run inline.
+/// </para>
+/// <para>
 /// Cancellation: an optional <see cref="CancellationToken"/> cancels
 /// both the returned <see cref="Task"/> and the Kotlin <c>Job</c> in
 /// <see cref="SuspendContinuation.Context"/>. The <c>await</c> throws
@@ -81,6 +87,15 @@ internal static class SuspendBridge
 
         if (cancellationToken.IsCancellationRequested)
             return Task.FromCanceled<T>(cancellationToken);
+
+        // Compose UI suspend functions run their first segment synchronously
+        // on the calling thread (LazyGridState.scrollToItem calls
+        // forceRemeasure() before it ever suspends). Off the main thread that
+        // races the frame's measure pass and Compose aborts the process with
+        // "performMeasureAndLayout called during measure layout", so start
+        // the Kotlin call on the main thread.
+        if (Android.OS.Looper.MyLooper() != Android.OS.Looper.MainLooper)
+            return InvokeOnMainThread(call, unbox, cancellationToken);
 
         var cont = new SuspendContinuation(cancellationToken);
 
@@ -154,6 +169,36 @@ internal static class SuspendBridge
         }
 
         return AwaitAndUnbox(cont, unbox);
+    }
+
+    static Android.OS.Handler? s_mainHandler;
+
+    static async Task<T> InvokeOnMainThread<T>(
+        Func<SuspendContinuation, IntPtr> call,
+        Func<Java.Lang.Object?, T> unbox,
+        CancellationToken cancellationToken)
+    {
+        var handler = s_mainHandler ??= new Android.OS.Handler(
+            Android.OS.Looper.MainLooper ?? throw new InvalidOperationException("The main looper is not available."));
+        var started = new TaskCompletionSource<Task<T>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        bool posted = handler.Post(() =>
+        {
+            try
+            {
+                started.SetResult(Invoke(call, unbox, cancellationToken));
+            }
+            catch (Exception ex)
+            {
+                started.SetException(ex);
+            }
+        });
+        if (!posted)
+            throw new InvalidOperationException("The main looper is not running.");
+
+        // Awaiting (rather than Unwrap) keeps a canceled inner task's token on
+        // the OperationCanceledException, like the main-thread path.
+        var inner = await started.Task.ConfigureAwait(false);
+        return await inner.ConfigureAwait(false);
     }
 
     /// <summary>

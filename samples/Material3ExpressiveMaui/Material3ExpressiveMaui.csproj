@@ -22,8 +22,8 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
-    <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">24</SupportedOSPlatformVersion>
-    <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -43,9 +43,25 @@
     <ProjectReference Include="..\..\src\Microsoft.AndroidX.Compose.Maui.Expressive\Microsoft.AndroidX.Compose.Maui.Expressive.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(ComposePackageVersion)' != ''">
-    <PackageReference Include="Microsoft.AndroidX.Compose.Maui.Expressive" Version="$(ComposePackageVersion)" />
+    <PackageReference Include="Pastajello.AndroidX.Compose.Maui.Expressive" Version="$(ComposePackageVersion)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <!--
+    Compatibility run (CI and docs/maui-compatibility.md): adds popular MAUI
+    libraries that bring their own AndroidX / Material dependencies, to check
+    the Material3 1.5.0 swap and the Compose backend next to them.
+    -p:ComposeCompatLibraries=true -p:ComposeMauiControlsVersion=10.0.130
+  -->
+  <PropertyGroup Condition="'$(ComposeCompatLibraries)' == 'true'">
+    <DefineConstants>$(DefineConstants);COMPAT_LIBRARIES</DefineConstants>
+    <!-- MediaElement requires Android 8.0 (API 26). -->
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ComposeCompatLibraries)' == 'true'">
+    <PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
+    <PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="10.0.0" />
   </ItemGroup>
 </Project>

@@ -27,47 +27,15 @@ internal static class MaterialColorResources
     // Material 3 baseline scheme seed (used when no seed is configured).
     static readonly MauiColor s_baselineSeed = MauiColor.FromArgb("#6750A4");
 
-#pragma warning disable XAOBS001 // Material color utilities: see ComposeThemeFactory.
-    static readonly (string Name, Func<MaterialDynamicColors, DynamicColor?> Role)[] s_roles =
-    [
-        ("Primary", r => r.Primary()), ("OnPrimary", r => r.OnPrimary()),
-        ("PrimaryContainer", r => r.PrimaryContainer()), ("OnPrimaryContainer", r => r.OnPrimaryContainer()),
-        ("InversePrimary", r => r.InversePrimary()),
-        ("Secondary", r => r.Secondary()), ("OnSecondary", r => r.OnSecondary()),
-        ("SecondaryContainer", r => r.SecondaryContainer()), ("OnSecondaryContainer", r => r.OnSecondaryContainer()),
-        ("Tertiary", r => r.Tertiary()), ("OnTertiary", r => r.OnTertiary()),
-        ("TertiaryContainer", r => r.TertiaryContainer()), ("OnTertiaryContainer", r => r.OnTertiaryContainer()),
-        ("Error", r => r.Error()), ("OnError", r => r.OnError()),
-        ("ErrorContainer", r => r.ErrorContainer()), ("OnErrorContainer", r => r.OnErrorContainer()),
-        ("Background", r => r.Background()), ("OnBackground", r => r.OnBackground()),
-        ("Surface", r => r.Surface()), ("OnSurface", r => r.OnSurface()),
-        ("SurfaceVariant", r => r.SurfaceVariant()), ("OnSurfaceVariant", r => r.OnSurfaceVariant()),
-        ("SurfaceDim", r => r.SurfaceDim()), ("SurfaceBright", r => r.SurfaceBright()),
-        ("SurfaceContainerLowest", r => r.SurfaceContainerLowest()), ("SurfaceContainerLow", r => r.SurfaceContainerLow()),
-        ("SurfaceContainer", r => r.SurfaceContainer()), ("SurfaceContainerHigh", r => r.SurfaceContainerHigh()),
-        ("SurfaceContainerHighest", r => r.SurfaceContainerHighest()),
-        ("InverseSurface", r => r.InverseSurface()), ("InverseOnSurface", r => r.InverseOnSurface()),
-        ("Outline", r => r.Outline()), ("OutlineVariant", r => r.OutlineVariant()),
-        ("Scrim", r => r.Scrim()), ("Shadow", r => r.Shadow()), ("SurfaceTint", r => r.SurfaceTint()),
-    ];
-
     /// <summary>Role names without the prefix, in publish order.</summary>
-    internal static IEnumerable<string> RoleNames => s_roles.Select(role => role.Name);
+    internal static IEnumerable<string> RoleNames => MaterialColorRoles.Names;
 
     /// <summary>Every role for <paramref name="seed"/>, keyed by role name (no prefix).</summary>
-    internal static Dictionary<string, MauiColor> Generate(MauiColor seed, bool dark, ComposeColorStyle style)
-    {
-        var scheme = ComposeThemeFactory.CreateDynamicScheme(ComposeThemeFactory.ToArgb(seed), dark, style);
-        var roles = new MaterialDynamicColors();
-        var colors = new Dictionary<string, MauiColor>(s_roles.Length);
-        foreach (var (name, role) in s_roles)
-        {
-            uint argb = unchecked((uint)role(roles)!.GetArgb(scheme));
-            colors[name] = MauiColor.FromUint(argb);
-        }
-        return colors;
-    }
-#pragma warning restore XAOBS001
+    /// <remarks>Not inlined, so a load failure in <see cref="MaterialColorRoles"/> is raised at this call.</remarks>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    internal static Dictionary<string, MauiColor> Generate(MauiColor seed, bool dark, ComposeColorStyle style) =>
+        MaterialColorRoles.Generate(seed, dark, style);
+
 
     /// <summary>The seed the published colors derive from.</summary>
     internal static MauiColor EffectiveSeed(ComposeOptions options)
@@ -91,7 +59,7 @@ internal static class MaterialColorResources
         {
             colors = Generate(EffectiveSeed(options), dark, options.ColorStyle);
         }
-        catch (Exception e) when (e is Java.Lang.Throwable or MissingMethodException or TypeLoadException)
+        catch (Exception e) when (e is Java.Lang.Throwable or MissingMemberException or TypeLoadException or TypeInitializationException)
         {
             // Same internal color utilities as ComposeThemeFactory; keep the
             // app running with whatever M3* values (if any) are already set.
@@ -129,4 +97,56 @@ internal static class MaterialColorResources
         if (s_subscribed is { } app && s_options is { } options)
             Publish(app.Resources, options, e.RequestedTheme == AppTheme.Dark);
     }
+}
+
+/// <summary>
+/// The parts of <see cref="MaterialColorResources"/> that touch Material
+/// Components' internal color utilities (XAOBS001). Kept in their own class so
+/// that, if an app resolves a Xamarin.Google.Android.Material version where
+/// those types changed, the failure surfaces inside the callers' try/catch
+/// (on first use of this class) instead of while loading
+/// <see cref="MaterialColorResources"/> itself.
+/// </summary>
+internal static class MaterialColorRoles
+{
+#pragma warning disable XAOBS001 // Material color utilities: see ComposeThemeFactory.
+    static readonly (string Name, Func<MaterialDynamicColors, DynamicColor?> Role)[] s_roles =
+    [
+        ("Primary", r => r.Primary()), ("OnPrimary", r => r.OnPrimary()),
+        ("PrimaryContainer", r => r.PrimaryContainer()), ("OnPrimaryContainer", r => r.OnPrimaryContainer()),
+        ("InversePrimary", r => r.InversePrimary()),
+        ("Secondary", r => r.Secondary()), ("OnSecondary", r => r.OnSecondary()),
+        ("SecondaryContainer", r => r.SecondaryContainer()), ("OnSecondaryContainer", r => r.OnSecondaryContainer()),
+        ("Tertiary", r => r.Tertiary()), ("OnTertiary", r => r.OnTertiary()),
+        ("TertiaryContainer", r => r.TertiaryContainer()), ("OnTertiaryContainer", r => r.OnTertiaryContainer()),
+        ("Error", r => r.Error()), ("OnError", r => r.OnError()),
+        ("ErrorContainer", r => r.ErrorContainer()), ("OnErrorContainer", r => r.OnErrorContainer()),
+        ("Background", r => r.Background()), ("OnBackground", r => r.OnBackground()),
+        ("Surface", r => r.Surface()), ("OnSurface", r => r.OnSurface()),
+        ("SurfaceVariant", r => r.SurfaceVariant()), ("OnSurfaceVariant", r => r.OnSurfaceVariant()),
+        ("SurfaceDim", r => r.SurfaceDim()), ("SurfaceBright", r => r.SurfaceBright()),
+        ("SurfaceContainerLowest", r => r.SurfaceContainerLowest()), ("SurfaceContainerLow", r => r.SurfaceContainerLow()),
+        ("SurfaceContainer", r => r.SurfaceContainer()), ("SurfaceContainerHigh", r => r.SurfaceContainerHigh()),
+        ("SurfaceContainerHighest", r => r.SurfaceContainerHighest()),
+        ("InverseSurface", r => r.InverseSurface()), ("InverseOnSurface", r => r.InverseOnSurface()),
+        ("Outline", r => r.Outline()), ("OutlineVariant", r => r.OutlineVariant()),
+        ("Scrim", r => r.Scrim()), ("Shadow", r => r.Shadow()), ("SurfaceTint", r => r.SurfaceTint()),
+    ];
+
+    internal static IEnumerable<string> Names => s_roles.Select(role => role.Name);
+
+    /// <summary>Every role for <paramref name="seed"/>, keyed by role name (no prefix).</summary>
+    internal static Dictionary<string, MauiColor> Generate(MauiColor seed, bool dark, ComposeColorStyle style)
+    {
+        var scheme = ComposeThemeFactory.CreateDynamicScheme(ComposeThemeFactory.ToArgb(seed), dark, style);
+        var roles = new MaterialDynamicColors();
+        var colors = new Dictionary<string, MauiColor>(s_roles.Length);
+        foreach (var (name, role) in s_roles)
+        {
+            uint argb = unchecked((uint)role(roles)!.GetArgb(scheme));
+            colors[name] = MauiColor.FromUint(argb);
+        }
+        return colors;
+    }
+#pragma warning restore XAOBS001
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json.schemastore.org/template",
-  "author": "Jonathan Peppers",
+  "author": "Jonathan Peppers, Pastajello",
   "classifications": [ "Android", "Mobile", "Compose" ],
-  "identity": "Microsoft.AndroidX.Compose.Templates.Android",
+  "identity": "Pastajello.AndroidX.Compose.Templates.Android",
   "name": ".NET for Android Jetpack Compose App",
   "description": "A .NET for Android project using Jetpack Compose from C#",
   "shortName": "android-compose",
@@ -29,7 +29,7 @@
     "composeVersion": {
       "type": "parameter",
       "datatype": "string",
-      "description": "The Microsoft.AndroidX.Compose package version",
+      "description": "The Pastajello.AndroidX.Compose package version",
       "defaultValue": "0.1.0-beta.*",
       "replaces": "MicrosoftAndroidXComposeVersion"
     },

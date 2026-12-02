@@ -1,0 +1,82 @@
+name: Device tests
+
+# On-device MSTest suites on an Android emulator.
+#   push / pull request: smoke set (JNI bridge resolution, Expressive nodes,
+#     the MAUI suite) — catches Compose/Material3 drift on every change.
+#   nightly / manual "full": the whole main suite except tests marked
+#     [TestCategory("KnownFailure")] or [TestCategory("Flaky")]
+#     (see docs/device-tests.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: smoke or full
+        type: choice
+        options: [smoke, full]
+        default: full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  device-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SUITE: ${{ github.event_name == 'schedule' && 'full' || inputs.suite || 'smoke' }}
+      SMOKE_FILTER: FullyQualifiedName~ComposeBridgeResolutionTests|FullyQualifiedName~ExpressiveComponentsTests
+      FULL_FILTER: TestCategory!=KnownFailure&TestCategory!=Flaky
+      DEVICE_TESTS_OUT: ${{ github.workspace }}/artifacts/device-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Setup .NET 11 RC 1
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100-rc.1.26425.128'
+
+      - name: Install maui-android workload
+        run: dotnet workload install maui-android
+
+      # Build before the emulator starts; the run script's install step is
+      # then incremental.
+      - name: Build device test apps
+        run: |
+          dotnet build src/Microsoft.AndroidX.Compose.DeviceTests -c Debug -p:EmbedAssembliesIntoApk=true
+          dotnet build src/Microsoft.AndroidX.Compose.Maui.DeviceTests -c Debug -p:EmbedAssembliesIntoApk=true
+
+      - name: Run on emulator (${{ env.SUITE }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            bash -c 'filter="$SMOKE_FILTER"; [ "$SUITE" = full ] && filter="$FULL_FILTER"; rc=0; scripts/run-device-tests.sh Microsoft.AndroidX.Compose.DeviceTests "$filter" || rc=1; scripts/run-device-tests.sh Microsoft.AndroidX.Compose.Maui.DeviceTests || rc=1; exit $rc'
+
+      - name: Upload device test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-tests-${{ env.SUITE }}
+          path: artifacts/device-tests/
+          if-no-files-found: warn

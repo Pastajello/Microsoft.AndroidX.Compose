@@ -82,10 +82,13 @@ static bool CheckBinaryProfile(
 
 static bool CheckPackage(ZipArchive archive)
 {
+    // NuGet imports buildTransitive/<package id>.props/.targets; the package ID
+    // can differ from the Microsoft.AndroidX.Compose file names (forks).
+    string packageId = PackageId(archive);
     string[] required =
     [
-        "buildTransitive/Microsoft.AndroidX.Compose.props",
-        "buildTransitive/Microsoft.AndroidX.Compose.targets",
+        $"buildTransitive/{packageId}.props",
+        $"buildTransitive/{packageId}.targets",
         "buildTransitive/Microsoft.AndroidX.Compose.pro",
         "buildTransitive/Microsoft.AndroidX.Compose.baseline-prof.txt",
     ];
@@ -125,4 +128,15 @@ static bool Unsupported(string path)
 {
     Console.Error.WriteLine($"{path}: expected an APK, AAB, or NuGet package");
     return false;
+}
+
+static string PackageId(ZipArchive archive)
+{
+    ZipArchiveEntry? nuspec = archive.Entries.FirstOrDefault(
+        e => !e.FullName.Contains('/') && e.FullName.EndsWith(".nuspec", StringComparison.OrdinalIgnoreCase));
+    if (nuspec is null)
+        return "Microsoft.AndroidX.Compose";
+    using var reader = new StreamReader(nuspec.Open());
+    var match = System.Text.RegularExpressions.Regex.Match(reader.ReadToEnd(), "<id>([^<]+)</id>");
+    return match.Success ? match.Groups[1].Value.Trim() : "Microsoft.AndroidX.Compose";
 }

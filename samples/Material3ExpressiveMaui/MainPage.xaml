@@ -5,7 +5,7 @@
              x:Class="Material3ExpressiveMaui.MainPage"
              Title="Material 3 Expressive">
     <ScrollView>
-        <VerticalStackLayout Padding="24,16,24,32" Spacing="14">
+        <VerticalStackLayout x:Name="PageContent" Padding="24,16,24,32" Spacing="14">
 
             <Label Text="Material 3 Expressive"
                    FontSize="28"

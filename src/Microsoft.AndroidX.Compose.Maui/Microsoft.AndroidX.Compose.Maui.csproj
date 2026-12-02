@@ -9,6 +9,13 @@
     <RootNamespace>Microsoft.AndroidX.Compose.Maui</RootNamespace>
     <Description>.NET MAUI backend for Android that renders MAUI controls and pages through Jetpack Compose (Material 3). Opt in with UseAndroidXCompose().</Description>
   </PropertyGroup>
+  <!-- Public API tracking: new or changed public surface must be recorded in
+       PublicAPI.Unshipped.txt (moved to Shipped.txt on release). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="All" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
   <ItemGroup>
     <!-- PrivateAssets="none": the package dependency must carry Compose's
          buildTransitive assets (Material3 1.5.0 payload, ProGuard rules,

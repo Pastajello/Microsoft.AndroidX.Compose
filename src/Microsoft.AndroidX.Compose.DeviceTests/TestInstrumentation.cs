@@ -55,6 +55,7 @@ public class TestInstrumentation : Instrumentation
         var started = new Bundle();
         started.PutInt("pid", global::Android.OS.Process.MyPid());
         SendStatus(0, started);
+        ActivityTracker.Register(Application.Context);
         var consumer = new ResultConsumer(this);
         var bundle = new Bundle();
         try
@@ -123,6 +124,21 @@ public class TestInstrumentation : Instrumentation
             else if (value is TestNodeUpdateMessage { TestNode: var node })
             {
                 var state = node.Properties.SingleOrDefault<TestNodeStateProperty>();
+                if (state is InProgressTestNodeStateProperty)
+                {
+                    // Diagnostics for process crashes: which tests were running
+                    // (tests run in parallel unless [DoNotParallelize]) and which
+                    // activities earlier tests left alive. Status blocks without
+                    // "outcome" are ignored by result parsers.
+                    var name = TestName(node);
+                    var alive = ActivityTracker.Describe();
+                    global::Android.Util.Log.Info("DeviceTests", $"start {name}; alive activities: {alive}");
+                    var started = new Bundle();
+                    started.PutString("test", name);
+                    started.PutString("started", alive);
+                    instrumentation.SendStatus(0, started);
+                    return Task.CompletedTask;
+                }
                 string? outcome = state switch
                 {
                     PassedTestNodeStateProperty => "passed",
@@ -141,13 +157,64 @@ public class TestInstrumentation : Instrumentation
                     _ => Interlocked.Increment(ref _skipped),
                 };
 
-                var id = node.Properties.SingleOrDefault<TestMethodIdentifierProperty>();
                 var b = new Bundle();
-                b.PutString("test", id is not null ? $"{id.Namespace}.{id.TypeName}.{id.MethodName}" : node.DisplayName);
+                b.PutString("test", TestName(node));
                 b.PutString("outcome", outcome);
                 instrumentation.SendStatus(0, b);
             }
             return Task.CompletedTask;
         }
+
+        static string TestName(TestNode node) =>
+            node.Properties.SingleOrDefault<TestMethodIdentifierProperty>() is { } id
+                ? $"{id.Namespace}.{id.TypeName}.{id.MethodName}"
+                : node.DisplayName;
+    }
+
+    /// <summary>Tracks created-but-not-destroyed activities for crash diagnostics.</summary>
+    sealed class ActivityTracker : Java.Lang.Object, global::Android.App.Application.IActivityLifecycleCallbacks
+    {
+        static readonly object s_gate = new();
+        static readonly List<WeakReference<global::Android.App.Activity>> s_alive = [];
+        static ActivityTracker? s_instance;
+
+        internal static void Register(global::Android.Content.Context? context)
+        {
+            if (s_instance is not null || context?.ApplicationContext is not global::Android.App.Application app)
+                return;
+            s_instance = new ActivityTracker();
+            app.RegisterActivityLifecycleCallbacks(s_instance);
+        }
+
+        internal static string Describe()
+        {
+            lock (s_gate)
+            {
+                s_alive.RemoveAll(r => !r.TryGetTarget(out _));
+                var names = s_alive
+                    .Select(r => r.TryGetTarget(out var a) ? a.GetType().Name + (a.IsFinishing ? "(finishing)" : "") : null)
+                    .Where(n => n is not null);
+                var text = string.Join(",", names);
+                return text.Length == 0 ? "none" : text;
+            }
+        }
+
+        public void OnActivityCreated(global::Android.App.Activity activity, Bundle? savedInstanceState)
+        {
+            lock (s_gate)
+                s_alive.Add(new WeakReference<global::Android.App.Activity>(activity));
+        }
+
+        public void OnActivityDestroyed(global::Android.App.Activity activity)
+        {
+            lock (s_gate)
+                s_alive.RemoveAll(r => !r.TryGetTarget(out var a) || ReferenceEquals(a, activity));
+        }
+
+        public void OnActivityPaused(global::Android.App.Activity activity) { }
+        public void OnActivityResumed(global::Android.App.Activity activity) { }
+        public void OnActivitySaveInstanceState(global::Android.App.Activity activity, Bundle outState) { }
+        public void OnActivityStarted(global::Android.App.Activity activity) { }
+        public void OnActivityStopped(global::Android.App.Activity activity) { }
     }
 }

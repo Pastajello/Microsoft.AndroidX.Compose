@@ -302,11 +302,15 @@ public partial class LayoutHandler : ComposeElementHandler<ILayout>
 
     /// <summary>
     /// A child's <c>HorizontalOptions</c> / <c>VerticalOptions</c> changed:
-    /// recompose the parent stack so its align modifier follows.
+    /// recompose the Compose-backed parent (stack or Border) so its align modifier follows.
     /// </summary>
     internal static void InvalidateChildAlignment(IView child)
     {
-        if (child is Microsoft.Maui.Controls.Element { Parent: Microsoft.Maui.Controls.VisualElement { Handler: LayoutHandler parent } })
+        if (child is not Microsoft.Maui.Controls.Element { Parent: Microsoft.Maui.Controls.VisualElement { Handler: { } handler } })
+            return;
+        if (handler is LayoutHandler parent)
             parent._childrenVersion.Value++;
+        else if (handler is IComposeHandler compose)
+            compose.BumpViewPropertiesVersion();   // e.g. Border aligning its content
     }
 }

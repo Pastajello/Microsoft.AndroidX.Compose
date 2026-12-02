@@ -118,6 +118,7 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
         // Subscribe to live-read slots so a Padding/StrokeShape/Content
         // change recomposes the Box.
         _ = _shapeVersion.Value;
+        SubscribeToViewProperties();
         _ = _paddingVersion.Value;
         _ = _contentVersion.Value;
         _ = _strokeGeometryVersion.Value;
@@ -133,7 +134,15 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
         var bg      = _backgroundColor.Value;
         var shape   = ResolveShape(border.StrokeShape);
 
-        Modifier? modifier = null;
+        // WidthRequest / HeightRequest bound the border (and its content)
+        // before the clip, background and stroke paint it. Without them a
+        // Fill-aligned child (a Label) would stretch the border across the
+        // whole row (e.g. CommunityToolkit's AvatarView, a Border subclass).
+        // Cross-cutting view properties (IsVisible, Opacity, transforms,
+        // Shadow) go outermost, like every other Compose-backed handler.
+        Modifier? modifier = Modifier.Companion.ApplyViewProperties(border);
+        if (HasSizeRequest(border))
+            modifier = modifier.ApplySizeRequest(border);
         if (shape is not null)
             modifier = (modifier ?? Modifier.Companion).Clip(shape);
         if (bg.HasValue)
@@ -174,10 +183,68 @@ public partial class BorderHandler : ComposeElementHandler<MauiBorder>
         // through the same ComposeWalker pipeline used by Page /
         // ContentView.
         if ((border as IContentView)?.PresentedContent is { } content)
-            box.Add(c => ComposeWalker.Render(content, c, context));
+            box.Add(c => AlignInBorder(ComposeWalker.Render(content, c, context), content, border));
 
         return box;
     }
+
+    // MAUI positions a Border's content by the content's HorizontalOptions /
+    // VerticalOptions. Center/End wrap the content in a Box carrying
+    // BoxScope.align (evaluated in this Box's scope). Fill on an axis the
+    // Border has a size request for stretches the content to that size, so
+    // e.g. a Label's VerticalTextAlignment can center it (CommunityToolkit's
+    // AvatarView); without a size request Fill keeps the content's own size,
+    // as the Border itself wraps its content then.
+    static ComposableNode AlignInBorder(ComposableNode node, IView content, Microsoft.Maui.Controls.VisualElement border)
+    {
+        var h = content.HorizontalLayoutAlignment;
+        var v = content.VerticalLayoutAlignment;
+        int x = h switch
+        {
+            Microsoft.Maui.Primitives.LayoutAlignment.Center => 1,
+            Microsoft.Maui.Primitives.LayoutAlignment.End    => 2,
+            _ => 0,
+        };
+        int y = v switch
+        {
+            Microsoft.Maui.Primitives.LayoutAlignment.Center => 1,
+            Microsoft.Maui.Primitives.LayoutAlignment.End    => 2,
+            _ => 0,
+        };
+        bool fillWidth  = h == Microsoft.Maui.Primitives.LayoutAlignment.Fill && border.WidthRequest >= 0d;
+        bool fillHeight = v == Microsoft.Maui.Primitives.LayoutAlignment.Fill && border.HeightRequest >= 0d;
+        if (x == 0 && y == 0 && !fillWidth && !fillHeight)
+            return node;
+
+        var modifier = Modifier.Companion;
+        if (x != 0 || y != 0)
+        {
+            modifier = modifier.Align((y, x) switch
+            {
+                (0, 0) => Alignment.TopStart,
+                (0, 1) => Alignment.TopCenter,
+                (0, 2) => Alignment.TopEnd,
+                (1, 0) => Alignment.CenterStart,
+                (1, 1) => Alignment.Center,
+                (1, 2) => Alignment.CenterEnd,
+                (2, 0) => Alignment.BottomStart,
+                (2, 1) => Alignment.BottomCenter,
+                _      => Alignment.BottomEnd,
+            });
+        }
+        if (fillWidth)
+            modifier = modifier.FillMaxWidth();
+        if (fillHeight)
+            modifier = modifier.FillMaxHeight();
+        // propagateMinConstraints hands the filled size down as the content's
+        // minimum, which is what Fill means for MAUI content.
+        var wrapper = new Box(propagateMinConstraints: fillWidth || fillHeight) { Modifier = modifier };
+        wrapper.Add(node);
+        return wrapper;
+    }
+
+    static bool HasSizeRequest(Microsoft.Maui.Controls.VisualElement view) =>
+        view.WidthRequest >= 0d || view.HeightRequest >= 0d;
 
     /// <summary>
     /// Resolve <c>Border.StrokeShape</c> (IShape) to a Compose

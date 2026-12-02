@@ -3,6 +3,8 @@ name: Build
 on:
   push:
     branches: [main]
+    # Release tags: v<ComposePackageVersionPrefix>[-<label>], e.g. v0.2.0 or v0.2.0-preview.1.
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,8 +24,35 @@ jobs:
         with:
           dotnet-version: '11.0.100-rc.1.26425.128'
 
+      # main / PRs: <ComposePackagePrereleasePrefix>.<run number> (0.1.0-beta.123).
+      # Release tag vX.Y.Z[-label]: exactly X.Y.Z[-label]; X.Y.Z must match
+      # ComposePackageVersionPrefix in eng/Versions.props (see docs/releasing.md).
       - name: Set package version
-        run: echo "CI_PACKAGE_VERSION=$(dotnet msbuild src/Microsoft.AndroidX.Compose.Templates/Microsoft.AndroidX.Compose.Templates.csproj -getProperty:ComposePackagePrereleasePrefix).${{ github.run_number }}" >> "$GITHUB_ENV"
+        run: |
+          project=src/Microsoft.AndroidX.Compose.Templates/Microsoft.AndroidX.Compose.Templates.csproj
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            prefix="$(dotnet msbuild "$project" -getProperty:ComposePackageVersionPrefix)"
+            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME is not v<major>.<minor>.<patch>[-label]."
+              exit 1
+            fi
+            if [[ "${version%%-*}" != "$prefix" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match ComposePackageVersionPrefix $prefix in eng/Versions.props."
+              exit 1
+            fi
+            echo "CI_RELEASE=true" >> "$GITHUB_ENV"
+          else
+            version="$(dotnet msbuild "$project" -getProperty:ComposePackagePrereleasePrefix).${{ github.run_number }}"
+          fi
+          echo "CI_PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Package version: $version"
+
+      # Fail a release tag before anything is published when CHANGELOG.md has
+      # no section for it (the release job uses it as the release notes).
+      - name: Check release notes
+        if: env.CI_RELEASE == 'true'
+        run: scripts/release-notes.sh "$CI_PACKAGE_VERSION" > /dev/null
 
       - name: Install maui-android workload
         run: dotnet workload install maui-android
@@ -45,11 +74,11 @@ jobs:
           dotnet pack src/Microsoft.AndroidX.Compose.Maui.Expressive -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
           dotnet pack src/Microsoft.AndroidX.Compose.Templates -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
           dotnet run scripts/check-art-baseline-profile.cs -- \
-            "$RUNNER_TEMP/template-packages/Microsoft.AndroidX.Compose.$CI_PACKAGE_VERSION.nupkg"
+            "$RUNNER_TEMP/template-packages/Pastajello.AndroidX.Compose.$CI_PACKAGE_VERSION.nupkg"
 
       - name: Install and instantiate project template
         run: |
-          dotnet new install "$RUNNER_TEMP/template-packages/Microsoft.AndroidX.Compose.Templates.$CI_PACKAGE_VERSION.nupkg"
+          dotnet new install "$RUNNER_TEMP/template-packages/Pastajello.AndroidX.Compose.Templates.$CI_PACKAGE_VERSION.nupkg"
           dotnet new android-compose \
             --name TemplateSmoke \
             --applicationId net.compose.template.smoke \
@@ -93,6 +122,18 @@ jobs:
             -p:AndroidPackageFormat=apk \
             -bl:"$GITHUB_WORKSPACE/Material3ExpressiveMaui.Packages.binlog"
 
+      # Same, on a newer MAUI with popular libraries that bring their own
+      # AndroidX / Material / Media3 dependencies (docs/maui-compatibility.md).
+      - name: Build MAUI Expressive sample with CommunityToolkit.Maui
+        run: |
+          dotnet build samples/Material3ExpressiveMaui/Material3ExpressiveMaui.csproj -c Release -f net11.0-android \
+            -p:ComposePackageVersion="$CI_PACKAGE_VERSION" \
+            -p:RestoreAdditionalProjectSources="$RUNNER_TEMP/template-packages" \
+            -p:ComposeMauiControlsVersion=10.0.130 \
+            -p:ComposeCompatLibraries=true \
+            -p:AndroidPackageFormat=apk \
+            -bl:"$GITHUB_WORKSPACE/Material3ExpressiveMaui.Compat.binlog"
+
       - name: Verify NativeAOT JNI helpers and shared-state reflection declarations
         run: |
           dotnet run scripts/check-shared-state-dex.cs -- --self-test
@@ -102,7 +143,7 @@ jobs:
             "$RUNNER_TEMP/template-smoke-output/nativeaot/bin/Release/net11.0-android/net.compose.template.smoke-Signed.apk"
 
       - name: Publish packages to GitHub Packages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         run: |
           for package in "$RUNNER_TEMP/template-packages/"*.nupkg; do
             dotnet nuget push "$package" \
@@ -144,6 +185,14 @@ jobs:
           path: Material3ExpressiveMaui.Packages.binlog
           if-no-files-found: warn
 
+      - name: Upload MAUI Expressive compatibility binlog
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Material3ExpressiveMaui.Compat.binlog
+          path: Material3ExpressiveMaui.Compat.binlog
+          if-no-files-found: warn
+
       - name: Upload MAUI Expressive sample APK
         if: always()
         uses: actions/upload-artifact@v4
@@ -182,3 +231,34 @@ jobs:
         with:
           name: test-results
           path: '**/TestResults/*.trx'
+
+  # Release tags only: GitHub Release with the CHANGELOG section as notes and
+  # the packages attached. Separate job so only it gets contents: write.
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          name: NuGet-packages
+          path: packages
+
+      - name: Create GitHub Release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          scripts/release-notes.sh "$version" > release-notes.md
+          prerelease=()
+          if [[ "$version" == *-* ]]; then prerelease=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" packages/*.nupkg \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            "${prerelease[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}

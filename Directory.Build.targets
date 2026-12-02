@@ -104,9 +104,14 @@
 
       Bump this back once a MAUI release ships compiled against Xamarin.AndroidX.Core 1.18+.
     -->
-    <PackageReference Update="Microsoft.Maui.Controls" Version="10.0.20" />
+    <!-- Override for compatibility runs: -p:ComposeMauiControlsVersion=11.0.10 -->
+    <PackageReference Update="Microsoft.Maui.Controls" Version="$(ComposeMauiControlsVersion)" />
     <PackageReference Update="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <ComposeMauiControlsVersion Condition="'$(ComposeMauiControlsVersion)' == ''">10.0.20</ComposeMauiControlsVersion>
+  </PropertyGroup>
 
   <PropertyGroup Condition="'$(AndroidApplication)' == 'true'">
     <_MicrosoftAndroidXComposeProguardConfiguration>$(MSBuildThisFileDirectory)src\Microsoft.AndroidX.Compose\Microsoft.AndroidX.Compose.pro</_MicrosoftAndroidXComposeProguardConfiguration>

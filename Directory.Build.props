@@ -2,6 +2,44 @@
 
   <Import Project="eng/Versions.props" />
 
+  <!--
+    Package identity and metadata for this fork. Assemblies and namespaces keep
+    the upstream Microsoft.AndroidX.Compose* names; only the NuGet IDs get the
+    fork's prefix (Microsoft.AndroidX.Compose.Maui -> Pastajello.AndroidX.Compose.Maui)
+    so the packages are not mistaken for, or collide with, upstream ones.
+  -->
+  <PropertyGroup>
+    <PackageIdPrefix>Pastajello</PackageIdPrefix>
+    <PackageId Condition="'$(PackageId)' == '' and $(MSBuildProjectName.StartsWith('Microsoft.AndroidX.Compose'))">$(PackageIdPrefix).$(MSBuildProjectName.Substring(10))</PackageId>
+    <Authors>Jonathan Peppers, Pastajello</Authors>
+    <Copyright>Copyright (c) 2026 Jonathan Peppers</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Pastajello/Microsoft.AndroidX.Compose</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Pastajello/Microsoft.AndroidX.Compose</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>android;jetpack-compose;compose;material3;material-3-expressive;maui;dotnet-maui</PackageTags>
+    <!-- SourceLink (built into the .NET SDK) so consumers can step into the sources. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!--
+    GitHub Packages has no symbol server (.snupkg), so the published libraries
+    embed their PDBs instead.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose' or '$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose.Maui' or '$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose.Maui.Expressive'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <!-- Per-package README shown on the feed: eng/package-readme/<project name>.md -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)eng/package-readme/$(MSBuildProjectName).md')">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)eng/package-readme/$(MSBuildProjectName).md')">
+    <None Include="$(MSBuildThisFileDirectory)eng/package-readme/$(MSBuildProjectName).md" Pack="true" PackagePath="README.md" Visible="false" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

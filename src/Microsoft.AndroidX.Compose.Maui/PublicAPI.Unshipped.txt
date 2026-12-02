@@ -1,0 +1,509 @@
+#nullable enable
+Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>
+Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.ComposeElementHandler(Microsoft.Maui.IPropertyMapper! mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.SubscribeToViewProperties() -> void
+Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.Theme.get -> Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager?
+Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.ActivityIndicatorHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.ActivityIndicatorHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.BorderHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.BorderHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.BoxViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.BoxViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.ButtonHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.ButtonHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.CheckBoxHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.CheckBoxHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.CollectionViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.CollectionViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.ContentViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.ContentViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.DatePickerHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.DatePickerHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.EditorHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.EditorHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.EntryHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.EntryHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.FlyoutViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.FlyoutViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.ImageButtonHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.ImageButtonHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.ImageHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.ImageHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.IndicatorViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.IndicatorViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.LabelHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.LabelHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.LayoutHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.LayoutHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.NavigationPageHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.NavigationPageHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.PageHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.PageHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.PickerHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.PickerHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.ProgressBarHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.ProgressBarHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.RadioButtonHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.RadioButtonHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.RefreshViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.RefreshViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.ScrollViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.ScrollViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.SearchBarHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.SearchBarHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.SliderHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.SliderHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.StepperHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.StepperHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.SwipeItemMenuItemHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.SwipeItemMenuItemHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.SwipeItemViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.SwipeItemViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.SwipeViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.SwipeViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.SwitchHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.SwitchHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.TabbedViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.TabbedViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.TimePickerHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.TimePickerHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler
+Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.WebViewHandler() -> void
+Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.WebViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.AppHostBuilderExtensions
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle.Expressive = 1 -> Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle.Fidelity = 3 -> Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle.TonalSpot = 0 -> Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle.Vibrant = 2 -> Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.ColorStyle.get -> Microsoft.AndroidX.Compose.Maui.Hosting.ComposeColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.ColorStyle.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.ComposeOptions() -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.DynamicColor.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.DynamicColor.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.MotionScheme.get -> AndroidX.Compose.MaterialMotionScheme
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.MotionScheme.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.PublishColorResources.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.PublishColorResources.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.SeedColor.get -> Microsoft.Maui.Graphics.Color?
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.SeedColor.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.Update(System.Action<Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions!>! change) -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.UseApplicationPrimaryAsSeed.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.UseApplicationPrimaryAsSeed.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.UseExpressiveComponents.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions.UseExpressiveComponents.set -> void
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.DrawableResourceId.get -> AndroidX.Compose.MutableState<int?>!
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.ImageSourceLoader(Microsoft.Maui.IElementHandler! handler, Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.ImageSourcePartProvider! sourceProvider) -> void
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.ImageSourcePartProvider
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.LoadAsync(Microsoft.Maui.IImageSource? src) -> System.Threading.Tasks.Task!
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.Painter.get -> AndroidX.Compose.MutableState<AndroidX.Compose.UI.Graphics.Painter.Painter?>!
+Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.Reset() -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.BorderStrokeDrawCallback() -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.Density.get -> float
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.Density.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.Invoke(Java.Lang.Object? p0) -> Java.Lang.Object?
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.Shape.get -> Microsoft.Maui.Graphics.IShape?
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.Shape.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeArgb.get -> int
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeArgb.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeDashOffset.get -> float
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeDashOffset.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeDashPattern.get -> float[]?
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeDashPattern.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeLineCap.get -> Microsoft.Maui.Graphics.LineCap
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeLineCap.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeLineJoin.get -> Microsoft.Maui.Graphics.LineJoin
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeLineJoin.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeMiterLimit.get -> float
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeMiterLimit.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeThicknessDip.get -> float
+Microsoft.AndroidX.Compose.Maui.Platform.BorderStrokeDrawCallback.StrokeThicknessDip.set -> void
+Microsoft.AndroidX.Compose.Maui.Platform.ComposeAlertManagerSubscription
+Microsoft.AndroidX.Compose.Maui.Platform.ComposeAlertManagerSubscription.ComposeAlertManagerSubscription() -> void
+Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager
+Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager.Dispose() -> void
+Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager.IsDark.get -> AndroidX.Compose.MutableState<bool>!
+Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager.Refresh() -> void
+Microsoft.AndroidX.Compose.Maui.Platform.ThemeManager.ThemeManager() -> void
+Microsoft.AndroidX.Compose.Maui.Resource
+Microsoft.AndroidX.Compose.Maui.Resource.Resource() -> void
+abstract Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.SetMauiContext(Microsoft.Maui.IMauiContext! mauiContext) -> void
+override Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.SetVirtualView(Microsoft.Maui.IView! view) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.SetVirtualView(Microsoft.Maui.IView! view) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.CreatePlatformView() -> AndroidX.DrawerLayout.Widget.DrawerLayout!
+override Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.DisconnectHandler(AndroidX.DrawerLayout.Widget.DrawerLayout! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.CreatePlatformView() -> AndroidX.Compose.UI.Platform.ComposeView!
+override Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.CreatePlatformView() -> AndroidX.Compose.UI.Platform.ComposeView!
+override Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.ConnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.SetVirtualView(Microsoft.Maui.IView! view) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.CreatePlatformElement() -> Java.Lang.Object!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.DisconnectHandler(Java.Lang.Object! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.CreatePlatformView() -> AndroidX.Compose.UI.Platform.ComposeView!
+override Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.DisconnectHandler(AndroidX.Compose.UI.Platform.ComposeView! platformView) -> void
+override Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.BuildNode(AndroidX.Compose.Runtime.IComposer! composer) -> AndroidX.Compose.ComposableNode!
+override Microsoft.AndroidX.Compose.Maui.Platform.ComposeAlertManagerSubscription.Invoke(System.Reflection.MethodInfo? targetMethod, object?[]? args) -> object?
+override sealed Microsoft.AndroidX.Compose.Maui.ComposeElementHandler<TVirtualView>.CreatePlatformView() -> AndroidX.Compose.UI.Platform.ComposeView!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IActivityIndicator!, Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.MapColor(Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler! handler, Microsoft.Maui.IActivityIndicator! indicator) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.MapIsRunning(Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler! handler, Microsoft.Maui.IActivityIndicator! indicator) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IActivityIndicator!, Microsoft.AndroidX.Compose.Maui.Handlers.ActivityIndicatorHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.Controls.Border!, Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapBackground(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! border) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapShape(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStroke(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! border) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeDashOffset(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeDashPattern(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeLineCap(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeLineJoin(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeMiterLimit(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.MapStrokeThickness(Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler! handler, Microsoft.Maui.Controls.Border! border) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.Controls.Border!, Microsoft.AndroidX.Compose.Maui.Handlers.BorderHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.Controls.BoxView!, Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.MapBackgroundColor(Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler! handler, Microsoft.Maui.Controls.BoxView! box) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.MapColor(Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler! handler, Microsoft.Maui.Controls.BoxView! box) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.MapCornerRadius(Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler! handler, Microsoft.Maui.Controls.BoxView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.MapSizeRequest(Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler! handler, Microsoft.Maui.Controls.BoxView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.Controls.BoxView!, Microsoft.AndroidX.Compose.Maui.Handlers.BoxViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IButton!, Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapBackground(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapCornerRadius(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapImageSource(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapStrokeColor(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapStrokeThickness(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler! handler, Microsoft.Maui.IButton! button) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IButton!, Microsoft.AndroidX.Compose.Maui.Handlers.ButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ICheckBox!, Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.MapForeground(Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler! handler, Microsoft.Maui.ICheckBox! checkBox) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.MapIsChecked(Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler! handler, Microsoft.Maui.ICheckBox! checkBox) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ICheckBox!, Microsoft.AndroidX.Compose.Maui.Handlers.CheckBoxHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.Controls.CollectionView!, Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapEmptyChanged(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapItemsSource(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapLayoutChanged(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapSelectionModeChanged(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapSizeRequest(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.MapTemplateChanged(Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler! handler, Microsoft.Maui.Controls.CollectionView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.Controls.CollectionView!, Microsoft.AndroidX.Compose.Maui.Handlers.CollectionViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IContentView!, Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.MapBackgroundColor(Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler! handler, Microsoft.Maui.IContentView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler! handler, Microsoft.Maui.IContentView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler! handler, Microsoft.Maui.IContentView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IContentView!, Microsoft.AndroidX.Compose.Maui.Handlers.ContentViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IDatePicker!, Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapDate(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapFormat(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapIsOpen(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapMaximumDate(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapMinimumDate(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler! handler, Microsoft.Maui.IDatePicker! dp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IDatePicker!, Microsoft.AndroidX.Compose.Maui.Handlers.DatePickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IEditor!, Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapAutoCorrect(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapCursorPosition(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapHorizontalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapIsReadOnly(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapKeyboard(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapMaxLength(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapPlaceholder(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapPlaceholderColor(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapSelectionLength(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.MapVerticalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler! handler, Microsoft.Maui.IEditor! editor) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IEditor!, Microsoft.AndroidX.Compose.Maui.Handlers.EditorHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IEntry!, Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapAutoCorrect(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapClearButtonVisibility(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapCursorPosition(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapHorizontalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapIsPassword(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapIsReadOnly(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapKeyboard(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapMaxLength(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapPlaceholder(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapPlaceholderColor(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapReturnType(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapSelectionLength(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.MapVerticalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler! handler, Microsoft.Maui.IEntry! entry) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IEntry!, Microsoft.AndroidX.Compose.Maui.Handlers.EntryHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IFlyoutView!, Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapDetail(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapFlyout(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapFlyoutBehavior(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapFlyoutWidth(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapIsGestureEnabled(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapIsPresented(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.MapToolbar(Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IFlyoutView!, Microsoft.AndroidX.Compose.Maui.Handlers.FlyoutViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IImageButton!, Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapAspect(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapCornerRadius(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapSource(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapStrokeColor(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.MapStrokeThickness(Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler! handler, Microsoft.Maui.IImageButton! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IImageButton!, Microsoft.AndroidX.Compose.Maui.Handlers.ImageButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IImage!, Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.MapAspect(Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler! handler, Microsoft.Maui.IImage! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.MapSource(Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler! handler, Microsoft.Maui.IImage! image) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IImage!, Microsoft.AndroidX.Compose.Maui.Handlers.ImageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.Controls.IndicatorView!, Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapCount(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapHideSingle(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapIndicatorColor(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapIndicatorSize(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapIndicatorsShape(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapMaximumVisible(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapPosition(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.MapSelectedIndicatorColor(Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler! handler, Microsoft.Maui.Controls.IndicatorView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.Controls.IndicatorView!, Microsoft.AndroidX.Compose.Maui.Handlers.IndicatorViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ILabel!, Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapHorizontalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapLineHeight(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapTextDecorations(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.MapVerticalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ILabel!, Microsoft.AndroidX.Compose.Maui.Handlers.LabelHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ILayout!, Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.MapChildren(Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler! handler, Microsoft.Maui.ILayout! layout) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.MapClipsToBounds(Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler! handler, Microsoft.Maui.ILayout! layout) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.MapPadding(Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler! handler, Microsoft.Maui.ILayout! layout) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.MapSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler! handler, Microsoft.Maui.ILayout! layout) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ILayout!, Microsoft.AndroidX.Compose.Maui.Handlers.LayoutHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IStackNavigationView!, Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.MapRequestNavigation(Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler! handler, Microsoft.Maui.IStackNavigationView! view, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IStackNavigationView!, Microsoft.AndroidX.Compose.Maui.Handlers.NavigationPageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IContentView!, Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler! handler, Microsoft.Maui.IContentView! page) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.MapTitle(Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler! handler, Microsoft.Maui.IContentView! page) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IContentView!, Microsoft.AndroidX.Compose.Maui.Handlers.PageHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IPicker!, Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapHorizontalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapIsOpen(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapItemsSource(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapSelectedIndex(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapTitle(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapTitleColor(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.MapVerticalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler! handler, Microsoft.Maui.IPicker! picker) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IPicker!, Microsoft.AndroidX.Compose.Maui.Handlers.PickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IProgress!, Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.MapProgress(Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler! handler, Microsoft.Maui.IProgress! progress) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.MapProgressColor(Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler! handler, Microsoft.Maui.IProgress! progress) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IProgress!, Microsoft.AndroidX.Compose.Maui.Handlers.ProgressBarHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IRadioButton!, Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapIsChecked(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapStrokeColor(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler! handler, Microsoft.Maui.IRadioButton! rb) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IRadioButton!, Microsoft.AndroidX.Compose.Maui.Handlers.RadioButtonHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IRefreshView!, Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler! handler, Microsoft.Maui.IRefreshView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.MapIsRefreshEnabled(Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler! handler, Microsoft.Maui.IRefreshView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.MapIsRefreshing(Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler! handler, Microsoft.Maui.IRefreshView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.MapRefreshColor(Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler! handler, Microsoft.Maui.IRefreshView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IRefreshView!, Microsoft.AndroidX.Compose.Maui.Handlers.RefreshViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IScrollView!, Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler! handler, Microsoft.Maui.IScrollView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.MapOrientation(Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler! handler, Microsoft.Maui.IScrollView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IScrollView!, Microsoft.AndroidX.Compose.Maui.Handlers.ScrollViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISearchBar!, Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapAutoCorrect(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapCancelButtonColor(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapCursorPosition(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapHorizontalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapIsReadOnly(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapKeyboard(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapMaxLength(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapPlaceholder(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapPlaceholderColor(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapReturnType(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapSearchIconColor(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapSelectionLength(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.MapVerticalTextAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler! handler, Microsoft.Maui.ISearchBar! searchBar) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISearchBar!, Microsoft.AndroidX.Compose.Maui.Handlers.SearchBarHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISlider!, Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapMaximum(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapMaximumTrackColor(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapMinimum(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapMinimumTrackColor(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapThumbColor(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapThumbImageSource(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.MapValue(Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler! handler, Microsoft.Maui.ISlider! slider) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISlider!, Microsoft.AndroidX.Compose.Maui.Handlers.SliderHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IStepper!, Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.MapInterval(Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler! handler, Microsoft.Maui.IStepper! stepper) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.MapMaximum(Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler! handler, Microsoft.Maui.IStepper! stepper) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.MapMinimum(Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler! handler, Microsoft.Maui.IStepper! stepper) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.MapValue(Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler! handler, Microsoft.Maui.IStepper! stepper) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IStepper!, Microsoft.AndroidX.Compose.Maui.Handlers.StepperHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISwipeItemMenuItem!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapBackground(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapSource(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapText(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! item) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.MapVisibility(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler! handler, Microsoft.Maui.ISwipeItemMenuItem! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISwipeItemMenuItem!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemMenuItemHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISwipeItemView!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.MapBackground(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler! handler, Microsoft.Maui.ISwipeItemView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler! handler, Microsoft.Maui.ISwipeItemView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.MapVisibility(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler! handler, Microsoft.Maui.ISwipeItemView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISwipeItemView!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeItemViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISwipeView!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapBackground(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapBottomItems(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapContent(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapIsEnabled(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapLeftItems(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapRequestClose(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! _, object? args) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapRequestOpen(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! _, object? args) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapRightItems(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapSwipeTransitionMode(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapThreshold(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.MapTopItems(Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler! handler, Microsoft.Maui.ISwipeView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISwipeView!, Microsoft.AndroidX.Compose.Maui.Handlers.SwipeViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ISwitch!, Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.MapIsOn(Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler! handler, Microsoft.Maui.ISwitch! sw) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.MapThumbColor(Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler! handler, Microsoft.Maui.ISwitch! sw) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.MapTrackColor(Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler! handler, Microsoft.Maui.ISwitch! sw) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ISwitch!, Microsoft.AndroidX.Compose.Maui.Handlers.SwitchHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ITabbedView!, Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.MapBarColors(Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler! handler, Microsoft.Maui.ITabbedView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.MapCurrentPage(Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler! handler, Microsoft.Maui.ITabbedView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.MapIsSwipePagingEnabled(Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler! handler, Microsoft.Maui.ITabbedView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.MapItemsSource(Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler! handler, Microsoft.Maui.ITabbedView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.MapOffscreenPageLimit(Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler! handler, Microsoft.Maui.ITabbedView! view) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ITabbedView!, Microsoft.AndroidX.Compose.Maui.Handlers.TabbedViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ITimePicker!, Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapCharacterSpacing(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapFont(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapFormat(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapHorizontalLayoutAlignment(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapIsOpen(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapTextColor(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.MapTime(Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler! handler, Microsoft.Maui.ITimePicker! tp) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.ITimePicker!, Microsoft.AndroidX.Compose.Maui.Handlers.TimePickerHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IWebView!, Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapEval(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapEvaluateJavaScriptAsync(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapGoBack(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapGoForward(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapReload(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapSizeRequest(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! _) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapSource(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapUserAgent(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapWebChromeClient(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapWebViewClient(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.MapWebViewSettings(Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IWebView!, Microsoft.AndroidX.Compose.Maui.Handlers.WebViewHandler!>!
+static Microsoft.AndroidX.Compose.Maui.Hosting.AppHostBuilderExtensions.UseAndroidXCompose(this Microsoft.Maui.Hosting.MauiAppBuilder! builder, System.Action<Microsoft.AndroidX.Compose.Maui.Hosting.ComposeOptions!>? configure = null) -> Microsoft.Maui.Hosting.MauiAppBuilder!
+static Microsoft.AndroidX.Compose.Maui.Platform.ComposeAlertManagerSubscription.Register(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+virtual Microsoft.AndroidX.Compose.Maui.Loaders.ImageSourceLoader.ImageSourcePartProvider.Invoke() -> Microsoft.Maui.IImageSourcePart?

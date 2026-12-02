@@ -46,11 +46,11 @@ for `Image` (`m3:ExpressiveShape.Shape`). Expressive-only controls
 elements with fallbacks on the other platforms. The Material 3 color scheme is
 generated from the app's `Primary` color and also colors `Shell`.
 
-CI packs `Microsoft.AndroidX.Compose.Maui` and
-`Microsoft.AndroidX.Compose.Maui.Expressive` next to `Microsoft.AndroidX.Compose`
+CI packs `Pastajello.AndroidX.Compose.Maui` and
+`Pastajello.AndroidX.Compose.Maui.Expressive` next to `Pastajello.AndroidX.Compose`
 and publishes them to the repository owner's GitHub Packages feed (see
 [Install CI builds](#install-ci-builds)); add
-`<PackageReference Include="Microsoft.AndroidX.Compose.Maui.Expressive" Version="0.1.0-beta.<run-number>" />` or
+`<PackageReference Include="Pastajello.AndroidX.Compose.Maui.Expressive" Version="0.1.0-beta.<run-number>" />` or
 reference [`src/Microsoft.AndroidX.Compose.Maui.Expressive`](src/Microsoft.AndroidX.Compose.Maui.Expressive)
 as a project. The GIFs were recorded on an Android emulator from
 [`samples/Material3ExpressiveMaui`](samples/Material3ExpressiveMaui), an
@@ -109,9 +109,12 @@ JNI or reflection access still requires explicit ProGuard configuration.
 ## Install CI builds
 
 Successful `main` builds publish prerelease packages to
-[GitHub Packages](https://github.com/jonathanpeppers?tab=packages&repo_name=Microsoft.AndroidX.Compose)
-as `0.1.0-beta.<GitHub Actions run number>`. These builds are intended for
-testing before packages are published to NuGet.org.
+[GitHub Packages](https://github.com/Pastajello?tab=packages&repo_name=Microsoft.AndroidX.Compose)
+as `0.1.0-beta.<GitHub Actions run number>`. Packages are published only to
+GitHub Packages, under the `Pastajello.` ID prefix (`Pastajello.AndroidX.Compose`,
+`Pastajello.AndroidX.Compose.Maui`, `Pastajello.AndroidX.Compose.Maui.Expressive`,
+`Pastajello.AndroidX.Compose.Templates`); assemblies and namespaces keep the
+upstream `Microsoft.AndroidX.Compose` names.
 
 GitHub requires authentication to download from its NuGet registry, including
 public packages. Create a
@@ -129,7 +132,7 @@ $env:GITHUB_PACKAGES_TOKEN = "your-classic-personal-access-token"
 <configuration>
   <packageSources>
     <clear />
-    <add key="github" value="https://nuget.pkg.github.com/jonathanpeppers/index.json" />
+    <add key="github" value="https://nuget.pkg.github.com/Pastajello/index.json" />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
   <packageSourceCredentials>
@@ -150,7 +153,7 @@ $version = "0.1.0-beta.<run-number>"
 # Prerequisite
 # dotnet workload install android
 
-dotnet new install "Microsoft.AndroidX.Compose.Templates@$version"
+dotnet new install "Pastajello.AndroidX.Compose.Templates@$version"
 dotnet new android-compose `
   --name MyComposeApp `
   --applicationId com.example.mycomposeapp `
@@ -480,4 +483,7 @@ The facade and sample reference the official `Xamarin.AndroidX.Compose.*` 1.12.1
 - [docs/api-coverage.md](docs/api-coverage.md) — Compose ⇄ `Microsoft.AndroidX.Compose` API coverage report (per-module, per-symbol). Regenerated via `scripts/api-comparison.cs` whenever a `Xamarin.AndroidX.Compose.*` package is bumped or a facade is added.
 - [docs/manual-jni.md](docs/manual-jni.md) — surface area of every C# member still calling `JNIEnv.*` directly (i.e. what's left for the source generators to absorb). Regenerated via `scripts/manual-jni-report.cs`.
 - [docs/constraints-jni-lifetime.md](docs/constraints-jni-lifetime.md) — investigation of a JNI class-reference lifetime abort in `Constraints` ([#357](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/357)).
+- [docs/device-tests.md](docs/device-tests.md) — running the on-device test suites locally and in CI (emulator workflow), test categories, crash diagnostics.
+- [docs/maui-compatibility.md](docs/maui-compatibility.md) — .NET MAUI versions and libraries the MAUI packages were tested with, and known limits (Material3 1.5.0 swap, Material color utilities, MAUI 11).
+- [docs/releasing.md](docs/releasing.md) — versions, release tags and the release checklist for the `Pastajello.*` packages; changes are listed in [CHANGELOG.md](CHANGELOG.md).
 - [docs/NOTES.md](docs/NOTES.md) — historical notes from the original Tier 1 experiment, including the in-repo binding projects that have since been deleted.

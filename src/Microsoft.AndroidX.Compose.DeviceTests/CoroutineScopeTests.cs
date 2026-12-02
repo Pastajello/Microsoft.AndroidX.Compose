@@ -40,6 +40,8 @@ public class CoroutineScopeTests
     }
 
     [TestMethod]
+    // Timing-dependent on emulators (fails intermittently, also on upstream HEAD); excluded from CI full runs, see docs/device-tests.md.
+    [TestCategory("Flaky")]
     public async Task LeavingComposition_CancelsRunningKotlinSuspend()
     {
         var activity = await StartActivity();

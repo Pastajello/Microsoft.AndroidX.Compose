@@ -7,7 +7,7 @@
   -->
   <PropertyGroup>
     <TargetFrameworks>net10.0-android;net10.0</TargetFrameworks>
-    <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">24</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsAotCompatible>true</IsAotCompatible>
@@ -16,6 +16,18 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+  <!-- Public API tracking: the shared surface in PublicAPI.*.txt, Android-only
+       public types (Compose handlers) in PublicAPI.*.android.txt. New or
+       changed API goes to Unshipped; moved to Shipped on release. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="All" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <AdditionalFiles Include="PublicAPI.Shipped.android.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.android.txt" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
     <!-- PrivateAssets="none" keeps Microsoft.AndroidX.Compose's buildTransitive

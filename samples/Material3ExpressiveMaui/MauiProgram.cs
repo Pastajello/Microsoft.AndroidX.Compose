@@ -1,4 +1,7 @@
 using Microsoft.AndroidX.Compose.Maui.Hosting;
+#if COMPAT_LIBRARIES
+using CommunityToolkit.Maui;
+#endif
 
 namespace Material3ExpressiveMaui;
 
@@ -13,6 +16,10 @@ public static class MauiProgram
             .UseMauiApp<App>()
             // Android: Jetpack Compose + Material 3 Expressive. Other platforms: no-op.
             .UseMaterial3Expressive()
+#if COMPAT_LIBRARIES
+            .UseMauiCommunityToolkit()
+            .UseMauiCommunityToolkitMediaElement(false)
+#endif
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
