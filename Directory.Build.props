@@ -21,15 +21,17 @@
     <!-- SourceLink (built into the .NET SDK) so consumers can step into the sources. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <!--
-    GitHub Packages has no symbol server (.snupkg), so the published libraries
-    embed their PDBs instead.
+    Published libraries only: GitHub Packages has no symbol server (.snupkg),
+    so they embed their PDBs; on CI they build with deterministic source paths
+    (ContinuousIntegrationBuild maps the repo root to /_/). Not set globally:
+    tests that locate repo files through [CallerFilePath] need real paths.
   -->
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose' or '$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose.Maui' or '$(MSBuildProjectName)' == 'Microsoft.AndroidX.Compose.Maui.Expressive'">
     <DebugType>embedded</DebugType>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <!-- Per-package README shown on the feed: eng/package-readme/<project name>.md -->
