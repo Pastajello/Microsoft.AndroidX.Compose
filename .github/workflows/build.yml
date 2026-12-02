@@ -57,6 +57,13 @@ jobs:
       - name: Install maui-android workload
         run: dotnet workload install maui-android
 
+      # The solution build compiles several Android apps in parallel; each one
+      # downloads the Material3 1.5.0 artifacts (AndroidMavenLibrary) into the
+      # shared Maven cache, and concurrent downloads of the same file fail
+      # (XA4236 "being used by another process"). Download them once first.
+      - name: Warm Maven cache (Material3 1.5.0)
+        run: dotnet msbuild src/Microsoft.AndroidX.Compose.DeviceTests/Microsoft.AndroidX.Compose.DeviceTests.csproj -restore -t:_MavenRestore
+
       - name: Build
         run: dotnet build Microsoft.AndroidX.Compose.slnx -bl:Microsoft.AndroidX.Compose.binlog
 
