@@ -1,3 +1,7 @@
+#if ANDROID
+using Microsoft.Maui.LifecycleEvents;
+#endif
+
 namespace Microsoft.AndroidX.Compose.Maui.Hosting;
 
 /// <summary>
@@ -45,6 +49,15 @@ public static class Material3ExpressiveExtensions
         });
         InstallButtonSizeHook();
         InstallShapeHook();
+        InstallRenderingHook();
+        // After UseAndroidXCompose's own OnApplicationCreate (which publishes
+        // the M3* color resources): the app's XAML resources exist by now.
+        builder.ConfigureLifecycleEvents(events => events.AddAndroid(android =>
+            android.OnApplicationCreate(_ =>
+            {
+                if (options.UseSchemeColorsInStyles && Application.Current is { } app)
+                    MaterialStyles.Apply(app.Resources);
+            })));
 #endif
 
         return builder;
@@ -69,6 +82,25 @@ public static class Material3ExpressiveExtensions
         Handlers.ButtonHandler.Mapper.AppendToMapping(
             Expressive.ExpressiveButton.SizeProperty.PropertyName,
             static (handler, _) => ((IComposeHandler)handler).BumpViewPropertiesVersion());
+    }
+
+    static bool s_renderingHookInstalled;
+
+    /// <summary>
+    /// Lets the Compose Button / ProgressBar / ActivityIndicator handlers read
+    /// <c>ExpressiveRendering.IsEnabled</c> and re-render when it changes.
+    /// </summary>
+    static void InstallRenderingHook()
+    {
+        ExpressiveComponentHooks.Override = static view =>
+            view is BindableObject bindable ? Expressive.ExpressiveRendering.GetIsEnabled(bindable) : null;
+        if (s_renderingHookInstalled)
+            return;
+        s_renderingHookInstalled = true;
+        var key = Expressive.ExpressiveRendering.IsEnabledProperty.PropertyName;
+        Handlers.ButtonHandler.Mapper.AppendToMapping(key, static (handler, _) => ((IComposeHandler)handler).BumpViewPropertiesVersion());
+        Handlers.ProgressBarHandler.Mapper.AppendToMapping(key, static (handler, _) => ((IComposeHandler)handler).BumpViewPropertiesVersion());
+        Handlers.ActivityIndicatorHandler.Mapper.AppendToMapping(key, static (handler, _) => ((IComposeHandler)handler).BumpViewPropertiesVersion());
     }
 
     static bool s_shapeHookInstalled;
@@ -133,6 +165,7 @@ public static class Material3Expressive
         compose.SeedColor = options.SeedColor;
         compose.UseApplicationPrimaryAsSeed = options.UseAppPrimaryColor;
         compose.ColorStyle = (ComposeColorStyle)(int)options.ColorStyle;
+        compose.PublishColorResources = true;
     }
 #endif
 }

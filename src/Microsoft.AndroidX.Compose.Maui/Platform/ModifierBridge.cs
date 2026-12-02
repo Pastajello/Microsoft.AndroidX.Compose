@@ -66,6 +66,30 @@ namespace Microsoft.AndroidX.Compose.Maui.Platform;
 internal static class ModifierBridge
 {
     /// <summary>
+    /// <c>WidthRequest</c> / <c>HeightRequest</c> as Compose size modifiers.
+    /// Leaves <paramref name="modifier"/> unchanged when neither is set.
+    /// </summary>
+    internal static Modifier ApplySizeRequest(this Modifier modifier, IView view)
+    {
+        if (view is not Microsoft.Maui.Controls.VisualElement element)
+            return modifier;
+        if (element.WidthRequest >= 0d)
+            modifier = modifier.Width(new Dp((float)element.WidthRequest));
+        if (element.HeightRequest >= 0d)
+            modifier = modifier.Height(new Dp((float)element.HeightRequest));
+        return modifier;
+    }
+
+    /// <summary>
+    /// Solid <c>Background</c> / <c>BackgroundColor</c> as
+    /// <c>Modifier.background</c>. Gradients are not mapped yet.
+    /// </summary>
+    internal static Modifier ApplySolidBackground(this Modifier modifier, IView view) =>
+        view.Background is Microsoft.Maui.Graphics.SolidPaint { Color: { } color }
+            ? modifier.Background(ColorMapping.ToCompose(color))
+            : modifier;
+
+    /// <summary>
     /// Chain Compose modifier ops onto <paramref name="modifier"/> for
     /// every <see cref="IView"/> visual / transform property the view
     /// has set to a non-identity value. Returns

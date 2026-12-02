@@ -37,4 +37,29 @@ public class ExpressiveThemeTests
         var second = ComposeThemeFactory.SeededScheme(seed, false, ComposeColorStyle.TonalSpot);
         Assert.AreSame(first, second);
     }
+
+    [TestMethod]
+    public void ColorResources_PublishEveryRole_AndFollowDarkMode()
+    {
+        var options = new ComposeOptions { SeedColor = Color.FromArgb("#512BD4") };
+        var light = new ResourceDictionary();
+        var dark = new ResourceDictionary();
+        MaterialColorResources.Publish(light, options, dark: false);
+        MaterialColorResources.Publish(dark, options, dark: true);
+
+        foreach (var role in MaterialColorResources.RoleNames)
+        {
+            Assert.IsTrue(light.TryGetValue("M3" + role, out var value) && value is Color, $"M3{role} missing (light).");
+            Assert.IsTrue(dark.ContainsKey("M3" + role), $"M3{role} missing (dark).");
+        }
+        Assert.IsTrue(light.Count >= 37, $"Expected at least 37 roles, got {light.Count}.");
+
+        var lightSurface = (Color)light["M3Surface"];
+        var darkSurface = (Color)dark["M3Surface"];
+        Assert.IsTrue(Luminance(lightSurface) > 0.8f, $"Light surface too dark: {lightSurface.ToArgbHex()}.");
+        Assert.IsTrue(Luminance(darkSurface) < 0.2f, $"Dark surface too light: {darkSurface.ToArgbHex()}.");
+        Assert.AreNotEqual((Color)light["M3Primary"], (Color)light["M3OnPrimary"]);
+    }
+
+    static float Luminance(Color c) => 0.2126f * c.Red + 0.7152f * c.Green + 0.0722f * c.Blue;
 }

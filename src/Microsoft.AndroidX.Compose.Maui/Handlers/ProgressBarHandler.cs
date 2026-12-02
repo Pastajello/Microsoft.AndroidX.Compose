@@ -64,11 +64,13 @@ public partial class ProgressBarHandler : ComposeElementHandler<IProgress>
         var virtualView = VirtualView
             ?? throw new InvalidOperationException("VirtualView not set on ProgressBarHandler.");
 
+        SubscribeToViewProperties();
         var packed = _color.Value;
         var color  = packed.HasValue ? ComposeColor.FromPacked(packed.Value) : (ComposeColor?)null;
-        var outer  = Modifier.FillMaxWidth().ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView);
+        var outer  = Modifier.FillMaxWidth().ApplyViewProperties(virtualView)
+            .ApplyGestures(virtualView, MauiContext).ApplySemantics(virtualView);
 
-        if (ComposeOptions.ExpressiveComponentsEnabled(MauiContext))
+        if (ComposeOptions.ExpressiveComponentsEnabled(MauiContext, VirtualView))
         {
             var wavy = new WavyLinearProgressIndicator
             {

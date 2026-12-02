@@ -36,16 +36,45 @@ internal static class ComposeThemeFactory
             MotionScheme    = options.MotionScheme,
         };
         if (!options.DynamicColor && options.ResolveSeedColor() is { } seed)
-            theme.ColorScheme = SeededScheme(seed, dark, options.ColorStyle);
+            theme.ColorScheme = TrySeededScheme(seed, dark, options.ColorStyle);
         return theme;
+    }
+
+    static bool s_seededSchemeFailed;
+
+    /// <summary>
+    /// <see cref="SeededScheme"/>, or <see langword="null"/> (the Material 3
+    /// baseline scheme) if the internal color utilities are unavailable or
+    /// changed shape in the packaged Material Components version.
+    /// </summary>
+    static ColorScheme? TrySeededScheme(MauiColor seed, bool dark, ComposeColorStyle style)
+    {
+        if (s_seededSchemeFailed)
+            return null;
+        try
+        {
+            return SeededScheme(seed, dark, style);
+        }
+        catch (Exception e) when (e is Java.Lang.Throwable or MissingMethodException or TypeLoadException)
+        {
+            s_seededSchemeFailed = true;
+            global::Android.Util.Log.Warn("Compose.Maui",
+                $"Seeded Material 3 color scheme unavailable, using the baseline scheme: {e.Message}");
+            return null;
+        }
     }
 
     /// <summary>Full Material 3 color scheme (48 roles) generated from <paramref name="seed"/>.</summary>
     internal static ColorScheme SeededScheme(MauiColor seed, bool dark, ComposeColorStyle style)
     {
-        seed.ToRgba(out byte r, out byte g, out byte b, out _);
-        int argb = unchecked((int)(0xFF000000u | ((uint)r << 16) | ((uint)g << 8) | b));
+        int argb = ToArgb(seed);
         return s_schemes.GetOrAdd((argb, dark, style), static key => Build(key.Argb, key.Dark, key.Style));
+    }
+
+    internal static int ToArgb(MauiColor color)
+    {
+        color.ToRgba(out byte r, out byte g, out byte b, out _);
+        return unchecked((int)(0xFF000000u | ((uint)r << 16) | ((uint)g << 8) | b));
     }
 
     // The color utilities (com.google.android.material.color.utilities) are
@@ -54,16 +83,21 @@ internal static class ComposeThemeFactory
     // Xamarin.Google.Android.Material versions, which Directory.Build.targets
     // pins. Re-check this file when bumping that package.
 #pragma warning disable XAOBS001
-    static ColorScheme Build(int argb, bool dark, ComposeColorStyle style)
+    internal static DynamicScheme CreateDynamicScheme(int argb, bool dark, ComposeColorStyle style)
     {
         var hct = Hct.FromInt(argb)!;
-        DynamicScheme scheme = style switch
+        return style switch
         {
             ComposeColorStyle.Expressive => new SchemeExpressive(hct, dark, 0.0),
             ComposeColorStyle.Vibrant    => new SchemeVibrant(hct, dark, 0.0),
             ComposeColorStyle.Fidelity   => new SchemeFidelity(hct, dark, 0.0),
             _                            => new SchemeTonalSpot(hct, dark, 0.0),
         };
+    }
+
+    static ColorScheme Build(int argb, bool dark, ComposeColorStyle style)
+    {
+        var scheme = CreateDynamicScheme(argb, dark, style);
         var roles = new MaterialDynamicColors();
         ComposeColor C(DynamicColor? role) => ComposeColor.FromArgb(unchecked((uint)role!.GetArgb(scheme)));
 

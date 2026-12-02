@@ -141,7 +141,7 @@ public partial class ButtonHandler : ComposeElementHandler<IButton>
         // Material 3 Expressive: the shape morphs while pressed. A stroke is
         // drawn as an outer Modifier.Border in the resting shape, which would
         // not follow the morph, so stroked buttons keep the standard button.
-        if (!hasStroke && ComposeOptions.ExpressiveComponentsEnabled(MauiContext))
+        if (!hasStroke && ComposeOptions.ExpressiveComponentsEnabled(MauiContext, VirtualView))
         {
             // Optional Expressive size (ExpressiveButton.Size): spec height,
             // padding and label size, with shapes scaled for that height.

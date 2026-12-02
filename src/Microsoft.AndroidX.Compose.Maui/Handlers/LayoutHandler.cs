@@ -130,18 +130,13 @@ public partial class LayoutHandler : ComposeElementHandler<ILayout>
 
         var arrangement = spacing > 0f ? Arrangement.SpacedBy(new Dp(spacing)) : null;
 
-        // Translate children's per-axis MAUI LayoutAlignment into a
-        // Row.verticalAlignment / Column.horizontalAlignment. We pick a
-        // single Row/Column-wide alignment by surveying the children:
-        // any child requesting Center wins (CenterVertically /
-        // CenterHorizontally), else End wins (Bottom / End-aligned),
-        // else default (Top / Start). True per-child alignment needs
-        // the RowScope.align / ColumnScope.align Modifier (a follow-up).
-        var crossAlign = SurveyCrossAxisAlignment(layout, vertical);
-
+        // Cross-axis alignment is per child (MAUI HorizontalOptions in a
+        // vertical stack, VerticalOptions in a horizontal one): the
+        // container keeps the default Start/Top and each Center/End child
+        // gets ColumnScope.align / RowScope.align (see AlignInStack).
         ComposableContainer container = vertical
-            ? new Column(verticalArrangement: arrangement, horizontalAlignment: crossAlign.Horizontal)
-            : new Row(horizontalArrangement: arrangement, verticalAlignment: crossAlign.Vertical);
+            ? new Column(verticalArrangement: arrangement)
+            : new Row(horizontalArrangement: arrangement);
 
         // Build the prepended modifier in one chain:
         // 1. ApplyViewProperties wraps the OUTER box (Opacity / Scale /
@@ -153,9 +148,15 @@ public partial class LayoutHandler : ComposeElementHandler<ILayout>
         // 3. Padding goes innermost so the inner content gets the
         //    inset, while alpha / clip / shadow trace the outer box.
         // PrependModifier replaces, so emit a single chained call.
-        var outer = Modifier.Companion.ApplyViewProperties(layout).ApplyGestures(layout, context).ApplySemantics(layout);
+        var outer = Modifier.Companion.ApplyViewProperties(layout).ApplyGestures(layout, context).ApplySemantics(layout)
+            .ApplySizeRequest(layout);
+        // MAUI's default HorizontalOptions=Fill stretches a stack across its
+        // slot (so a background spans the row); Compose's Column/Row wrap.
+        if (FillsWidth(layout))
+            outer = outer.FillMaxWidth();
         if (_clipsToBounds.Value)
             outer = outer.Clip(Shape.Rectangle);
+        outer = outer.ApplySolidBackground(layout);
         if (padding != Thickness.Zero)
         {
             outer = outer.Padding(
@@ -171,7 +172,7 @@ public partial class LayoutHandler : ComposeElementHandler<ILayout>
             var child = children[i];
             container.AddMovable(
                 GetChildIdentity(child),
-                new Composed(c => ComposeWalker.Render(child, c, context)));
+                new Composed(c => AlignInStack(ComposeWalker.Render(child, c, context), child, vertical)));
         }
 
         return container;
@@ -256,41 +257,56 @@ public partial class LayoutHandler : ComposeElementHandler<ILayout>
         handler._paddingVersion.Value++;
     }
 
-    // Translate per-axis MAUI LayoutAlignment on direct children into a
-    // single Row.verticalAlignment / Column.horizontalAlignment. Picks
-    // Center if any child requests it, else End/Bottom if any child
-    // requests End, else null (Compose default = Top / Start). True
-    // per-child alignment requires emitting RowScope.align /
-    // ColumnScope.align modifiers — a follow-up.
-    static (Alignment.Vertical? Vertical, Alignment.Horizontal? Horizontal)
-        SurveyCrossAxisAlignment(ILayout layout, bool vertical)
+    /// <summary>
+    /// Cross-axis alignment of one stack child: <c>HorizontalOptions</c>
+    /// in a vertical stack, <c>VerticalOptions</c> in a horizontal one.
+    /// <see langword="null"/> means the container default (Start / Top),
+    /// which is also how <c>Fill</c> renders for children that don't
+    /// fill the cross axis themselves.
+    /// </summary>
+    internal static object? CrossAxisAlignment(IView child, bool vertical)
     {
-        bool anyCenter = false;
-        bool anyEnd = false;
-        for (int i = 0; i < layout.Count; i++)
+        var align = vertical ? child.HorizontalLayoutAlignment : child.VerticalLayoutAlignment;
+        return (align, vertical) switch
         {
-            var child = layout[i];
-            var align = vertical
-                ? child.HorizontalLayoutAlignment
-                : child.VerticalLayoutAlignment;
-            switch (align)
-            {
-                case Microsoft.Maui.Primitives.LayoutAlignment.Center: anyCenter = true; break;
-                case Microsoft.Maui.Primitives.LayoutAlignment.End:    anyEnd = true; break;
-            }
-        }
+            (Microsoft.Maui.Primitives.LayoutAlignment.Center, true)  => Alignment.Horizontal.CenterHorizontally,
+            (Microsoft.Maui.Primitives.LayoutAlignment.End,    true)  => Alignment.Horizontal.End,
+            (Microsoft.Maui.Primitives.LayoutAlignment.Center, false) => Alignment.Vertical.CenterVertically,
+            (Microsoft.Maui.Primitives.LayoutAlignment.End,    false) => Alignment.Vertical.Bottom,
+            _ => null,
+        };
+    }
 
-        if (vertical)
+    // Wrap instead of mutating the child's node: handlers may hand back a
+    // node they keep. The wrapper Box sizes to the child, so the align
+    // modifier (evaluated in the Column/Row scope) positions it.
+    static ComposableNode AlignInStack(ComposableNode node, IView child, bool vertical)
+    {
+        var modifier = CrossAxisAlignment(child, vertical) switch
         {
-            if (anyCenter) return (null, Alignment.Horizontal.CenterHorizontally);
-            if (anyEnd)    return (null, Alignment.Horizontal.End);
-            return (null, null);
-        }
-        else
-        {
-            if (anyCenter) return (Alignment.Vertical.CenterVertically, null);
-            if (anyEnd)    return (Alignment.Vertical.Bottom, null);
-            return (null, null);
-        }
+            Alignment.Horizontal h => Modifier.Companion.Align(h),
+            Alignment.Vertical v   => Modifier.Companion.Align(v),
+            _ => null,
+        };
+        if (modifier is null)
+            return node;
+        var box = new Box { Modifier = modifier };
+        box.Add(node);
+        return box;
+    }
+
+    static bool FillsWidth(ILayout layout) =>
+        layout.HorizontalLayoutAlignment == Microsoft.Maui.Primitives.LayoutAlignment.Fill
+        && layout is not Microsoft.Maui.Controls.VisualElement { WidthRequest: >= 0d }
+        && layout is not Microsoft.Maui.Controls.Element { Parent: Microsoft.Maui.Controls.HorizontalStackLayout };
+
+    /// <summary>
+    /// A child's <c>HorizontalOptions</c> / <c>VerticalOptions</c> changed:
+    /// recompose the parent stack so its align modifier follows.
+    /// </summary>
+    internal static void InvalidateChildAlignment(IView child)
+    {
+        if (child is Microsoft.Maui.Controls.Element { Parent: Microsoft.Maui.Controls.VisualElement { Handler: LayoutHandler parent } })
+            parent._childrenVersion.Value++;
     }
 }

@@ -238,17 +238,16 @@ public partial class LabelHandler : ComposeElementHandler<ILabel>
 
     /// <summary>
     /// Map <see cref="IView.HorizontalLayoutAlignment"/> to
-    /// <c>Modifier.fillMaxWidth()</c> when the label asks to fill or
-    /// center within its slot. Compose's <c>Text</c> only honours
-    /// <c>textAlign</c> when its measured width spans the available
-    /// space, so this is needed for the <c>Headline</c>/<c>SubHeadline</c>
-    /// styles (which set <c>HorizontalOptions="Center"</c>) to render
-    /// centered like stock MAUI.
+    /// <c>Modifier.fillMaxWidth()</c> when the label fills its slot, so
+    /// <c>HorizontalTextAlignment</c> has room to apply. <c>Center</c> /
+    /// <c>End</c> keep the natural width and are positioned by the parent
+    /// stack (<see cref="LayoutHandler"/> applies ColumnScope.align).
     /// </summary>
     public static void MapHorizontalLayoutAlignment(LabelHandler handler, ILabel label) =>
-        handler._fillWidth.Value = label.HorizontalLayoutAlignment
-            is Microsoft.Maui.Primitives.LayoutAlignment.Fill
-            or Microsoft.Maui.Primitives.LayoutAlignment.Center;
+        handler._fillWidth.Value = label.HorizontalLayoutAlignment == Microsoft.Maui.Primitives.LayoutAlignment.Fill
+            // A horizontal stack measures children at their natural width;
+            // filling there would push the following siblings out.
+            && label is not Microsoft.Maui.Controls.Element { Parent: Microsoft.Maui.Controls.HorizontalStackLayout };
 
     /// <summary>
     /// Map <see cref="ITextStyle.CharacterSpacing"/> to Compose

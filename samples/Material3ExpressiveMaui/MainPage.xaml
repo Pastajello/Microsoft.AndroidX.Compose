@@ -37,6 +37,9 @@
 
             <Label Text="Wavy progress" FontAttributes="Bold" FontSize="18" />
             <ProgressBar x:Name="Progress" Progress="0.6" />
+            <!-- Opt one control out: standard Material 3 bar for comparison. -->
+            <ProgressBar Progress="{Binding Progress, Source={x:Reference Progress}}"
+                         m3:ExpressiveRendering.IsEnabled="False" />
             <Slider x:Name="ValueSlider"
                     Minimum="0"
                     Maximum="100"

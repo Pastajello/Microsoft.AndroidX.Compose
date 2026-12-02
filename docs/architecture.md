@@ -2025,6 +2025,46 @@ class.
   current runtime bindings directly; only the binder-omitted
   `CacheDrawScope` instance methods use a small raw-JNI helper.
 
+## MAUI backend: layout, chrome and Material 3 resources
+
+- **Stack alignment.** `LayoutHandler` keeps `Column`/`Row` at Start/Top and
+  wraps each Center/End child in a `Box` carrying `ColumnScope.align` /
+  `RowScope.align`, so every child follows its own `HorizontalOptions`
+  (vertical stack) or `VerticalOptions` (horizontal stack). Option changes
+  recompose the parent through `ViewMapper` hooks. A `Fill` stack fills the
+  width of its slot (except inside a `HorizontalStackLayout`), and stacks
+  honor `WidthRequest` / `HeightRequest` and a solid `Background`. A `Label`
+  only fills the width for `Fill`; `Center` / `End` keep their natural width
+  and are positioned by the parent.
+- **NavigationPage.** The Compose `NavigationPageHandler` draws its own M3
+  `TopAppBar`, so the window toolbar MAUI publishes for a NavigationPage
+  (internal `NavigationPageToolbar`) is hidden; otherwise a second,
+  inset-less title showed above the Compose bar. The status-bar icons follow
+  the theme (dark icons in light mode, light icons in dark mode).
+- **Shell.** Shell stays on the stock handlers. Its toolbar sits in an
+  `AppBarLayout` that also covers the status-bar inset; the backend paints
+  that `AppBarLayout` with the toolbar's `BarBackground` (the theme's
+  `colorPrimary` showed otherwise) and picks status-bar icon contrast from it.
+- **Material 3 color resources.** With `ComposeOptions.PublishColorResources`
+  (on under `UseMaterial3Expressive()`), the 37 color roles of the scheme the
+  Compose theme uses are written to `Application.Resources` as `M3Primary`,
+  `M3OnSurface`, `M3SurfaceContainer`, ... and republished on theme or option
+  changes, for XAML the Compose renderer doesn't draw (`{DynamicResource
+  M3Surface}`). `UseMaterial3Expressive()` uses them to color Shell and strips
+  the MAUI template's explicit control/page colors
+  (`Material3ExpressiveOptions.UseSchemeColorsInStyles`). With dynamic color
+  the resources are seeded from `system_accent1_500`, close to but not
+  necessarily identical with the system scheme. If the (internal) Material
+  color utilities fail, the theme falls back to the baseline scheme.
+- **Per-control Expressive rendering.** `ExpressiveRendering.IsEnabled`
+  (attached, `bool?`) overrides `ExpressiveComponents` for one `Button`,
+  `ProgressBar` or `ActivityIndicator`.
+- **Bridge drift.** `ComposeBridgeResolutionTests` resolves every
+  `[ComposeBridge]` class, method, signature and `INSTANCE` field against the
+  packaged Compose/Material3 code. Its first run found
+  `Modifier.Border(width, Brush, shape)` bound to a `$default` helper Kotlin
+  never generated (the Brush overload has no default shape).
+
 ## Still missing (tracked)
 
 - Public Compose facades for the M3 Expressive newcomers (SplitButton,

@@ -155,4 +155,17 @@ public class ExpressiveControlsTests
         Assert.Equal(24, button.FontSize);
         Assert.Equal(new Thickness(48, 0), button.Padding);
     }
+
+    [Fact]
+    public void ExpressiveRendering_DefaultsToUnset_AndRoundTrips()
+    {
+        var progress = new ProgressBar();
+        Assert.Null(ExpressiveRendering.GetIsEnabled(progress));
+
+        ExpressiveRendering.SetIsEnabled(progress, false);
+        Assert.False(ExpressiveRendering.GetIsEnabled(progress));
+
+        ExpressiveRendering.SetIsEnabled(progress, null);
+        Assert.Null(ExpressiveRendering.GetIsEnabled(progress));
+    }
 }

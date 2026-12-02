@@ -42,6 +42,17 @@ public sealed class Material3ExpressiveOptions
     /// </summary>
     public bool UseAppPrimaryColor { get; set; } = true;
 
+    /// <summary>
+    /// Make the app's implicit styles follow the Material 3 color scheme:
+    /// drop the explicit colors the MAUI template sets on <c>Button</c>,
+    /// <c>Slider</c>, <c>Switch</c>, <c>CheckBox</c>, <c>ProgressBar</c>,
+    /// <c>ActivityIndicator</c>, <c>Page</c>, <c>NavigationPage</c> and
+    /// <c>TabbedPage</c>, and color <c>Shell</c> (bars, tabs, flyout) with the
+    /// <c>M3*</c> color resources. Colors set on individual elements still win.
+    /// Defaults to <see langword="true"/>.
+    /// </summary>
+    public bool UseSchemeColorsInStyles { get; set; } = true;
+
     /// <summary>How the scheme derives its palettes from the seed. Defaults to <see cref="Material3ColorStyle.TonalSpot"/>.</summary>
     public Material3ColorStyle ColorStyle { get; set; } = Material3ColorStyle.TonalSpot;
 }

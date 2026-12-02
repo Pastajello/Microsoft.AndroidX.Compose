@@ -1,3 +1,4 @@
+using Microsoft.Maui.LifecycleEvents;
 using System.Runtime.CompilerServices;
 using Microsoft.AndroidX.Compose.Maui.Handlers;
 using Microsoft.AndroidX.Compose.Maui.Platform;
@@ -157,6 +158,15 @@ public static class AppHostBuilderExtensions
         var options = new ComposeOptions();
         configure?.Invoke(options);
         builder.Services.AddSingleton(options);
+
+        // The MAUI Application (and its XAML resources) exists once
+        // MauiApplication.OnCreate resolves it, before any window/page.
+        builder.ConfigureLifecycleEvents(events => events.AddAndroid(android =>
+            android.OnApplicationCreate(_ =>
+            {
+                if (options.PublishColorResources)
+                    MaterialColorResources.Attach(options);
+            })));
 
         // Native AOT cannot generate DispatchProxy implementations.
         // Leave MAUI's stock alert subscription in place when dynamic
@@ -329,7 +339,75 @@ public static class AppHostBuilderExtensions
         // recomposes the leaf and rebuilds the merged-semantics block.
         mapper.AppendToMapping(nameof(IView.Semantics),     BumpViewProperties);
         mapper.AppendToMapping(nameof(IView.AutomationId),  BumpViewProperties);
+
+        // Size requests and solid backgrounds are read in BuildNode by
+        // Compose-aware handlers (stacks, Image).
+        mapper.AppendToMapping(nameof(IView.Background),    BumpViewProperties);
+        mapper.AppendToMapping(nameof(IView.Width),         BumpViewProperties);
+        mapper.AppendToMapping(nameof(IView.Height),        BumpViewProperties);
+
+        // Stack children align themselves through their parent's
+        // ColumnScope/RowScope, so option changes recompose the parent.
+        mapper.AppendToMapping(nameof(IView.HorizontalLayoutAlignment), (_, view) => LayoutHandler.InvalidateChildAlignment(view));
+        mapper.AppendToMapping(nameof(IView.VerticalLayoutAlignment),   (_, view) => LayoutHandler.InvalidateChildAlignment(view));
+
+        // A root NavigationPage (or one inside a TabbedPage / FlyoutPage)
+        // publishes a window toolbar that the stock ToolbarHandler puts in
+        // the activity's app bar. NavigationPageHandler draws its own
+        // Material 3 TopAppBar (with status-bar insets), so the stock bar
+        // would show a second, inset-less title above it.
+        Microsoft.Maui.Handlers.ToolbarHandler.Mapper.AppendToMapping(
+            nameof(IToolbar.IsVisible), HideStockNavigationToolbar);
+
+        // Shell draws its toolbar inside an AppBarLayout that also covers
+        // the status-bar inset (edge-to-edge). The toolbar gets
+        // Shell.BackgroundColor, the AppBarLayout keeps the theme's
+        // colorPrimary, so the status-bar strip wouldn't match the bar.
+        Microsoft.Maui.Handlers.ToolbarHandler.Mapper.AppendToMapping(
+            nameof(Microsoft.Maui.Controls.Toolbar.BarBackground), MatchAppBarBackground);
     }
+
+    static readonly ConditionalWeakTable<global::Android.Views.View, Microsoft.Maui.Handlers.IToolbarHandler> s_appBarWatch = new();
+
+    static void MatchAppBarBackground(Microsoft.Maui.Handlers.IToolbarHandler handler, IToolbar toolbar)
+    {
+        if (handler.PlatformView is not global::Android.Views.View view)
+            return;
+        if (!s_appBarWatch.TryGetValue(view, out _))
+        {
+            s_appBarWatch.Add(view, handler);
+            // The toolbar is mapped before Shell adds it to the AppBarLayout.
+            view.ViewAttachedToWindow += static (sender, _) =>
+            {
+                if (sender is global::Android.Views.View attached && s_appBarWatch.TryGetValue(attached, out var owner))
+                    ApplyAppBarBackground(attached, owner.VirtualView);
+            };
+        }
+        ApplyAppBarBackground(view, toolbar);
+    }
+
+    static void ApplyAppBarBackground(global::Android.Views.View view, IToolbar? toolbar)
+    {
+        if (view.Parent is Google.Android.Material.AppBar.AppBarLayout appBar
+            && toolbar is Microsoft.Maui.Controls.Toolbar { BarBackground: Microsoft.Maui.Controls.SolidColorBrush { Color: { } color } })
+        {
+            appBar.SetBackgroundColor(Microsoft.Maui.Platform.ColorExtensions.ToPlatform(color));
+            SystemBars.MatchStatusBarIcons(appBar.Context, color);
+        }
+    }
+
+    static void HideStockNavigationToolbar(Microsoft.Maui.Handlers.IToolbarHandler handler, IToolbar toolbar)
+    {
+        if (ComposeOwnsToolbar(handler, toolbar) && handler.PlatformView is global::Android.Views.View view)
+            view.Visibility = global::Android.Views.ViewStates.Gone;
+    }
+
+    // Only the toolbar MAUI creates for NavigationPage (internal type
+    // NavigationPageToolbar), and only while the NavigationPage itself
+    // resolves to the Compose handler. Shell's toolbar is left alone.
+    internal static bool ComposeOwnsToolbar(IElementHandler handler, IToolbar toolbar) =>
+        toolbar.GetType().Name == "NavigationPageToolbar" &&
+        handler.MauiContext?.Handlers.GetHandlerType(typeof(MauiNavigationPage)) == typeof(NavigationPageHandler);
 
     static void BumpViewProperties(IViewHandler handler, IView view)
     {

@@ -39,12 +39,24 @@ Change them while the app runs (pages recompose immediately):
 Material3Expressive.Configure(o => o.ColorStyle = Material3ColorStyle.Vibrant);
 ```
 
+The scheme is also published as application resources — `M3Primary`,
+`M3OnPrimary`, `M3Surface`, `M3OnSurface`, `M3SurfaceContainer`, ... (37
+roles) — that follow light/dark and `Configure()`:
+
+```xml
+<Border Stroke="{DynamicResource M3OutlineVariant}"
+        BackgroundColor="{DynamicResource M3SurfaceContainerLow}" />
+```
+
 Explicit colors win over the scheme. The MAUI template styles pin `Button`,
-`Slider`, `Switch`, `CheckBox`, `ProgressBar` and `ActivityIndicator` to
-`Primary`, so [`App.xaml.cs`](App.xaml.cs) drops those color setters on
-Android. The palette uses Material Components' color utilities, which Google
-marks as internal API (they can change when `Xamarin.Google.Android.Material`
-is bumped).
+`Slider`, `Switch`, `CheckBox`, `ProgressBar`, `ActivityIndicator`, `Page`,
+`NavigationPage` and `TabbedPage` to fixed colors, so on Android
+`UseMaterial3Expressive()` drops those color setters and colors `Shell`
+(title bar, status bar strip, tabs, flyout) from the `M3*` resources. Turn
+that off with `o.UseSchemeColorsInStyles = false`. The palette uses Material
+Components' color utilities, which Google marks as internal API (they can
+change when `Xamarin.Google.Android.Material` is bumped); if they fail, the
+baseline Material 3 scheme is used.
 
 ## What the showcase page shows
 
@@ -76,13 +88,15 @@ Item names in the toolbar and FAB menu double as Material icon names on Android.
 `HorizontalOptions` unset. A negative `Progress` (the default) means indeterminate.
 
 Turn the standard-control rendering off with
-`o.ExpressiveComponents = false`, and the Expressive spring motion with
+`o.ExpressiveComponents = false`, or for one control with
+`m3:ExpressiveRendering.IsEnabled="False"` (`True` opts a control in when the
+option is off). Turn the Expressive spring motion off with
 `o.ExpressiveMotion = false`.
 
-The page chrome uses `Shell`, which the Compose backend leaves on the stock
-handlers, so the title bar and system-bar insets match the MAUI template on
-both platforms. The button style keeps `CornerRadius="-1"` on Android so the
-Expressive pill shape and press morph apply.
+The page chrome uses `Shell` (stock handlers, colored from the scheme on
+Android). `NavigationPage` works too: on Android it renders as a Compose
+Material 3 `TopAppBar`. The button style keeps `CornerRadius="-1"` on Android
+so the Expressive pill shape and press morph apply.
 
 ## Run
 
@@ -109,4 +123,6 @@ Apps built with the iOS 27 SDK must use the UIKit scene lifecycle, so
   every Expressive Compose node composes and recomposes (catches JNI signature
   errors).
 - `ExpressiveThemeTests` in `src/Microsoft.AndroidX.Compose.Maui.DeviceTests`:
-  seeded color schemes for every style, light and dark.
+  seeded color schemes and `M3*` color resources for every style, light and dark.
+- `ComposeBridgeResolutionTests` in `src/Microsoft.AndroidX.Compose.DeviceTests`:
+  every `[ComposeBridge]` JNI target resolves against the packaged libraries.

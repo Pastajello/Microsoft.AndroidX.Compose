@@ -16,6 +16,7 @@ public class Material3ExpressiveOptionsTests
         Assert.Null(options.SeedColor);
         Assert.True(options.UseAppPrimaryColor);
         Assert.Equal(Material3ColorStyle.TonalSpot, options.ColorStyle);
+        Assert.True(options.UseSchemeColorsInStyles);
     }
 
     [Fact]

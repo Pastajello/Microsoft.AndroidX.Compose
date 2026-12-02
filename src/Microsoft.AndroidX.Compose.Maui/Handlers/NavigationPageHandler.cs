@@ -207,8 +207,12 @@ public partial class NavigationPageHandler : ViewHandler<IStackNavigationView, C
 
         // C# disallows mixing property assignments with collection-init
         // items in one initializer block (CS0747), so build then Add.
-        var themed = ComposeThemeFactory.Create(MauiContext, _theme.IsDark.Value);
+        var dark = _theme.IsDark.Value;
+        var themed = ComposeThemeFactory.Create(MauiContext, dark);
         themed.Add(scaffold);
+        // The TopAppBar (surface) sits behind the status bar.
+        var androidContext = Context;
+        composer.SideEffect(() => SystemBars.SetLightStatusBar(androidContext, lightBar: !dark));
         return themed;
     }
 

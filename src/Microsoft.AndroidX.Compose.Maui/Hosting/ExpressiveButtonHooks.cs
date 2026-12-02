@@ -32,3 +32,17 @@ internal static class ExpressiveButtonHooks
         _       => 32,
     };
 }
+
+/// <summary>
+/// Extension point for the per-control <c>ExpressiveRendering.IsEnabled</c>
+/// attached property defined in Microsoft.AndroidX.Compose.Maui.Expressive.
+/// </summary>
+internal static class ExpressiveComponentHooks
+{
+    /// <summary>
+    /// Per-control override of <see cref="ComposeOptions.UseExpressiveComponents"/>
+    /// for Button, ProgressBar and ActivityIndicator; <see langword="null"/>
+    /// result = follow the option.
+    /// </summary>
+    internal static Func<IView, bool?>? Override { get; set; }
+}

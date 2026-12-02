@@ -59,6 +59,15 @@ public sealed class ComposeOptions
     /// <summary>How a seeded scheme derives its palettes. Defaults to <see cref="ComposeColorStyle.TonalSpot"/>.</summary>
     public ComposeColorStyle ColorStyle { get; set; } = ComposeColorStyle.TonalSpot;
 
+    /// <summary>
+    /// Publish the Material 3 color roles as application resources
+    /// (<c>M3Primary</c>, <c>M3OnSurface</c>, <c>M3SurfaceContainer</c>, ...)
+    /// for XAML the Compose renderer doesn't draw, such as Shell chrome:
+    /// <c>{DynamicResource M3Surface}</c>. They follow the app theme and
+    /// <see cref="Update"/>. Defaults to <see langword="false"/>.
+    /// </summary>
+    public bool PublishColorResources { get; set; }
+
     /// <summary>Bumped by <see cref="Update"/>; read by the theme factory so pages recompose.</summary>
     internal MutableState<int> Version { get; } = new(0);
 
@@ -74,6 +83,8 @@ public sealed class ComposeOptions
         ArgumentNullException.ThrowIfNull(change);
         change(this);
         Version.Value++;
+        if (PublishColorResources)
+            Platform.MaterialColorResources.Attach(this);
     }
 
     /// <summary>The seed in effect, or <see langword="null"/> for the baseline scheme.</summary>
@@ -90,11 +101,13 @@ public sealed class ComposeOptions
     }
 
     /// <summary>
-    /// Whether the app registered <see cref="ComposeOptions"/> with
-    /// <see cref="UseExpressiveComponents"/> on.
+    /// Whether <paramref name="view"/> renders as its Material 3 Expressive
+    /// component: the per-control override (<see cref="ExpressiveComponentHooks.Override"/>)
+    /// if set, else <see cref="UseExpressiveComponents"/>.
     /// </summary>
-    internal static bool ExpressiveComponentsEnabled(IMauiContext? context) =>
-        context?.Services.GetService<ComposeOptions>()?.UseExpressiveComponents == true;
+    internal static bool ExpressiveComponentsEnabled(IMauiContext? context, IView? view) =>
+        (view is null ? null : ExpressiveComponentHooks.Override?.Invoke(view))
+        ?? context?.Services.GetService<ComposeOptions>()?.UseExpressiveComponents == true;
 }
 
 /// <summary>How a seeded Material 3 color scheme derives its palettes from the seed color.</summary>
