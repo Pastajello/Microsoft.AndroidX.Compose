@@ -8,6 +8,56 @@ Build Android UI with **Jetpack Compose** from a .NET for Android app — pure C
 
 *Material 3 sample inside the gallery's "Hello from .NET" demo: `Text`, a `Button`, and a counter driven by `mutableStateOf` — all authored from C#.*
 
+## Material 3 Expressive in .NET MAUI
+
+The same Compose stack also works in **.NET MAUI**. One line in `MauiProgram.cs`
+renders your existing XAML pages on Android through Jetpack Compose with the
+**Material 3 Expressive** theme and components (Material3 1.5.0). On iOS, Mac
+Catalyst and Windows the call does nothing, and the same pages keep the stock
+MAUI handlers:
+
+```csharp
+builder
+    .UseMauiApp<App>()
+    .UseMaterial3Expressive();
+```
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/media/m3-expressive-colors.gif" alt="Switching between brand, Expressive, Vibrant and dynamic color schemes, then dark mode" width="200" /></td>
+    <td align="center"><img src="docs/media/m3-expressive-indicators.gif" alt="Morphing loading indicators and wavy progress indicators driven by a slider" width="200" /></td>
+    <td align="center"><img src="docs/media/m3-expressive-buttons.gif" alt="Expressive button sizes, shape morph on press, connected button group and split button menu" width="200" /></td>
+    <td align="center"><img src="docs/media/m3-expressive-toolbar.gif" alt="Floating toolbar, FAB menu and MaterialShapes clipping an image" width="200" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Color schemes from one seed, live, light/dark</sub></td>
+    <td align="center"><sub>LoadingIndicator, wavy progress</sub></td>
+    <td align="center"><sub>Sizes XS–XL, shape morph, button group, split button</sub></td>
+    <td align="center"><sub>Floating toolbar, FAB menu, MaterialShapes</sub></td>
+  </tr>
+</table>
+
+Standard controls pick up the Expressive look automatically: `Button` morphs
+its shape while pressed, `ProgressBar` becomes the wavy indicator and
+`ActivityIndicator` the morphing `LoadingIndicator`. Attached properties add
+Expressive button sizes (`m3:ExpressiveButton.Size`) and MaterialShapes clips
+for `Image` (`m3:ExpressiveShape.Shape`). Expressive-only controls
+(`ButtonGroup`, `SplitButton`, `FloatingToolbar`, `FabMenu`, ...) are plain XAML
+elements with fallbacks on the other platforms. The Material 3 color scheme is
+generated from the app's `Primary` color and also colors `Shell`.
+
+CI packs `Microsoft.AndroidX.Compose.Maui` and
+`Microsoft.AndroidX.Compose.Maui.Expressive` next to `Microsoft.AndroidX.Compose`
+and publishes them to the repository owner's GitHub Packages feed (see
+[Install CI builds](#install-ci-builds)); add
+`<PackageReference Include="Microsoft.AndroidX.Compose.Maui.Expressive" Version="0.1.0-beta.<run-number>" />` or
+reference [`src/Microsoft.AndroidX.Compose.Maui.Expressive`](src/Microsoft.AndroidX.Compose.Maui.Expressive)
+as a project. The GIFs were recorded on an Android emulator from
+[`samples/Material3ExpressiveMaui`](samples/Material3ExpressiveMaui), an
+Android + iOS app with shared XAML. Its
+[README](samples/Material3ExpressiveMaui/README.md) covers options, colors and
+the control list.
+
 ## Why
 
 [*Android UI Development is Compose First*](https://android-developers.googleblog.com/2026/05/android-ui-development-is-compose-first.html) (Nick Butcher, May 2026) puts Views, Fragments, RecyclerView, and the View-based tooling into **maintenance mode**. All new Android UI APIs target Compose. .NET for Android needs a story — analogous to UIKit→SwiftUI in 2019.
@@ -19,7 +69,7 @@ Both are pure C# with no Kotlin source or custom runtime.
 
 ## Build & run
 
-Requires the .NET 10 SDK with the `android` workload and an Android API 34+ emulator or device.
+Requires the .NET 11 SDK with the `android` workload (the libraries target `net10.0-android`; the Gallery, samples and device tests target `net11.0-android`) and an Android API 34+ emulator or device. The MAUI projects also need the `maui-android` workload (`maui-ios` for the iOS side of `samples/Material3ExpressiveMaui`).
 
 ```pwsh
 dotnet workload restore
@@ -354,7 +404,7 @@ The facade [`Microsoft.AndroidX.Compose`](src/Microsoft.AndroidX.Compose) covers
 
 | Category                | Composables |
 | ----------------------- | ----------- |
-| Theme & layout          | `MaterialTheme` (parameterizable `ColorScheme`/`Typography`/`Shapes`/`Dark`/`UseDynamicColor`, plus `composer.ColorScheme()`/`composer.Typography()`/`composer.Shapes()` reads), `Column`, `Row` (`Arrangement`), `Box`, `Spacer`, `Scaffold`, `HorizontalDivider`, `VerticalDivider`, `BoxWithConstraints` |
+| Theme & layout          | `MaterialTheme` (parameterizable `ColorScheme`/`Typography`/`Shapes`/`Dark`/`UseDynamicColor`/`MotionScheme` — `MaterialMotionScheme.Expressive` switches to `MaterialExpressiveTheme`, plus `composer.ColorScheme()`/`composer.Typography()`/`composer.Shapes()` reads), `Column`, `Row` (`Arrangement`), `Box`, `Spacer`, `Scaffold`, `HorizontalDivider`, `VerticalDivider`, `BoxWithConstraints` |
 | Lazy lists & paging     | `LazyColumn<T>`, `LazyRow<T>`, `LazyVerticalGrid<T>`, `LazyHorizontalGrid<T>`, `LazyVerticalStaggeredGrid<T>`, `LazyHorizontalStaggeredGrid<T>` (+ `GridCells`/`StaggeredGridCells`), `HorizontalPager`, `VerticalPager` (+ `PagerState`), `FlowRow`, `FlowColumn` |
 | Carousels & pull        | `HorizontalMultiBrowseCarousel`, `HorizontalCenteredHeroCarousel`, `HorizontalUncontainedCarousel`, `PullToRefreshBox` (+ `PullToRefreshState`) |
 | Surfaces                | `Surface`, `Card`, `ElevatedCard`, `OutlinedCard` |
@@ -365,7 +415,7 @@ The facade [`Microsoft.AndroidX.Compose`](src/Microsoft.AndroidX.Compose) covers
 | Media                   | `Image`, `Icon` (drawable-resource and `ImageVector` overloads), `Icons` (Filled/Outlined/Rounded/Sharp/TwoTone + AutoMirrored) |
 | Chips                   | `AssistChip`, `FilterChip`, `InputChip`, `SuggestionChip` (+ `Elevated*` variants) |
 | Selection               | `Checkbox`, `TriStateCheckbox`, `RadioButton`, `Switch`, `Slider`, `RangeSlider`, `SegmentedButton`, `SingleChoiceSegmentedButtonRow`, `MultiChoiceSegmentedButtonRow` |
-| Progress & feedback     | `CircularProgressIndicator`, `LinearProgressIndicator`, `ListItem`, `Badge`, `BadgedBox` |
+| Progress & feedback     | `CircularProgressIndicator`, `LinearProgressIndicator`, `LoadingIndicator` (M3 Expressive), `ListItem`, `Badge`, `BadgedBox` |
 | Menus & search          | `DropdownMenu` + `DropdownMenuItem`, `ExposedDropdownMenuBox` + `ExposedDropdownMenu`, state-based `SearchBar` family (`SearchBar`, `TopSearchBar`, `ExpandedDockedSearchBar`, `ExpandedFullScreenSearchBar`) |
 | Navigation              | `NavHost`, `NavController`, `NavBackStackEntry`, `NavOptions` (+ `BackHandler`), `NavigationBar`, `NavigationRail`, `WideNavigationRail`, `ModalWideNavigationRail` (+ items) |
 | Drawers                 | `ModalNavigationDrawer`, `DismissibleNavigationDrawer`, `PermanentNavigationDrawer`, `NavigationDrawerItem` (+ matching sheets, generated via Phase 10 `[ConfirmStateChange]`) |
@@ -410,17 +460,24 @@ exercise these surfaces, including independent LTR/RTL previews.
 
 [`samples/`](samples) mirrors the official [`android/compose-samples`](https://github.com/android/compose-samples) repo in C#. See [`samples/README.md`](samples/README.md) for the scoreboard of which samples are ported and what was simplified.
 
+.NET MAUI samples:
+
+- [`src/Microsoft.AndroidX.Compose.Maui.Sample`](src/Microsoft.AndroidX.Compose.Maui.Sample) — stock MAUI controls rendered by the Compose backend (`UseAndroidXCompose()`), one demo page per control family.
+- [`samples/Material3ExpressiveMaui`](samples/Material3ExpressiveMaui) — Android + iOS app with shared XAML showing Material 3 Expressive (`UseMaterial3Expressive()`); see [Material 3 Expressive in .NET MAUI](#material-3-expressive-in-net-maui).
+
 ## Status
 
 The gallery builds, deploys to an Android 16 (API 36) emulator, and renders a real Material 3 UI end-to-end: dynamic Material You colors via parameterizable `MaterialTheme`, edge-to-edge layout, an interactive `Button` that increments `MutableNumberState<int>` and recomposes the count. The catalog app in [`src/Microsoft.AndroidX.Compose.Gallery`](src/Microsoft.AndroidX.Compose.Gallery) exercises the full facade across a category-organized, navigable, searchable surface (text styling, lists, pickers, dialogs, sheets, navigation, animation, effects, search, dropdowns, draggable modifiers, …).
 
-The facade and sample reference the official `Xamarin.AndroidX.Compose.*` 1.11.2.x and `Xamarin.AndroidX.Compose.Material3` 1.4.0.x NuGets directly — the per-binding projects this repo originally needed have been deleted.
+The facade and sample reference the official `Xamarin.AndroidX.Compose.*` 1.12.1 and `Xamarin.AndroidX.Compose.Material3` 1.4.0.x NuGets directly — the per-binding projects this repo originally needed have been deleted. No .NET binding of Material3 1.5.0 exists yet, so the build ships the Material3 1.5.0 Java library from Google Maven in place of the 1.4 one (`MicrosoftAndroidXComposeMaterial3Version`) and reaches the 1.5-only APIs (M3 Expressive) through generated JNI bridges; a device test resolves every bridge against the packaged library.
 
 ## Docs
 
 - [docs/architecture.md](docs/architecture.md) — how the facade works, JNI bridges, the `$default` source generator, what's missing on the C# side.
 - [docs/compose-internals.md](docs/compose-internals.md) — how Jetpack Compose actually works (Kotlin compiler plugin, IR pipeline), why we can't just port it, and the Maven/NuGet artifact map.
-- [docs/maui-backend.md](docs/maui-backend.md) — plan for a .NET MAUI backend that swaps MAUI's stock Android handlers (`AppCompatTextView`, `MaterialButton`, …) for Compose-backed ones. Phase 2 collapses all per-leaf compositions into one `ComposeView` per page, owned by `PageHandler`. Lives in `src/Microsoft.AndroidX.Compose.Maui` + `src/Microsoft.AndroidX.Compose.Maui.Sample`.
+- [docs/maui-backend.md](docs/maui-backend.md) — design of the .NET MAUI backend that swaps MAUI's stock Android handlers (`AppCompatTextView`, `MaterialButton`, …) for Compose-backed ones. Phase 2 collapses all per-leaf compositions into one `ComposeView` per page, owned by `PageHandler`. Lives in `src/Microsoft.AndroidX.Compose.Maui` + `src/Microsoft.AndroidX.Compose.Maui.Sample`; Material 3 Expressive on top of it in `src/Microsoft.AndroidX.Compose.Maui.Expressive`.
+- [docs/maui-coverage.md](docs/maui-coverage.md) — MAUI handler ⇄ `Microsoft.AndroidX.Compose.Maui` coverage report (which handlers and property-mapper keys the backend implements). Regenerated via `scripts/maui-coverage.cs`.
 - [docs/api-coverage.md](docs/api-coverage.md) — Compose ⇄ `Microsoft.AndroidX.Compose` API coverage report (per-module, per-symbol). Regenerated via `scripts/api-comparison.cs` whenever a `Xamarin.AndroidX.Compose.*` package is bumped or a facade is added.
 - [docs/manual-jni.md](docs/manual-jni.md) — surface area of every C# member still calling `JNIEnv.*` directly (i.e. what's left for the source generators to absorb). Regenerated via `scripts/manual-jni-report.cs`.
+- [docs/constraints-jni-lifetime.md](docs/constraints-jni-lifetime.md) — investigation of a JNI class-reference lifetime abort in `Constraints` ([#357](https://github.com/jonathanpeppers/Microsoft.AndroidX.Compose/issues/357)).
 - [docs/NOTES.md](docs/NOTES.md) — historical notes from the original Tier 1 experiment, including the in-repo binding projects that have since been deleted.

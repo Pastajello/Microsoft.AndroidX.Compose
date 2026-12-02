@@ -7,9 +7,13 @@
     <IsAotCompatible>true</IsAotCompatible>
     <ILLinkTreatWarningsAsErrors>true</ILLinkTreatWarningsAsErrors>
     <RootNamespace>Microsoft.AndroidX.Compose.Maui</RootNamespace>
+    <Description>.NET MAUI backend for Android that renders MAUI controls and pages through Jetpack Compose (Material 3). Opt in with UseAndroidXCompose().</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Microsoft.AndroidX.Compose\Microsoft.AndroidX.Compose.csproj" />
+    <!-- PrivateAssets="none": the package dependency must carry Compose's
+         buildTransitive assets (Material3 1.5.0 payload, ProGuard rules,
+         baseline profile) and its source generator to MAUI apps. -->
+    <ProjectReference Include="..\Microsoft.AndroidX.Compose\Microsoft.AndroidX.Compose.csproj" PrivateAssets="none" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />

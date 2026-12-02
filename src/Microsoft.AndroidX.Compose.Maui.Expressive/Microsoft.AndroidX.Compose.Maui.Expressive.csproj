@@ -12,11 +12,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsAotCompatible>true</IsAotCompatible>
     <RootNamespace>Microsoft.AndroidX.Compose.Maui</RootNamespace>
+    <Description>Material 3 Expressive for .NET MAUI: UseMaterial3Expressive() renders Android pages through Jetpack Compose with the Expressive theme and components; a no-op on other platforms.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
-    <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui\Microsoft.AndroidX.Compose.Maui.csproj" />
+    <!-- PrivateAssets="none" keeps Microsoft.AndroidX.Compose's buildTransitive
+         assets flowing through the package dependency chain. -->
+    <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui\Microsoft.AndroidX.Compose.Maui.csproj" PrivateAssets="none" />
   </ItemGroup>
 </Project>

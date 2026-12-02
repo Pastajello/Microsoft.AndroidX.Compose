@@ -34,13 +34,18 @@ jobs:
       - name: Test source generators
         run: dotnet test src/Microsoft.AndroidX.Compose.SourceGenerators.Tests --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=test-results.trx"
 
-      - name: Pack project template
+      - name: Test MAUI Material 3 Expressive controls
+        run: dotnet test src/Microsoft.AndroidX.Compose.Maui.Expressive.Tests --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=expressive-test-results.trx"
+
+      - name: Pack packages and project template
         run: |
           mkdir -p "$RUNNER_TEMP/template-packages"
           dotnet pack src/Microsoft.AndroidX.Compose -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
+          dotnet pack src/Microsoft.AndroidX.Compose.Maui -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
+          dotnet pack src/Microsoft.AndroidX.Compose.Maui.Expressive -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
           dotnet pack src/Microsoft.AndroidX.Compose.Templates -c Release -o "$RUNNER_TEMP/template-packages" -p:PackageVersion="$CI_PACKAGE_VERSION"
           dotnet run scripts/check-art-baseline-profile.cs -- \
-            "$(find "$RUNNER_TEMP/template-packages" -maxdepth 1 -name 'Microsoft.AndroidX.Compose.*.nupkg' ! -name '*Templates*' -print -quit)"
+            "$RUNNER_TEMP/template-packages/Microsoft.AndroidX.Compose.$CI_PACKAGE_VERSION.nupkg"
 
       - name: Install and instantiate project template
         run: |
@@ -75,6 +80,18 @@ jobs:
             -p:TreatWarningsAsErrors=true \
             -warnaserror:XA4301 \
             -bl:"$GITHUB_WORKSPACE/Microsoft.AndroidX.Compose.Template.NativeAOT.binlog"
+
+      # Builds samples/Material3ExpressiveMaui (Android) against the packed
+      # MAUI NuGets instead of project references: catches missing package
+      # dependencies and Compose buildTransitive assets (Material3 1.5.0
+      # payload, ProGuard rules) not flowing to MAUI apps.
+      - name: Build MAUI Expressive sample from packages
+        run: |
+          dotnet build samples/Material3ExpressiveMaui/Material3ExpressiveMaui.csproj -c Release -f net11.0-android \
+            -p:ComposePackageVersion="$CI_PACKAGE_VERSION" \
+            -p:RestoreAdditionalProjectSources="$RUNNER_TEMP/template-packages" \
+            -p:AndroidPackageFormat=apk \
+            -bl:"$GITHUB_WORKSPACE/Material3ExpressiveMaui.Packages.binlog"
 
       - name: Verify NativeAOT JNI helpers and shared-state reflection declarations
         run: |
@@ -117,6 +134,22 @@ jobs:
         with:
           name: Microsoft.AndroidX.Compose.Template.NativeAOT.binlog
           path: Microsoft.AndroidX.Compose.Template.NativeAOT.binlog
+          if-no-files-found: warn
+
+      - name: Upload MAUI Expressive sample binlog
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Material3ExpressiveMaui.Packages.binlog
+          path: Material3ExpressiveMaui.Packages.binlog
+          if-no-files-found: warn
+
+      - name: Upload MAUI Expressive sample APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Material3ExpressiveMaui.apk
+          path: samples/Material3ExpressiveMaui/bin/Release/net11.0-android/*-Signed.apk
           if-no-files-found: warn
 
       - name: Upload project template CoreCLR APK

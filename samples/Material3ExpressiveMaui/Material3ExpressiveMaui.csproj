@@ -6,7 +6,9 @@
     no-op and the same pages use the stock UIKit handlers.
   -->
   <PropertyGroup>
-    <TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <!-- iOS builds need macOS + Xcode; CI builds the solution on Linux. -->
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);net11.0-ios</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
@@ -33,8 +35,17 @@
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
-  <ItemGroup>
+  <!--
+    CI builds the sample a second time against the packed NuGets
+    (-p:ComposePackageVersion=...) to smoke-test the packages.
+  -->
+  <ItemGroup Condition="'$(ComposePackageVersion)' == ''">
     <ProjectReference Include="..\..\src\Microsoft.AndroidX.Compose.Maui.Expressive\Microsoft.AndroidX.Compose.Maui.Expressive.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ComposePackageVersion)' != ''">
+    <PackageReference Include="Microsoft.AndroidX.Compose.Maui.Expressive" Version="$(ComposePackageVersion)" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
   </ItemGroup>
 </Project>
