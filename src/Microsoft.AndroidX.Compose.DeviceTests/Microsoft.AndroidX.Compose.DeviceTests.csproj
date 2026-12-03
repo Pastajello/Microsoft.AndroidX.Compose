@@ -16,6 +16,10 @@
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Several tests read internal Compose fields through reflection, which
+         R8 strips; opt out of the package's R8 default for Release builds.
+         ComposeBridgeResolutionTests can still be run with -p:AndroidLinkTool=r8. -->
+    <MicrosoftAndroidXComposeEnableR8>false</MicrosoftAndroidXComposeEnableR8>
     <!-- MSTEST0032 fires on Assert.AreEqual(0, (int)ChangedBits.Uncertain)
          etc. because the analyzer can fold constants — but verifying the
          enum's wire-format values match Kotlin's compose-compiler ABI is

@@ -56,12 +56,82 @@
 -keepnames class androidx.compose.runtime.composer.*.changelist.Operation$AppendValue
 -keepnames class androidx.compose.runtime.composer.*.changelist.Operation$ApplyChangeList
 
-# Shared-state factories reached only through generated JNI bridges.
--keep class androidx.compose.material3.TimePickerKt {
-    public static androidx.compose.material3.TimePickerState rememberTimePickerState(int, int, boolean, androidx.compose.runtime.Composer, int, int);
-    public static void TimeInput(androidx.compose.material3.TimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, androidx.compose.runtime.Composer, int, int);
-    public static void TimePicker-mT9BvqQ(androidx.compose.material3.TimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, int, androidx.compose.runtime.Composer, int, int);
+# Hand-written JNI lookups (see docs/manual-jni.md). Generated bridges are
+# covered by Microsoft.AndroidX.Compose.Bridges.pro. R8 keeps class names
+# (proguard_xamarin.cfg) but removes members only JNI calls.
+-keep class androidx.compose.material3.ColorSchemeKt {
+    androidx.compose.material3.ColorScheme lightColorScheme-_VG5OTI$default(...);
+    androidx.compose.material3.ColorScheme darkColorScheme-_VG5OTI$default(...);
 }
--keep class androidx.compose.material3.SheetDefaultsKt {
-    public static androidx.compose.material3.SheetState rememberSheetState-AGcomas(boolean, kotlin.jvm.functions.Function1, androidx.compose.material3.SheetValue, boolean, float, float, androidx.compose.runtime.Composer, int, int);
+-keep class androidx.compose.material3.Typography {
+    <init>(androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, androidx.compose.ui.text.TextStyle, int, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+-keep class androidx.compose.material3.Shapes {
+    <init>(androidx.compose.foundation.shape.CornerBasedShape, androidx.compose.foundation.shape.CornerBasedShape, androidx.compose.foundation.shape.CornerBasedShape, androidx.compose.foundation.shape.CornerBasedShape, androidx.compose.foundation.shape.CornerBasedShape, int, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+-keep class androidx.compose.material3.MaterialShapes {
+    androidx.compose.material3.MaterialShapes$Companion Companion;
+}
+-keep class androidx.compose.material3.MaterialShapes$Companion {
+    androidx.graphics.shapes.RoundedPolygon get*();
+}
+-keep class androidx.compose.material3.ExposedDropdownMenuBoxScope {
+    void ExposedDropdownMenu(boolean, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.foundation.ScrollState, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int);
+}
+-keep class androidx.compose.ui.platform.AndroidUiDispatcher {
+    androidx.compose.ui.platform.AndroidUiDispatcher$Companion Companion;
+}
+-keep class androidx.compose.ui.platform.AndroidUiDispatcher$Companion {
+    kotlin.coroutines.CoroutineContext getMain();
+}
+-keep class androidx.compose.runtime.saveable.SaverKt {
+    androidx.compose.runtime.saveable.Saver autoSaver();
+}
+-keep class androidx.compose.runtime.saveable.RememberSaveableKt {
+    java.lang.Object rememberSaveable(java.lang.Object[], kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int);
+    androidx.compose.runtime.MutableState rememberSaveable(java.lang.Object[], androidx.compose.runtime.saveable.Saver, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int);
+}
+-keep class kotlin.ResultKt {
+    java.lang.Object createFailure(java.lang.Throwable);
+}
+-keep class kotlin.Result$Failure {
+    java.lang.Throwable exception;
+}
+-keep class androidx.compose.ui.text.input.TextFieldValue {
+    <init>(java.lang.String, long, androidx.compose.ui.text.TextRange, int, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+-keep class androidx.compose.ui.text.TextStyle { androidx.compose.ui.text.TextStyle$Companion Companion; }
+-keep class androidx.compose.ui.text.input.ImeAction { androidx.compose.ui.text.input.ImeAction$Companion Companion; }
+-keep class androidx.compose.ui.text.input.KeyboardType { androidx.compose.ui.text.input.KeyboardType$Companion Companion; }
+-keep class androidx.compose.foundation.text.KeyboardOptions { androidx.compose.foundation.text.KeyboardOptions$Companion Companion; }
+-keep class androidx.compose.ui.graphics.Brush { androidx.compose.ui.graphics.Brush$Companion Companion; }
+-keep class androidx.compose.ui.Modifier { androidx.compose.ui.Modifier$Companion Companion; }
+-keep class androidx.compose.ui.geometry.Offset { long unbox-impl(); }
+-keep class androidx.compose.ui.input.pointer.SuspendingPointerInputFilterKt {
+    androidx.compose.ui.Modifier pointerInput(androidx.compose.ui.Modifier, java.lang.Object, androidx.compose.ui.input.pointer.PointerInputEventHandler);
+}
+-keep class androidx.navigation.compose.NavHostControllerKt {
+    androidx.navigation.NavHostController rememberNavController(androidx.navigation.Navigator[], androidx.compose.runtime.Composer, int);
+}
+-keep class androidx.compose.foundation.layout.BoxScope {
+    androidx.compose.ui.Modifier align(androidx.compose.ui.Modifier, androidx.compose.ui.Alignment);
+    androidx.compose.ui.Modifier matchParentSize(androidx.compose.ui.Modifier);
+}
+-keep class androidx.compose.foundation.layout.RowScope {
+    androidx.compose.ui.Modifier align(androidx.compose.ui.Modifier, androidx.compose.ui.Alignment$Vertical);
+}
+-keep class androidx.compose.foundation.layout.ColumnScope {
+    androidx.compose.ui.Modifier align(androidx.compose.ui.Modifier, androidx.compose.ui.Alignment$Horizontal);
+}
+-keep class androidx.compose.ui.layout.Measurable { androidx.compose.ui.layout.Placeable measure-BRTryo0(long); }
+-keep class androidx.compose.ui.layout.MeasureScope {
+    androidx.compose.ui.layout.MeasureResult layout(int, int, java.util.Map, kotlin.jvm.functions.Function1);
+}
+-keep class androidx.compose.ui.unit.Density {
+    float getDensity();
+    float getFontScale();
+}
+-keep class androidx.compose.ui.layout.Placeable$PlacementScope {
+    void place(androidx.compose.ui.layout.Placeable, int, int, float);
+    void placeRelative(androidx.compose.ui.layout.Placeable, int, int, float);
 }

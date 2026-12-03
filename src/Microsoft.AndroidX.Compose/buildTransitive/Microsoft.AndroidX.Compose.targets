@@ -1,7 +1,24 @@
 <Project>
+  <!--
+    R8 by default for trimmed (Release) applications. Without R8 the APK
+    carries all of Compose and Material3 as DEX (~35 MB) and the Compose ART
+    baseline profile below is not packaged, so Compose runs interpreted / JIT
+    on every launch. Trimming is required: only then does .NET for Android
+    emit keep rules for the bound Java types the managed code uses. Opt out
+    with MicrosoftAndroidXComposeEnableR8=false or an explicit AndroidLinkTool.
+  -->
+  <PropertyGroup Condition="'$(AndroidApplication)' == 'true'
+                            And '$(MicrosoftAndroidXComposeEnableR8)' != 'false'
+                            And '$(PublishTrimmed)' == 'true'
+                            And '$(AndroidLinkTool)' == ''">
+    <AndroidLinkTool>r8</AndroidLinkTool>
+  </PropertyGroup>
+
   <PropertyGroup>
     <_MicrosoftAndroidXComposeProguardConfiguration
         Condition="'$(_MicrosoftAndroidXComposeProguardConfiguration)' == ''">$(MSBuildThisFileDirectory)Microsoft.AndroidX.Compose.pro</_MicrosoftAndroidXComposeProguardConfiguration>
+    <_MicrosoftAndroidXComposeBridgesProguardConfiguration
+        Condition="'$(_MicrosoftAndroidXComposeBridgesProguardConfiguration)' == ''">$(MSBuildThisFileDirectory)Microsoft.AndroidX.Compose.Bridges.pro</_MicrosoftAndroidXComposeBridgesProguardConfiguration>
     <_MicrosoftAndroidXComposeBaselineProfile
         Condition="'$(_MicrosoftAndroidXComposeBaselineProfile)' == ''">$(MSBuildThisFileDirectory)Microsoft.AndroidX.Compose.baseline-prof.txt</_MicrosoftAndroidXComposeBaselineProfile>
     <MicrosoftAndroidXComposeEnableBaselineProfile
@@ -68,8 +85,11 @@
           Condition="'$(AndroidApplication)' == 'true'">
     <Error Condition="!Exists('$(_MicrosoftAndroidXComposeProguardConfiguration)')"
            Text="Microsoft.AndroidX.Compose ProGuard configuration '$(_MicrosoftAndroidXComposeProguardConfiguration)' was not found." />
+    <Error Condition="!Exists('$(_MicrosoftAndroidXComposeBridgesProguardConfiguration)')"
+           Text="Microsoft.AndroidX.Compose ProGuard configuration '$(_MicrosoftAndroidXComposeBridgesProguardConfiguration)' was not found." />
     <ItemGroup>
       <ProguardConfiguration Include="$(_MicrosoftAndroidXComposeProguardConfiguration)" />
+      <ProguardConfiguration Include="$(_MicrosoftAndroidXComposeBridgesProguardConfiguration)" />
     </ItemGroup>
   </Target>
 

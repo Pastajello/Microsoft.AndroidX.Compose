@@ -47,11 +47,11 @@ public static class Scenario
     static View StackRow()
     {
         var swatch = new BoxView { WidthRequest = 48, HeightRequest = 48, CornerRadius = 24 };
-        swatch.SetBinding(BoxView.ColorProperty, nameof(Row.Color));
+        swatch.SetBinding(BoxView.ColorProperty, static (Row r) => r.Color);
         var title = new Label { FontAttributes = FontAttributes.Bold };
-        title.SetBinding(Label.TextProperty, nameof(Row.Title));
+        title.SetBinding(Label.TextProperty, static (Row r) => r.Title);
         var subtitle = new Label { FontSize = 13 };
-        subtitle.SetBinding(Label.TextProperty, nameof(Row.Subtitle));
+        subtitle.SetBinding(Label.TextProperty, static (Row r) => r.Subtitle);
         return new HorizontalStackLayout
         {
             Padding = new Thickness(16, 8),
@@ -70,11 +70,11 @@ public static class Scenario
     static View GridRow()
     {
         var swatch = new BoxView { WidthRequest = 48, HeightRequest = 48, CornerRadius = 24 };
-        swatch.SetBinding(BoxView.ColorProperty, nameof(Row.Color));
+        swatch.SetBinding(BoxView.ColorProperty, static (Row r) => r.Color);
         var title = new Label { FontAttributes = FontAttributes.Bold };
-        title.SetBinding(Label.TextProperty, nameof(Row.Title));
+        title.SetBinding(Label.TextProperty, static (Row r) => r.Title);
         var subtitle = new Label { FontSize = 13 };
-        subtitle.SetBinding(Label.TextProperty, nameof(Row.Subtitle));
+        subtitle.SetBinding(Label.TextProperty, static (Row r) => r.Subtitle);
         var grid = new Grid
         {
             Padding = new Thickness(16, 8),

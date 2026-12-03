@@ -117,6 +117,71 @@
       <Bind>false</Bind>
     </AndroidJavaSource>
   </ItemGroup>
+  <!--
+    R8 keep rules for the Kotlin members the generated bridges look up
+    through JNI (R8 can't see JNI calls and would remove them). The source
+    generators write one "// r8-keep: ..." line per member into the
+    generated source; collect them into a checked-in, packed .pro file so
+    rule changes show up in diffs. Hand-written JNI lookups are covered in
+    Microsoft.AndroidX.Compose.pro.
+  -->
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <!-- Not the default "generated" folder: .NET for Android compiles the C#
+         it finds there (its own binding output). -->
+    <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)compose-generated\$(Configuration)\$(TargetFramework)</CompilerGeneratedFilesOutputPath>
+    <_ComposeBridgeKeepRulesFile>$(MSBuildProjectDirectory)\Microsoft.AndroidX.Compose.Bridges.pro</_ComposeBridgeKeepRulesFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProguardConfiguration Include="Microsoft.AndroidX.Compose.Bridges.pro" />
+    <None Update="Microsoft.AndroidX.Compose.Bridges.pro"
+          Pack="true"
+          PackagePath="buildTransitive"
+          Visible="false" />
+  </ItemGroup>
+  <UsingTask TaskName="_CollectComposeKeepRules"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceDirectory ParameterType="System.String" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        const string prefix = "// r8-keep: ";
+        var rules = Directory.Exists(SourceDirectory)
+            ? Directory.EnumerateFiles(SourceDirectory, "*.cs", SearchOption.AllDirectories)
+                .SelectMany(File.ReadLines)
+                .Where(l => l.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(l => l.Substring(prefix.Length).TrimEnd())
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(l => l, StringComparer.Ordinal)
+                .ToList()
+            : new System.Collections.Generic.List<string>();
+        if (rules.Count == 0)
+        {
+            Log.LogError("No R8 keep rules found in generated sources under '{0}'.", SourceDirectory);
+            return false;
+        }
+        var content = string.Join("\n", new[] {
+            "# Generated from the source generators' output by the _GenerateComposeBridgeKeepRules",
+            "# target in Microsoft.AndroidX.Compose.csproj. Do not edit.",
+            "# Kotlin members that generated bridges look up through JNI only.",
+        }.Concat(rules)) + "\n";
+        if (!File.Exists(OutputFile) || File.ReadAllText(OutputFile) != content)
+            File.WriteAllText(OutputFile, content);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="_GenerateComposeBridgeKeepRules"
+          AfterTargets="CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <_CollectComposeKeepRules SourceDirectory="$(CompilerGeneratedFilesOutputPath)\Microsoft.AndroidX.Compose.SourceGenerators"
+                              OutputFile="$(_ComposeBridgeKeepRulesFile)" />
+  </Target>
+
   <Target Name="_ExcludeTransitiveGraphicsPathNativeLibraryFromAar"
           AfterTargets="_CategorizeAndroidLibraries"
           BeforeTargets="_CreateAarCache">

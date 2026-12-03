@@ -669,8 +669,9 @@ reflection metadata, not compositions or queues; it neither installs a tooling
 observer nor mutates native storage. Missing fields or unsupported queue shapes
 throw explicit compatibility errors. Runtime upgrades must re-audit the
 registration operations and rerun both backend regressions. Consumer keep rules
-in `Microsoft.AndroidX.Compose.pro` preserve reflected fields, operation identities,
-and the JNI-only shared time/sheet entry points through R8.
+in `Microsoft.AndroidX.Compose.pro` preserve reflected fields, operation identities
+and hand-written JNI lookups through R8; `Microsoft.AndroidX.Compose.Bridges.pro`
+covers the generated bridges (below).
 
 The reflection declarations need `-keep class ... { <named fields>; }`, not
 just `-keepclassmembers`. In R8 full mode, member-only rules do not make an
@@ -702,6 +703,25 @@ concrete method declarations with the correct direct/virtual and static/instance
 shape, not just DEX method references or an input JAR containing the classes.
 This is a new fix/validation population, not a reclassification of the frozen
 `7330d039` NativeAOT admission failure or startup measurements in #346.
+
+Generated bridges get their keep rules from the generators themselves.
+`ComposeBridgeGenerator` and `ComposeCompanionEmitter` write one
+`// r8-keep: -keep class <class> { <member>; }` line per looked-up method or
+field (class, JVM name and signature from the attribute) into the generated
+source. After `CoreCompile` the library's `_GenerateComposeBridgeKeepRules`
+target collects them from `EmitCompilerGeneratedFiles` output into the
+checked-in `Microsoft.AndroidX.Compose.Bridges.pro`, which is packed and
+imported like the hand-written file. .NET for Android's own configuration
+keeps every class name (`-keep,allowshrinking class **`) and the bound members
+the trimmed managed code uses, but not members reached only through raw JNI.
+A new manual `JNIEnv` lookup needs a rule in `Microsoft.AndroidX.Compose.pro`.
+R8 needs a trimmed Release build: without trimming (Debug) .NET for Android
+emits no keep rules for bound types, so R8 removes classes such as
+`ComposeView`. The package's build-transitive targets therefore set
+`AndroidLinkTool=r8` only for applications with `PublishTrimmed=true` that
+don't set a link tool themselves (`MicrosoftAndroidXComposeEnableR8=false`
+opts out). `Microsoft.AndroidX.Compose.DeviceTests` opts out because several
+tests reflect over internal Compose fields.
 
 Use a clean Release build for R8 validation on the installed .NET for Android
 Windows SDK 36.1.69.

@@ -5,6 +5,15 @@
     The two variants get different ApplicationIds so both can be installed.
     Driven by scripts/maui-bench.sh; see docs/maui-performance.md.
   -->
+  <!-- NativeAOT variant: dotnet publish -p:BenchAot=true (a global PublishAot
+       would also reach the netstandard source generator project). -->
+  <PropertyGroup Condition="'$(BenchAot)' == 'true'">
+    <PublishAot>true</PublishAot>
+    <!-- MAUI Controls 10.0.20 itself produces trim / AOT analysis warnings. -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
+  </PropertyGroup>
+
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
@@ -33,6 +42,9 @@
   <PropertyGroup Condition="'$(ComposeBackend)' != 'true'">
     <ApplicationId>net.compose.bench.stock</ApplicationId>
     <ApplicationTitle>Bench Stock</ApplicationTitle>
+    <!-- The repo imports the Compose build targets into every app; keep the
+         stock baseline on the SDK default (no R8) like a plain MAUI app. -->
+    <MicrosoftAndroidXComposeEnableR8>false</MicrosoftAndroidXComposeEnableR8>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(ComposeBackend)' == 'true'">

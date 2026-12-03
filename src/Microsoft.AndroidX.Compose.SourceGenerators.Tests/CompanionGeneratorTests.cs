@@ -133,6 +133,9 @@ public class CompanionGeneratorTests
         // Property bodies
         Assert.Contains("s_thin ??= ResolveSimple(\"getThin\", \"Landroidx/compose/ui/text/font/FontWeight;\")", emitted);
         Assert.Contains("s_normal ??= ResolveSimple(\"getNormal\", \"Landroidx/compose/ui/text/font/FontWeight;\")", emitted);
+        // R8 keep rules for the Companion field and each getter.
+        Assert.Contains("// r8-keep: -keep class androidx.compose.ui.text.font.FontWeight { androidx.compose.ui.text.font.FontWeight$Companion Companion; }", emitted);
+        Assert.Contains("// r8-keep: -keep class androidx.compose.ui.text.font.FontWeight$Companion { androidx.compose.ui.text.font.FontWeight getThin(); }", emitted);
         // No inline-class plumbing for the simple case
         Assert.DoesNotContain("box-impl", emitted);
 

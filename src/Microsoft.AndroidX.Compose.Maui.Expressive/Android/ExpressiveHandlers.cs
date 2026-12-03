@@ -261,6 +261,10 @@ sealed class FabMenuHandler : ExpressiveHandler<FabMenu>
             [nameof(FabMenu.IsExpanded)] = static (h, _) => h.Invalidate(),
         };
 
+    // FloatingActionButtonMenu's intrinsic height is ~32767 px; the MAUI
+    // layout would give it that frame (see MeasuredIntrinsics).
+    readonly MeasuredIntrinsics.Cache _size = new();
+
     public FabMenuHandler() : base(Mapper) { }
 
     public override ComposableNode BuildNode(IComposer composer)
@@ -278,7 +282,7 @@ sealed class FabMenuHandler : ExpressiveHandler<FabMenu>
             },
         };
         // End-aligned in a full-width row, like a FAB (see FloatingToolbarHandler).
-        var row = new Row(horizontalArrangement: Arrangement.End) { node };
+        var row = new Row(horizontalArrangement: Arrangement.End) { MeasuredIntrinsics.Wrap(node, _size) };
         row.PrependModifier(Outer(view, ComposeModifier.FillMaxWidth()));
         return row;
     }

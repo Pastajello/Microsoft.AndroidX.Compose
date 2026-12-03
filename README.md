@@ -84,6 +84,9 @@ dotnet test src/Microsoft.AndroidX.Compose.SourceGenerators.Tests
 
 ### ART Baseline Profile
 
+Trimmed Release applications are shrunk with R8 by default (the package sets
+`AndroidLinkTool=r8` unless the application sets it; opt out with
+`<MicrosoftAndroidXComposeEnableR8>false</MicrosoftAndroidXComposeEnableR8>`).
 Release applications built with R8 automatically consume the package's
 Jetpack Compose ART Baseline Profile. The build merges any additional
 `AndroidArtProfile` items, expands library wildcard rules against the

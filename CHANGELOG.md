@@ -50,6 +50,10 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
 
 ### Changed
 
+- Trimmed Release applications referencing the package are shrunk with R8 by
+  default (`AndroidLinkTool=r8` when the application doesn't set it), so the
+  Compose ART baseline profile is packaged. Opt out with
+  `MicrosoftAndroidXComposeEnableR8=false`.
 - Compose 1.11.3 → **1.12.1**.
 - MAUI `Button`, `ProgressBar` and `ActivityIndicator` render as Expressive
   components when Expressive components are enabled.
@@ -73,6 +77,20 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
 
 ### Fixed
 
+- `FabMenu` in a MAUI layout took a frame about 11000 dp tall, pushing the
+  rest of the page far below it (the Expressive sample looked blank after the
+  FAB menu). Material3's `FloatingActionButtonMenu` reports a bogus intrinsic
+  height, and MAUI layouts size Compose children from intrinsics; the handler
+  now measures the menu and reports that size instead.
+- Release apps shrunk with R8 (`AndroidLinkTool=r8`, NativeAOT) crashed at
+  startup with `NoSuchMethodError`: R8 removed Kotlin members that only the JNI
+  bridges call. The source generators now emit a keep rule for every member a
+  generated bridge looks up (`Microsoft.AndroidX.Compose.Bridges.pro`, packed
+  next to `Microsoft.AndroidX.Compose.pro`; CI fails if the committed file is
+  stale). Hand-written JNI lookups have explicit rules, and a stale Material3
+  1.4 `rememberSheetState` rule was replaced. R8 builds also carry the
+  Compose ART baseline profile: the 300-control MAUI form starts in 1.6 s
+  instead of 2.3 s ([docs/maui-performance.md](docs/maui-performance.md)).
 - MAUI `NavigationPage`: the stock window toolbar no longer draws a second,
   inset-less title above the Compose `TopAppBar`; status-bar icons follow
   light/dark.

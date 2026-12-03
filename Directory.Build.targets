@@ -115,6 +115,7 @@
 
   <PropertyGroup Condition="'$(AndroidApplication)' == 'true'">
     <_MicrosoftAndroidXComposeProguardConfiguration>$(MSBuildThisFileDirectory)src\Microsoft.AndroidX.Compose\Microsoft.AndroidX.Compose.pro</_MicrosoftAndroidXComposeProguardConfiguration>
+    <_MicrosoftAndroidXComposeBridgesProguardConfiguration>$(MSBuildThisFileDirectory)src\Microsoft.AndroidX.Compose\Microsoft.AndroidX.Compose.Bridges.pro</_MicrosoftAndroidXComposeBridgesProguardConfiguration>
     <_MicrosoftAndroidXComposeBaselineProfile>$(MSBuildThisFileDirectory)src\Microsoft.AndroidX.Compose\profiles\Microsoft.AndroidX.Compose.baseline-prof.txt</_MicrosoftAndroidXComposeBaselineProfile>
   </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)src\Microsoft.AndroidX.Compose\buildTransitive\Microsoft.AndroidX.Compose.targets" />

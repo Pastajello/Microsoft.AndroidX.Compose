@@ -784,6 +784,9 @@ public class BridgeGeneratorTests
         Assert.Contains("DeleteLocalRef(__local)", emitted);
         Assert.Contains("GetMethodID(", emitted);
         Assert.Contains("return global::Android.Runtime.JNIEnv.CallObjectMethod(s_RememberPlainTooltipPositionProvider_instance,", emitted);
+        // R8 keep rules for the INSTANCE field and the looked-up method.
+        Assert.Contains("// r8-keep: -keep class androidx.compose.material3.TooltipDefaults { androidx.compose.material3.TooltipDefaults INSTANCE; }", emitted);
+        Assert.Contains("// r8-keep: -keep class androidx.compose.material3.TooltipDefaults { androidx.compose.ui.window.PopupPositionProvider rememberPlainTooltipPositionProvider-kHDZbjc(float, androidx.compose.runtime.Composer, int, int); }", emitted);
 
         var errors = output.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         Assert.Empty(errors);
@@ -1421,6 +1424,7 @@ public class BridgeGeneratorTests
         Assert.Contains("GetMethodID(", emitted);
         Assert.Contains("\"<init>\"", emitted);
         Assert.DoesNotContain("GetStaticMethodID", emitted);
+        Assert.Contains("// r8-keep: -keep class androidx.compose.foundation.lazy.grid.GridCells$Adaptive { <init>(float); }", emitted);
 
         // Single arg slot for the Dp value; no Composer, no $default.
         Assert.Contains("global::Android.Runtime.JValue[1]", emitted);

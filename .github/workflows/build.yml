@@ -67,6 +67,12 @@ jobs:
       - name: Build
         run: dotnet build Microsoft.AndroidX.Compose.slnx -bl:Microsoft.AndroidX.Compose.binlog
 
+      # The build regenerates the R8 keep rules for JNI-only Kotlin members
+      # from the source generators' output; a diff means the committed file
+      # is stale.
+      - name: Check generated R8 keep rules are committed
+        run: git diff --exit-code -- src/Microsoft.AndroidX.Compose/Microsoft.AndroidX.Compose.Bridges.pro
+
       - name: Test source generators
         run: dotnet test src/Microsoft.AndroidX.Compose.SourceGenerators.Tests --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=test-results.trx"
 
