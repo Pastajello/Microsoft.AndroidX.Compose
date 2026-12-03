@@ -1,1 +1,3 @@
 #nullable enable
+Microsoft.AndroidX.Compose.Maui.Resource
+Microsoft.AndroidX.Compose.Maui.Resource.Resource() -> void

@@ -10,6 +10,8 @@ notes (see [docs/releasing.md](docs/releasing.md)).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
 
 ### Added

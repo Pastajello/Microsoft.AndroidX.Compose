@@ -1,1 +1,155 @@
 #nullable enable
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.ButtonGroup() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.Items.get -> System.Collections.Generic.IList<string!>!
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.Items.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.SelectedIndex.get -> int
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.SelectedIndex.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.SelectionChanged -> System.EventHandler<Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveSelectionChangedEventArgs!>?
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButton
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.Default = 0 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.ExtraLarge = 5 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.ExtraSmall = 1 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.Large = 4 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.Medium = 3 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize.Small = 2 -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs.ExpressiveItemEventArgs(int index, string! item) -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs.Index.get -> int
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs.Item.get -> string!
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveRendering
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveSelectionChangedEventArgs
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveSelectionChangedEventArgs.ExpressiveSelectionChangedEventArgs(int oldIndex, int newIndex) -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveSelectionChangedEventArgs.NewIndex.get -> int
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveSelectionChangedEventArgs.OldIndex.get -> int
+Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveShape
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.FabMenu() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.IsExpanded.get -> bool
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.IsExpanded.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.ItemSelected -> System.EventHandler<Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs!>?
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.Items.get -> System.Collections.Generic.IList<string!>!
+Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.Items.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar
+Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar.FloatingToolbar() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar.ItemClicked -> System.EventHandler<Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs!>?
+Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar.Items.get -> System.Collections.Generic.IList<string!>!
+Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar.Items.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.Color.get -> Microsoft.Maui.Graphics.Color?
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.Color.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsContained.get -> bool
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsContained.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsRunning.get -> bool
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsRunning.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.LoadingIndicator() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.Progress.get -> double
+Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.Progress.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Arch = 1 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Arrow = 2 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Boom = 3 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Bun = 4 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Burst = 5 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Circle = 6 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.ClamShell = 7 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Clover4Leaf = 8 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Clover8Leaf = 9 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Cookie12Sided = 10 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Cookie4Sided = 11 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Cookie6Sided = 12 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Cookie7Sided = 13 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Cookie9Sided = 14 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Diamond = 15 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Fan = 16 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Flower = 17 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Gem = 18 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Ghostish = 19 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Heart = 20 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.None = 0 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Oval = 21 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Pentagon = 22 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Pill = 23 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.PixelCircle = 24 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.PixelTriangle = 25 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Puffy = 26 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.PuffyDiamond = 27 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.SemiCircle = 28 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Slanted = 29 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.SoftBoom = 30 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.SoftBurst = 31 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Square = 32 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Sunny = 33 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.Triangle = 34 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape.VerySunny = 35 -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.Clicked -> System.EventHandler?
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.MenuItemSelected -> System.EventHandler<Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveItemEventArgs!>?
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.MenuItems.get -> System.Collections.Generic.IList<string!>!
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.MenuItems.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.SplitButton() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.Text.get -> string!
+Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.Text.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.StringListTypeConverter
+Microsoft.AndroidX.Compose.Maui.Expressive.StringListTypeConverter.StringListTypeConverter() -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.Color.get -> Microsoft.Maui.Graphics.Color?
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.Color.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.IsCircular.get -> bool
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.IsCircular.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.Progress.get -> double
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.Progress.set -> void
+Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.WavyProgressIndicator() -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle.Expressive = 1 -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle.Fidelity = 3 -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle.TonalSpot = 0 -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle.Vibrant = 2 -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3Expressive
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveExtensions
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ColorStyle.get -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ColorStyle
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ColorStyle.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.DynamicColor.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.DynamicColor.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ExpressiveComponents.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ExpressiveComponents.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ExpressiveMotion.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.ExpressiveMotion.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.Material3ExpressiveOptions() -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.SeedColor.get -> Microsoft.Maui.Graphics.Color?
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.SeedColor.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.UseAppPrimaryColor.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.UseAppPrimaryColor.set -> void
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.UseSchemeColorsInStyles.get -> bool
+Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions.UseSchemeColorsInStyles.set -> void
+override Microsoft.AndroidX.Compose.Maui.Expressive.StringListTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Microsoft.AndroidX.Compose.Maui.Expressive.StringListTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButton.ContainerHeight(Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize size) -> float?
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButton.GetSize(Microsoft.Maui.Controls.BindableObject! button) -> Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButton.SetSize(Microsoft.Maui.Controls.BindableObject! button, Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButtonSize value) -> void
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveRendering.GetIsEnabled(Microsoft.Maui.Controls.BindableObject! view) -> bool?
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveRendering.SetIsEnabled(Microsoft.Maui.Controls.BindableObject! view, bool? value) -> void
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveShape.GetShape(Microsoft.Maui.Controls.BindableObject! view) -> Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape
+static Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveShape.SetShape(Microsoft.Maui.Controls.BindableObject! view, Microsoft.AndroidX.Compose.Maui.Expressive.MaterialShape value) -> void
+static Microsoft.AndroidX.Compose.Maui.Hosting.Material3Expressive.Configure(System.Action<Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions!>! change) -> void
+static Microsoft.AndroidX.Compose.Maui.Hosting.Material3Expressive.Options.get -> Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions?
+static Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveExtensions.UseMaterial3Expressive(this Microsoft.Maui.Hosting.MauiAppBuilder! builder, System.Action<Microsoft.AndroidX.Compose.Maui.Hosting.Material3ExpressiveOptions!>? configure = null) -> Microsoft.Maui.Hosting.MauiAppBuilder!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.ItemsProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.ButtonGroup.SelectedIndexProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveButton.SizeProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveRendering.IsEnabledProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.ExpressiveShape.ShapeProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.IsExpandedProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.FabMenu.ItemsProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.FloatingToolbar.ItemsProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.ColorProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsContainedProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.IsRunningProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.LoadingIndicator.ProgressProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.MenuItemsProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.SplitButton.TextProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.ColorProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.IsCircularProperty -> Microsoft.Maui.Controls.BindableProperty!
+static readonly Microsoft.AndroidX.Compose.Maui.Expressive.WavyProgressIndicator.ProgressProperty -> Microsoft.Maui.Controls.BindableProperty!
