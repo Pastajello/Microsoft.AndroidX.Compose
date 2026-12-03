@@ -221,6 +221,7 @@ internal static class MauiMeasureContext
                         width = ToDp(w, density);
                     if (!(explicitHeight >= 0))
                         height = ToDp(h, density);
+                    WarnIfImplausible(view, w, h);
                 }
                 size = Resolve(view, width, height, widthConstraint, heightConstraint);
                 if (t_cache is { } c)
@@ -241,6 +242,29 @@ internal static class MauiMeasureContext
             double.IsFinite(maxWidth) ? maxWidth : 0,
             double.IsFinite(maxHeight) ? maxHeight : 0,
             widthConstraint, heightConstraint);
+    }
+
+    // Compose packs constraints into 64 bits; an unbounded axis measured
+    // through default intrinsics can come back as one of its caps (32767 px
+    // and up) instead of a real size. MAUI would make that the frame.
+    const int ImplausibleIntrinsicPx = 32767;
+    static readonly HashSet<Type> s_warnedImplausible = [];
+
+    static void WarnIfImplausible(IView view, int widthPx, int heightPx)
+    {
+        if ((heightPx < ImplausibleIntrinsicPx || heightPx >= int.MaxValue - 1)
+            && (widthPx < ImplausibleIntrinsicPx || widthPx >= int.MaxValue - 1))
+        {
+            return;
+        }
+        lock (s_warnedImplausible)
+        {
+            if (!s_warnedImplausible.Add(view.GetType()))
+                return;
+        }
+        global::Android.Util.Log.Warn("Compose.Maui",
+            $"{view.GetType().Name}: Compose intrinsic size {widthPx}x{heightPx} px looks bogus; " +
+            "the MAUI layout will use it as the frame. Wrap the content in MeasuredIntrinsics.");
     }
 
     /// <summary>

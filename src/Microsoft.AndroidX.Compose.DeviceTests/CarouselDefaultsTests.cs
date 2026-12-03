@@ -151,29 +151,29 @@ public class CarouselDefaultsTests
             Gap(explicitDp.MultiBrowse0, explicitDp.MultiBrowse1),
             spacingTolerance,
             "Explicit multi-browse itemSpacing was not forwarded.");
-        Assert.AreEqual(
-            expectedSpacing,
-            Gap(explicitDp.CenteredHero0, explicitDp.CenteredHero1),
-            spacingTolerance,
-            "Explicit centered-hero itemSpacing was not forwarded.");
-
         Assert.IsTrue(
             Gap(omitted.Uncontained0, omitted.Uncontained1) < expectedSpacing / 2,
             "Omitted uncontained-carousel itemSpacing did not use Kotlin's default.");
         Assert.IsTrue(
             Gap(omitted.MultiBrowse0, omitted.MultiBrowse1) < expectedSpacing / 2,
             "Omitted multi-browse itemSpacing did not use Kotlin's default.");
-        Assert.IsTrue(
-            Gap(omitted.CenteredHero0, omitted.CenteredHero1) < expectedSpacing / 2,
-            "Omitted centered-hero itemSpacing did not use Kotlin's default.");
 
+        // Material3 1.5 lays centered-hero items out larger than their keyline
+        // and masks them, so their layout bounds overlap and the gap between
+        // them says nothing. The carousel is a pager: the distance between
+        // item starts is the large item size plus itemSpacing.
+        float explicitStride = explicitDp.CenteredHero1.X - explicitDp.CenteredHero0.X;
+        float omittedStride = omitted.CenteredHero1.X - omitted.CenteredHero0.X;
+        float explicitLarge = explicitStride - expectedSpacing;
         float maxWidth = CarouselTestActivity.ExplicitMaxItemWidthDp * density;
         Assert.IsTrue(
-            explicitDp.CenteredHero0.Width <= maxWidth + density,
-            "Explicit centered-hero maxItemWidth was not forwarded.");
+            explicitLarge > 0 && explicitLarge <= maxWidth + density,
+            $"Explicit centered-hero maxItemWidth / itemSpacing were not forwarded " +
+            $"(stride {explicitStride} px, large item {explicitLarge} px, max {maxWidth} px).");
         Assert.IsTrue(
-            omitted.CenteredHero0.Width > explicitDp.CenteredHero0.Width + density,
-            "Omitted centered-hero maxItemWidth did not use Kotlin's default.");
+            Math.Abs(omittedStride - explicitStride) > density,
+            $"Omitted centered-hero maxItemWidth / itemSpacing did not use Kotlin's defaults " +
+            $"(stride {omittedStride} px in both).");
     }
 
     static float Gap(

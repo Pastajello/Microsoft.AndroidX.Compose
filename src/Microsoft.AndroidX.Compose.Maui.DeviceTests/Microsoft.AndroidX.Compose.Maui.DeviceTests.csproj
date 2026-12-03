@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui\Microsoft.AndroidX.Compose.Maui.csproj" />
+    <ProjectReference Include="..\Microsoft.AndroidX.Compose.Maui.Expressive\Microsoft.AndroidX.Compose.Maui.Expressive.csproj" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

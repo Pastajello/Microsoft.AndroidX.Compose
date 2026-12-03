@@ -1183,13 +1183,12 @@ using AndroidX.Compose;
 [assembly: ComposeDefaults("ExposedDropdownMenuBoxDefault",
     "!expanded", "!onExpandedChange", "modifier", "!content")]
 
-// androidx.compose.material3.ExposedDropdownMenuBoxScope.ExposedDropdownMenu
-// (the unmangled instance-method overload): 5 user params;
-// bits 0 (expanded), 1 (onDismissRequest), 4 (content) always provided.
-// ScrollState (bit 3) is intentionally exposed so callers can keep the
-// menu's scroll position in sync with their own state holder.
+// androidx.compose.material3.ExposedDropdownMenuBoxScope.ExposedDropdownMenu-vNxi1II
+// (instance method; Material3 1.5 removed the 5-parameter overload): 11 user
+// params; bits 0 (expanded), 1 (onDismissRequest), 10 (content) always provided.
 [assembly: ComposeDefaults("ExposedDropdownMenuDefault",
-    "!expanded", "!onDismissRequest", "modifier", "scrollState", "!content")]
+    "!expanded", "!onDismissRequest", "modifier", "scrollState", "matchAnchorWidth",
+    "shape", "containerColor", "tonalElevation", "shadowElevation", "border", "!content")]
 
 // androidx.compose.material3.AppBarKt.TopAppBar-cJHQLPU (subtitle overload):
 // 10 user params; bits 0 (title) and 1 (subtitle) always provided.

@@ -76,7 +76,7 @@
     androidx.graphics.shapes.RoundedPolygon get*();
 }
 -keep class androidx.compose.material3.ExposedDropdownMenuBoxScope {
-    void ExposedDropdownMenu(boolean, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.foundation.ScrollState, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int);
+    void ExposedDropdownMenu-vNxi1II(boolean, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.foundation.ScrollState, boolean, androidx.compose.ui.graphics.Shape, long, float, float, androidx.compose.foundation.BorderStroke, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int, int);
 }
 -keep class androidx.compose.ui.platform.AndroidUiDispatcher {
     androidx.compose.ui.platform.AndroidUiDispatcher$Companion Companion;
@@ -129,6 +129,9 @@
 }
 -keep class androidx.compose.ui.unit.Density {
     float getDensity();
+}
+# Looked up on Density, declared on its parent interface.
+-keep class androidx.compose.ui.unit.FontScaling {
     float getFontScale();
 }
 -keep class androidx.compose.ui.layout.Placeable$PlacementScope {

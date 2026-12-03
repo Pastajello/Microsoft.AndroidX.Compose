@@ -81,7 +81,14 @@ Forked from upstream at `8be2f82` (Keep NativeAOT GC peer through R8, #423).
   rest of the page far below it (the Expressive sample looked blank after the
   FAB menu). Material3's `FloatingActionButtonMenu` reports a bogus intrinsic
   height, and MAUI layouts size Compose children from intrinsics; the handler
-  now measures the menu and reports that size instead.
+  now measures the menu and reports that size instead. A MAUI layout now logs
+  a one-time `Compose.Maui` warning when a Compose child reports an intrinsic
+  size of 32767 px or more.
+- MAUI `Picker` crashed with `NoSuchMethodError` as soon as it rendered:
+  Material3 1.5.0 removed the `ExposedDropdownMenu` overload the bridge called.
+  It now calls `ExposedDropdownMenu-vNxi1II`, present in 1.4 and 1.5.
+- R8 keep rule for `getFontScale` moved to `FontScaling`, where it is declared
+  (a member rule on `Density` doesn't cover it).
 - Release apps shrunk with R8 (`AndroidLinkTool=r8`, NativeAOT) crashed at
   startup with `NoSuchMethodError`: R8 removed Kotlin members that only the JNI
   bridges call. The source generators now emit a keep rule for every member a

@@ -3734,11 +3734,13 @@ internal static partial class ComposeBridges
         IFunction3 content,
         IComposer  composer, int _changed = 0);
 
-    // androidx.compose.material3.ExposedDropdownMenuBoxScope.ExposedDropdownMenu
-    // (the simplest unmangled overload — boolean + Function0 + Modifier +
-    // ScrollState + Function3<ColumnScope, Composer, Integer, Unit>). This is
-    // an INSTANCE method on the abstract scope class (not a static helper, not
-    // a Kotlin object singleton), so the [ComposeBridge] generator's static /
+    // androidx.compose.material3.ExposedDropdownMenuBoxScope.ExposedDropdownMenu-vNxi1II
+    // (boolean + Function0 + Modifier + ScrollState + matchAnchorWidth + Shape
+    // + container Color + two Dp elevations + BorderStroke + Function3
+    // content). Present in Material3 1.4 and 1.5; 1.5 removed the 5-parameter
+    // overload this used to call. This is an INSTANCE method on the abstract
+    // scope class (not a static helper, not a Kotlin object singleton), so
+    // the [ComposeBridge] generator's static /
     // ctor / InstanceField shapes don't fit — hand-written raw JNI in the
     // wrapper-passthrough body below.
     //
@@ -3783,22 +3785,32 @@ internal static partial class ComposeBridges
                 "androidx/compose/material3/ExposedDropdownMenuBoxScope");
             s_exposedDropdownMenuMethodId = JNIEnv.GetMethodID(
                 s_exposedDropdownMenuBoxScopeClass,
-                "ExposedDropdownMenu",
+                "ExposedDropdownMenu-vNxi1II",
                 "(ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;" +
-                "Landroidx/compose/foundation/ScrollState;Lkotlin/jvm/functions/Function3;" +
-                "Landroidx/compose/runtime/Composer;II)V");
+                "Landroidx/compose/foundation/ScrollState;ZLandroidx/compose/ui/graphics/Shape;" +
+                "JFFLandroidx/compose/foundation/BorderStroke;Lkotlin/jvm/functions/Function3;" +
+                "Landroidx/compose/runtime/Composer;III)V");
         }
 
+        // Every parameter after modifier is defaulted (ExposedDropdownMenuDefault),
+        // so its value here is ignored by Kotlin.
         IntPtr modifierHandle = ModifierHandle(modifier);
-        var args = stackalloc JValue[8];
-        args[0] = new JValue(expanded);
-        args[1] = new JValue(((Java.Lang.Object)onDismissRequest).Handle);
-        args[2] = new JValue(modifierHandle);
-        args[3] = new JValue(IntPtr.Zero); // scrollState — defaulted
-        args[4] = new JValue(((Java.Lang.Object)content).Handle);
-        args[5] = new JValue(((Java.Lang.Object)composer).Handle);
-        args[6] = new JValue(0); // $changed
-        args[7] = new JValue(defaults);
+        var args = stackalloc JValue[15];
+        args[0]  = new JValue(expanded);
+        args[1]  = new JValue(((Java.Lang.Object)onDismissRequest).Handle);
+        args[2]  = new JValue(modifierHandle);
+        args[3]  = new JValue(IntPtr.Zero); // scrollState
+        args[4]  = new JValue(false);       // matchAnchorWidth
+        args[5]  = new JValue(IntPtr.Zero); // shape
+        args[6]  = new JValue(0L);          // containerColor
+        args[7]  = new JValue(0f);          // tonalElevation
+        args[8]  = new JValue(0f);          // shadowElevation
+        args[9]  = new JValue(IntPtr.Zero); // border
+        args[10] = new JValue(((Java.Lang.Object)content).Handle);
+        args[11] = new JValue(((Java.Lang.Object)composer).Handle);
+        args[12] = new JValue(0); // $changed
+        args[13] = new JValue(0); // $changed1
+        args[14] = new JValue(defaults);
 
         try
         {
