@@ -75,7 +75,10 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
-          disable-animations: true
+          # Animations stay on: Compose reads animator_duration_scale, and at 0
+          # transitions snap to their target (the transition/animated-scope tests
+          # expect real interpolation and time out waiting for it).
+          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             bash -c 'filter="$SMOKE_FILTER"; [ "$SUITE" = full ] && filter="$FULL_FILTER"; rc=0; scripts/run-device-tests.sh Microsoft.AndroidX.Compose.DeviceTests "$filter" || rc=1; scripts/run-device-tests.sh Microsoft.AndroidX.Compose.Maui.DeviceTests || rc=1; exit $rc'
